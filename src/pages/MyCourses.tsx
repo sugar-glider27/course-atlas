@@ -12,6 +12,7 @@ import { compareTerms, termLabel, termRange } from '../models/terms'
 import { addAttempt, removeAttempt, updateAttempt, type AttemptInput } from '../state/profileActions'
 import { useApp } from '../state/store'
 import { parseCourseList, parseHistoryCsv, type CsvRowResult } from '../storage/historyCsv'
+import { ExceptionsSection } from '../components/courses/ExceptionsSection'
 
 export function MyCourses() {
   const { index } = useData()
@@ -92,6 +93,8 @@ export function MyCourses() {
           </ul>
         </section>
       ))}
+
+      <ExceptionsSection />
 
       <Modal open={dialog !== null && typeof dialog === 'object' && 'add' in dialog} onClose={() => setDialog(null)} title="Record a course">
         {dialog && typeof dialog === 'object' && 'add' in dialog && (
