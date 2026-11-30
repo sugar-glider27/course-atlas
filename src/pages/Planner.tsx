@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { openCourse } from '../app/router'
 import { Badge, Button, Empty, Modal, PageHeader } from '../components/common/ui'
 import { PlanCard } from '../components/planner/PlanCard'
+import { WhatIfPrograms } from '../components/planner/WhatIfPrograms'
 import { AddToQuarter, QuarterColumn } from '../components/planner/QuarterColumn'
 import { useData } from '../data/DataContext'
 import { planToCsv } from '../engine/planning/exportCsv'
@@ -141,6 +142,8 @@ export function Planner() {
           <Button size="m" icon={<Download size={15} />} onClick={() => download(`courseatlas-${plan.name.replace(/[^\w-]+/g, '-').toLowerCase()}.csv`,
             planToCsv({ plan, profile, byId: index.byId, offeringsByCourse: index.offeringsByCourse, issues, requirementHits: hits }), 'text/csv')}>Export CSV</Button>
         </>} />
+
+      <WhatIfPrograms plan={plan} />
 
       {message && <div className="callout" role="status">{message} <button type="button" className="link-button" onClick={() => setMessage(null)}>Dismiss</button></div>}
 

@@ -505,3 +505,7 @@ div.history-main { cursor: default; }
 
 .exceptions { display: flex; flex-direction: column; gap: 8px; }
 .exceptions .group-title { display: flex; align-items: center; gap: 6px; }
+
+.whatif { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-m); font-size: 13px; }
+.whatif-label { font-weight: 600; color: var(--text-2); }
+.whatif-chip { display: inline-flex; align-items: center; gap: 2px; }

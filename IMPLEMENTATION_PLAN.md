@@ -17,8 +17,9 @@ milestone's details are under §6 "M… status".
 1. **Owner validation.** Import the owner's real history locally (never commit it). Compare the
    Requirements page with the official degree audit for AM, DS and Seventh. Answer the open questions
    below, then mark confirmed rules `verified`.
-2. **Hypothetical-program UI (M7).** Add a "What if I add a minor/major?" control on My Plan that edits
-   `plan.hypotheticalPrograms`. The engine, the Requirements page and the overlap checks already support it.
+2. ~~Hypothetical-program UI (M7)~~ **Done:** "What if" on My Plan adds or removes hypothetical programs for that
+   plan (with undo). Requirements and the overlap checks pick them up. Verified: exploring the CS minor flags
+   the Data Science incompatibility.
 3. **Plan comparison and printable summary (M7).** Compare plans side by side (units by quarter, requirement
    counts, problems, offering uncertainty). Print the requirement summary and unresolved issues.
 4. **More minors in your interest list.** Cognitive Science (2024-25), Business and Biology, encoded from
