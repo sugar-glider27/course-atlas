@@ -58,8 +58,8 @@ milestone's details are under §6 "M… status".
 - AM: any core course may also count toward a depth sequence (for example MATH 180A, MATH 170A). Confirmed for all core courses.
 - A minor may overlap with the majors by at most **two courses in total across both majors** (also the
   Registrar's reading). The policy has `scope: "all-majors"`.
-- `public/images/campus-atlas.webp` is not the owner's image (2026-11-30). It will not be used. The docs
-  page gets a new, original illustration made for this project instead.
+- `public/images/campus-atlas.webp` was not the owner's image. It was never committed and was deleted on
+  2026-11-30; the docs page uses an original inline SVG illustration instead.
 
 **No open rule questions remain** from this round.
 ---
@@ -141,7 +141,7 @@ left four untracked paths.
 | `data/catalog/overrides/reviews.json` | **untracked** | 116 hand-written entries (one per course), each with a summary, tags, a prerequisite tree, restrictions and credit exclusions, keyed to the source fingerprint. **Spot-checked 11 against the raw text:** the trees are faithful, and AND/OR nesting is correct (for example DSC 148 and DSC 140A). Problems: (a) there is no verification status, so ambiguous prose such as CSE 100 ("A or B or C and D and E or F") and MATH 173A was resolved silently; (b) "upper-division standing" and major restrictions are free text, not structured; (c) the provenance is "manual reading", produced in minutes by an agent. Treat these as `needs-review` until the owner or a second pass confirms them. |
 | `data/programs/programs.json` | **untracked** | 6 programs and 62 requirement groups (Applied Math BS, Data Science BS, Cognitive Science minor, CS minor, Seventh College, university), plus overlap policy numbers. All are marked `partial`. Several groups are `manual` (AM depth sequences, the 13-course upper-division total, residency). 199 referenced courses fall outside the catalog snapshot. |
 | `scripts/program_validate.py` | **untracked** | Structural validator plus regression checks for the 2026-27 rules. It passes. |
-| `public/images/campus-atlas.webp` | **untracked** | A 2172×724 image of **unknown provenance**. I won't commit it until its source and license are known. |
+| `public/images/campus-atlas.webp` | **untracked** | A 2172×724 image of **unknown provenance**. Never committed; deleted 2026-11-30 at the owner's request. |
 | React scaffold | committed | React 19, Vite 8, TS strict, Zod 4, Vitest, Playwright, Lucide, DM Sans and Plex Mono. `base: './'`. A placeholder page. `npm run build` passes. There are no tests, no routing and no dnd-kit yet. |
 
 Toolchain: Node 26.13, npm 11.20, Python 3.13, uv 0.13.6. **`gh` is not installed.** There is no Git remote,
