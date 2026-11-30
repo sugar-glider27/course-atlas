@@ -250,6 +250,21 @@ Checked in the browser: drag between quarters, undo, issue messages, and the pan
 
 Not checked in a browser yet: keyboard dragging, the mobile layout and print output.
 
+### M5 status (2026-11-29)
+
+Done:
+- **2024-25 rules:** Applied Mathematics, Data Science, Seventh College (first-year) and campus requirements, encoded from the catalog of record with the original wording, sources and verification flags.
+- **Schema and data build:** program schema v2, with the earlier 2026-27 rules converted and marked for review.
+- **Requirement engine:** three horizons, grade rules, exceptions, and exact within-program allocation with pins and a search budget.
+- **Interface:** the Requirements page, "Find courses" links into Explorer, and catalog year chosen per program.
+- **Replaced the preliminary check:** Discover, the planner and plan export now use real outstanding requirements.
+- **Tests:** 113 Vitest tests.
+
+Open:
+- **Cross-program overlap limits:** the double major's 40 unique upper-division units, and major/minor sharing of at most two courses (8 units). These arrive in M6, with the overlap view and minors.
+- **Needs confirmation:** the two ambiguous Data Science phrases, and whether a course used for an AM core requirement may also count toward a depth sequence.
+- **Owner check:** compare the 2024-25 encoding against your real degree audit.
+
 ## 7. Technical risks
 
 1. **Degree-rule encoding.** This is the biggest risk. AM depth sequences, the "13 upper-division courses" total, outside-course petitions and DSC grading and remote-version rules are complex. Mitigation: encode only what can be cited, mark the rest `manual` or `partial`, and pin regression tests to source text.
