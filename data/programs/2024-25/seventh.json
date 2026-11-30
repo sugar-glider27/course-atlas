@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "id": "seventh",
+  "name": "Seventh College",
+  "type": "college",
+  "catalogYear": "2024-25",
+  "coverage": "partial",
+  "summary": "Synthesis, the five Alternatives areas (from the college's approved lists) and the High-Impact course are encoded for first-year students. Prose rules on the college page, such as upper-division language courses for Humanities, are manual checks.",
+  "sources": {
+    "catalog": { "title": "Seventh College, 2024-25 Catalog of Record", "url": "https://catalog.ucsd.edu/archive/2024-25/undergraduate/colleges/seventh-college/index.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-29" },
+    "lists": { "title": "Seventh College degree requirements for first-year students (approved course lists)", "url": "https://seventh.ucsd.edu/academics/degree-requirements/degree-requirements-first.html", "sourceType": "college", "retrievedAt": "2026-11-29" }
+  },
+  "defaults": { "sourceIds": ["catalog"] },
+  "overlap": { "withOtherPrograms": "allowed", "text": "Alternatives courses may overlap with major, minor, and university requirements. The high-impact course may overlap with major, minor, and university requirements.", "sourceIds": ["catalog"] },
+  "notes": [
+    "The approved Alternatives lists come from the college's current website, which may differ from the lists in effect when a course was taken.",
+    "Remote “R” versions of approved courses fulfill Alternatives requirements. Alternatives may be taken for a letter grade or P/NP."
+  ],
+  "requirements": [
+    { "id": "syn-1", "group": "Synthesis", "label": "Synthesis 1", "text": "SYN 1/1R (letter grade, at UC San Diego)", "admission": "first-year", "letterGrade": true,
+      "rule": { "type": "choose", "count": 1, "from": { "courses": ["SYN 1", "SYN 1R"] } } },
+    { "id": "syn-2", "group": "Synthesis", "label": "Synthesis 2", "text": "SYN 2/2R (letter grade, at UC San Diego)", "admission": "first-year", "letterGrade": true,
+      "rule": { "type": "choose", "count": 1, "from": { "courses": ["SYN 2", "SYN 2R"] } } },
+    { "id": "syn-100", "group": "Synthesis", "label": "Synthesis project", "text": "SYN 100 (letter grade, at UC San Diego)", "letterGrade": true,
+      "rule": { "type": "choose", "count": 1, "from": { "courses": ["SYN 100"] } } },
+    { "id": "alt-arts", "group": "Alternatives", "label": "Arts", "text": "Two approved Arts courses", "admission": "first-year", "sourceIds": ["catalog", "lists"],
+      "rule": { "type": "choose", "count": 2, "from": { "geSection": "Arts - 2 courses", "includeRemote": true } } },
+    { "id": "alt-humanities", "group": "Alternatives", "label": "Humanities", "text": "Two approved Humanities courses. Upper-division language courses can also be used (ask Seventh College advising).", "admission": "first-year", "sourceIds": ["catalog", "lists"],
+      "rule": { "type": "choose", "count": 2, "from": { "geSection": "Humanities - 2 courses", "includeRemote": true } },
+      "notes": ["Some Linguistics language pairs count only as a pair, and heritage-language courses are listed without their suffixes. Those listings need a manual check."] },
+    { "id": "alt-natural", "group": "Alternatives", "label": "Natural Sciences and Engineering", "text": "Two approved Natural Sciences and Engineering courses", "admission": "first-year", "sourceIds": ["catalog", "lists"],
+      "rule": { "type": "choose", "count": 2, "from": { "geSection": "Natural Sciences and Engineering - 2 courses", "includeRemote": true } } },
+    { "id": "alt-quantitative", "group": "Alternatives", "label": "Quantitative Reasoning", "text": "Two approved Quantitative Reasoning courses", "admission": "first-year", "sourceIds": ["catalog", "lists"],
+      "rule": { "type": "choose", "count": 2, "from": { "geSection": "Quantitative Reasoning - 2 courses", "includeRemote": true } } },
+    { "id": "alt-social", "group": "Alternatives", "label": "Social Sciences", "text": "Two approved Social Sciences courses", "admission": "first-year", "sourceIds": ["catalog", "lists"],
+      "rule": { "type": "choose", "count": 2, "from": { "geSection": "Social Sciences - 2 courses", "includeRemote": true } } },
+    { "id": "high-impact", "group": "High-Impact", "label": "High-impact course", "text": "One high-impact course (2–4 units): internships, mentored research, study abroad, or other significant experiential learning. Any 2–4 unit course numbered 195 to 199 qualifies.", "sourceIds": ["catalog", "lists"],
+      "rule": { "type": "choose", "count": 1, "from": { "geSection": "Department/Program Courses", "ranges": [{ "dept": "*", "min": 195, "max": 199 }] } },
+      "notes": ["Internships through AIP, study abroad and other approved experiences also qualify. Record them as approved exceptions."] }
+  ]
+}

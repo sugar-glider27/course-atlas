@@ -108,20 +108,117 @@ def topic_tagger():
     return tag
 
 
+RULE_TYPES = {"choose", "units", "sequences", "aggregate", "manual"}
+
+
+def legacy_to_v2(dataset: dict) -> list[dict]:
+    """Convert the earlier flat 2026-27 program rules (schema 1) into schema 2, marked for review."""
+    out = []
+    for p in dataset["programs"]:
+        reqs = []
+        for r in p["requirements"]:
+            if "manual" in r:
+                rule = {"type": "manual", "instructions": r["manual"]}
+            elif "alternatives" in r:
+                rule = {"type": "sequences", "choose": 1, "options": [{"label": " + ".join(row), "parts": [{"all": row}]} for row in r["alternatives"]]}
+            elif "aggregate" in r:
+                rule = {"type": "aggregate", "units": r["units"], "from": {"any": True, **({"level": "upper"} if r["aggregate"] == "upper" else {})}}
+            elif "units" in r:
+                rule = {"type": "units", "units": r["units"], "from": {"courses": r["courseIds"]}}
+            else:
+                rule = {"type": "choose", "count": r["count"], "from": {"courses": r["courseIds"]}}
+            req = {"id": r["id"].removeprefix(p["id"] + "-"), "group": r["group"], "label": r["label"], "text": r["label"], "rule": rule,
+                   "sourceIds": r["sourceIds"], "verification": "needs-review"}
+            for k in ("admission", "minimumGrade"):
+                if k in r:
+                    req[k] = r[k]
+            if r.get("letterGradeOnly"):
+                req["letterGrade"] = True
+            reqs.append(req)
+        out.append({
+            "schemaVersion": 2, "id": p["id"], "name": p.get("name", p["id"]), "type": p["type"], "catalogYear": p["catalogYear"],
+            "coverage": p["coverage"], "summary": p["summary"],
+            "sources": {k: v for k, v in dataset["sources"].items() if k in {s for r in p["requirements"] for s in r["sourceIds"]} | set(p["sourceIds"])},
+            "defaults": {"sourceIds": p["sourceIds"]}, "requirements": reqs,
+            "notes": ["Encoded from the 2026-27 catalog by an earlier session; every rule is marked for review."],
+            **({"overlap": {"withOtherPrograms": "allowed", "text": "Seventh College GE and university requirements may overlap with majors and minors.", "sourceIds": p["sourceIds"]}}
+               if p["type"] in ("college", "university") else {}),
+        })
+    return out
+
+
+def load_programs(ge: dict, everything: dict) -> tuple[list[dict], set[str], list[str]]:
+    """Load every program (schema 2), resolve GE-list sets, and return programs, referenced IDs and errors."""
+    errors: list[str] = []
+    programs = legacy_to_v2(load("data/programs/programs.json"))
+    for path in sorted((ROOT / "data/programs").glob("*/*.json")):
+        programs.append(json.loads(path.read_text()))
+    sections = {s["heading"]: s for s in ge["sections"]}
+    referenced: set[str] = set()
+    seen = set()
+    for p in programs:
+        key = (p["id"], p["catalogYear"])
+        if key in seen:
+            errors.append(f"duplicate program {key}")
+        seen.add(key)
+        if p.get("schemaVersion") != 2 or p["type"] not in {"major", "minor", "college", "university"}:
+            errors.append(f"{key}: bad schema or type")
+        req_ids = [r["id"] for r in p["requirements"]]
+        if len(req_ids) != len(set(req_ids)):
+            errors.append(f"{key}: duplicate requirement IDs")
+        source_ids = set(p["sources"])
+        for r in p["requirements"]:
+            where = f"{p['id']} {p['catalogYear']} {r['id']}"
+            rule = r["rule"]
+            if rule["type"] not in RULE_TYPES:
+                errors.append(f"{where}: unknown rule type {rule['type']}")
+            for sid in r.get("sourceIds", p.get("defaults", {}).get("sourceIds", [])):
+                if sid not in source_ids:
+                    errors.append(f"{where}: unknown source {sid}")
+            sets = []
+            if "from" in rule:
+                sets.append(rule["from"])
+            for o in rule.get("options", []):
+                for part in o["parts"]:
+                    ids = part.get("all") or part.get("from") or []
+                    referenced.update(ids)
+                    if "count" in part and part["count"] > len(part["from"]):
+                        errors.append(f"{where}: option {o['label']} asks for more courses than it lists")
+            for cs in sets:
+                if "geSection" in cs:
+                    section = sections.get(cs["geSection"])
+                    if section is None:
+                        errors.append(f"{where}: GE section {cs['geSection']!r} not found")
+                        continue
+                    ids = [c["id"] for c in section["courses"] if not c.get("bundleWith")]
+                    if cs.get("includeRemote"):
+                        ids += [i + "R" for i in ids if i + "R" in everything]
+                    cs["courses"] = sorted(set(cs.get("courses", []) + ids))
+                    cs["bundlesNeedReview"] = [c["listedAs"] for c in section["courses"] if c.get("bundleWith")]
+                referenced.update(cs.get("courses", []))
+                for rg in cs.get("ranges", []):
+                    if not (isinstance(rg.get("min"), int) and isinstance(rg.get("max"), int) and rg["min"] <= rg["max"]):
+                        errors.append(f"{where}: bad range {rg}")
+            if rule["type"] == "choose" and rule.get("from", {}).get("courses") and rule["count"] > len(rule["from"]["courses"]) and not rule["from"].get("ranges"):
+                errors.append(f"{where}: asks for more courses than it lists")
+    return programs, referenced, errors
+
+
 def build() -> tuple[dict, dict, list[str]]:
     catalog = load("data/catalog/generated/catalog-2026-27.json")
     reviews = load("data/catalog/overrides/reviews.json")
     offerings = load("data/offerings/generated/offerings.json")
     ge = load("data/ge/generated/seventh-first-year.json")
-    programs = load("data/programs/programs.json")
     everything = {c["id"]: c for c in catalog["courses"]}
     errors: list[str] = []
     tag = topic_tagger()
+    programs, program_refs, program_errors = load_programs(ge, everything)
+    errors += program_errors
 
     # 1. Choose the published course set.
     wanted = {cid for cid, c in everything.items() if c["department"] in CORE}
     ge_ids = {x for s in ge["sections"] for c in s["courses"] for x in [c["id"], *c.get("bundleWith", [])]}
-    program_ids = {x for p in programs["programs"] for r in p["requirements"] for x in r["courseIds"]}
+    program_ids = program_refs
     offered_ids = {o["courseId"] for o in offerings["offerings"]}
     wanted |= ge_ids | program_ids | offered_ids
     parsed = {}
@@ -233,9 +330,9 @@ def build() -> tuple[dict, dict, list[str]]:
             "offeringSources": offerings["sources"],
             "offeringNotes": "Department plans are tentative. A course without a listing for a term has an unknown offering status. The Mathematics 2027-28 page has no published entries yet.",
             "programs": [{"id": p["id"], "name": p.get("name", p["id"]), "type": p["type"], "catalogYear": p["catalogYear"],
-                          "coverage": p["coverage"], "summary": p["summary"]} for p in programs["programs"]],
+                          "coverage": p["coverage"], "summary": p["summary"]} for p in programs],
             "topicNotes": "Topics come from transparent department and title rules (data/catalog/topic-rules.json). They are hints for matching your interests, not official classifications.",
-            "programNotes": "Program rules are encoded by hand from the 2026-27 catalog of record and are partial. 2024-25 rules are not yet encoded.",
+            "programNotes": "Program rules are encoded by hand from the catalog of record, with the original wording and a source for every requirement. 2024-25 rules were reviewed against the catalog text; 2026-27 rules come from an earlier pass and are marked for review.",
             "ge": {"college": "seventh", "pathway": "first-year", "source": ge["source"]},
         },
     }
@@ -245,7 +342,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "catalog.json": {"schemaVersion": 1, "catalogYear": catalog["catalogYear"], "courses": published},
         "offerings.json": {"schemaVersion": 1, "sources": offerings["sources"], "offerings": offerings["offerings"]},
         "ge.json": ge,
-        "programs.json": programs,
+        "programs.json": {"schemaVersion": 2, "programs": programs},
         "metadata.json": metadata,
     }
     return files, report, errors

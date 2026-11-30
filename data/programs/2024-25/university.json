@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "id": "university",
+  "name": "University and college graduation requirements",
+  "type": "university",
+  "catalogYear": "2024-25",
+  "coverage": "partial",
+  "summary": "Unit totals are computed from your history. Writing, American History and Institutions, DEI, residency and GPA are manual checks.",
+  "sources": {
+    "catalog": { "title": "Seventh College graduation requirements, 2024-25 Catalog of Record", "url": "https://catalog.ucsd.edu/archive/2024-25/undergraduate/colleges/seventh-college/index.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-29" }
+  },
+  "defaults": { "sourceIds": ["catalog"] },
+  "overlap": { "withOtherPrograms": "allowed", "text": "Unit totals count every course; they never compete with other requirements.", "sourceIds": ["catalog"] },
+  "requirements": [
+    { "id": "units-total", "group": "Units", "label": "180 units", "text": "A minimum of 180 units.", "rule": { "type": "aggregate", "units": 180, "from": { "any": true } } },
+    { "id": "units-upper", "group": "Units", "label": "60 upper-division units", "text": "A minimum of sixty upper-division units.", "rule": { "type": "aggregate", "units": 60, "from": { "any": true, "level": "upper" } } },
+    { "id": "writing-ahi-dei", "group": "University requirements", "label": "ELWR, AHI and DEI", "text": "Satisfaction of American History and Institutions; Diversity, Equity, and Inclusion; and the Entry Level Writing Requirement (ELWR).", "rule": { "type": "manual", "instructions": "Check each in your degree audit. DEI needs an approved course." } },
+    { "id": "ccer", "group": "University requirements", "label": "Climate change education", "text": "First-year students who begin at UC San Diego in lower-division standing from Fall 2024 must complete the Climate Change Education Requirement. At Seventh College it is fulfilled by SYN 1 or SYN 1R.", "admission": "first-year",
+      "rule": { "type": "choose", "count": 1, "from": { "courses": ["SYN 1", "SYN 1R"] } }, "sourceIds": ["catalog"],
+      "notes": ["Wording from the Seventh College requirements page."] },
+    { "id": "residency-gpa", "group": "University requirements", "label": "Residency and GPA", "text": "At least thirty-five of the final forty-five units completed at UC San Diego as an enrolled Seventh College student. A cumulative grade point average of 2.0 or higher.", "rule": { "type": "manual", "instructions": "Check your official record." } }
+  ]
+}
