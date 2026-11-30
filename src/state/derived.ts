@@ -9,6 +9,7 @@ import { evaluateCourseEligibility, type Eligibility } from '../engine/prerequis
 import { strategicPrerequisites, type StrategicSuggestion } from '../engine/prerequisites/unlocks'
 import { outstandingHits, type CoverageMode, type RequirementHit } from '../engine/requirements/hits'
 import { evaluateProgramView, type ProgramView } from '../engine/requirements/evaluate'
+import { selectedPrograms } from '../engine/requirements/selections'
 import type { ProgramV2 } from '../models/programs'
 import { compareTerms, nextTerm } from '../models/terms'
 import { useApp } from './store'
@@ -41,19 +42,9 @@ export function useDerived(): Derived {
     let views: ReturnType<Derived['programViews']> | null = null
     const programViews = () => {
       if (!views) {
-        const selections = [
-          ...profile.programs.map((p) => ({ ...p, hypothetical: false })),
-          ...(plan?.hypotheticalPrograms ?? []).filter((h) => !profile.programs.some((p) => p.programId === h.programId)).map((p) => ({ ...p, hypothetical: true })),
-        ]
-        // College and university requirements apply to everyone in the college.
-        if (profile.college === 'seventh') {
-          const year = profile.programs[0]?.catalogYear ?? '2024-25'
-          for (const id of ['seventh', 'university']) if (!selections.some((s) => s.programId === id)) selections.push({ programId: id, catalogYear: year, hypothetical: false })
-        }
-        views = selections.map((sel) => {
-          const program = programs.programs.find((p) => p.id === sel.programId && p.catalogYear === sel.catalogYear)
+        views = selectedPrograms(profile, plan, programs.programs).map((sel) => {
           const pins = (plan?.pinnedAllocations ?? []).filter((x) => x.programId === sel.programId).map((x) => ({ courseId: x.courseId, requirementId: x.requirementId }))
-          return { view: program ? evaluateProgramView(program, profile, plan, index.byId, { pins }) : (null as unknown as ProgramView), hypothetical: sel.hypothetical, missing: !program, programId: sel.programId, catalogYear: sel.catalogYear }
+          return { view: sel.program ? evaluateProgramView(sel.program, profile, plan, index.byId, { pins }) : (null as unknown as ProgramView), hypothetical: sel.hypothetical, missing: !sel.program, programId: sel.programId, catalogYear: sel.catalogYear }
         })
       }
       return views
