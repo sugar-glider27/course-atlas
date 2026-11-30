@@ -1,0 +1,54 @@
+/**
+ * Which courses could help with an outstanding requirement. Built from real program evaluations:
+ * a requirement is outstanding if it is not complete at the chosen horizon. "Could satisfy" is
+ * potential applicability; whether the course would actually be allocated there is shown on the
+ * Requirements page.
+ */
+import type { Course } from '../../models/catalog'
+import { requirementMatcher, type Horizon, type ProgramView } from './evaluate'
+
+export type CoverageMode = 'completed' | 'plan'
+
+export interface RequirementHit {
+  programId: string
+  programName: string
+  catalogYear: string
+  requirementId: string
+  label: string
+  group: string
+  /** A specific course the program requires, not one option among several. */
+  mandatory: boolean
+  /** The requirement is a running total (e.g. thirteen upper-division courses). */
+  aggregate: boolean
+  hypothetical: boolean
+}
+
+export function outstandingHits(views: { view: ProgramView; hypothetical: boolean }[], courses: Course[], byId: Map<string, Course>, mode: CoverageMode): Map<string, RequirementHit[]> {
+  const horizon: Horizon = mode === 'completed' ? 'completed' : 'planned'
+  const hits = new Map<string, RequirementHit[]>()
+  for (const { view, hypothetical } of views) {
+    view.requirements.forEach((rv) => {
+      const res = rv.byHorizon[horizon]
+      const req = rv.requirement
+      if (res.state === 'complete' || res.state === 'manual' || res.state === 'exception' || res.state === 'not-applicable') return
+      if (req.rule.type === 'aggregate' && req.rule.from.any) return // total units: every course counts
+      const used = new Set([...res.allocated, ...res.counted].map((c) => c.courseId))
+      const match = requirementMatcher(req, byId)
+      const rule = req.rule
+      const distinct = (ids: string[]) => new Set(ids.map((id) => byId.get(id)?.remoteVariantOf ?? id)).size
+      for (const c of courses) {
+        if (used.has(c.id) || !match(c.id)) continue
+        let mandatory = false
+        if (rule.type === 'choose' && rule.from.courses && !rule.from.ranges && !rule.from.geSection) mandatory = distinct(rule.from.courses) <= rule.count
+        if (rule.type === 'sequences' && rule.options.length === 1) mandatory = rule.options[0].parts.some((p) => 'all' in p && p.all.includes(c.id))
+        const list = hits.get(c.id) ?? []
+        list.push({
+          programId: view.program.id, programName: view.program.name, catalogYear: view.program.catalogYear, requirementId: req.id,
+          label: req.label, group: req.group, mandatory, aggregate: rule.type === 'aggregate', hypothetical,
+        })
+        hits.set(c.id, list)
+      }
+    })
+  }
+  return hits
+}
