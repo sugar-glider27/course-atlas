@@ -8,7 +8,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:py": "uv run python -m unittest discover -s tests/python",
+    "data:fetch": "uv run scripts/fetch_sources.py",
+    "data:collect": "uv run scripts/collect_catalog.py && uv run scripts/collect_offerings.py && uv run scripts/collect_ge.py",
+    "data:build": "uv run scripts/build_data.py && uv run scripts/program_validate.py --catalog public/data/v1/catalog.json"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.2.0",
