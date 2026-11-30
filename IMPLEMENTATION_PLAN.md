@@ -207,6 +207,21 @@ Carried into M2 and later: the **2024-25 program encoding** (AM, DS, Seventh) an
 
 Pipeline commands: `npm run data:fetch`, `npm run data:collect`, `npm run data:build`, `npm run test:py`, `npm test`.
 
+### M2 status (2026-11-29)
+
+Done:
+- **App shell:** collapsible sidebar, hash router, light and dark themes resolved before first paint, `⌘\` and `⌘K` shortcuts, and the contextual detail panel.
+- **Profile and storage:** a versioned profile with separate demo and personal slots, guarded storage and autosave.
+- **Explorer:** search with URL-backed filters.
+- **My Courses:** quick add, pasted lists, CSV with preview, and custom or exam credit.
+- **Other pages:** Wishlist & interests, Settings (backup export and previewed import, automatic backups, guarded reset), About the data, onboarding, and honest placeholders.
+- **Install files:** icons and the manifest.
+- **Tests:** 45 Vitest tests.
+
+Checked in the browser: the demo Home, the detail panel, Explorer search and dark mode.
+
+Not yet checked in a browser: the bulk-paste, CSV and backup-import dialogs, personal onboarding end to end, mobile layout, and Add to Dock on a real Mac. They're covered by unit tests at the logic level only.
+
 ## 7. Technical risks
 
 1. **Degree-rule encoding.** This is the biggest risk. AM depth sequences, the "13 upper-division courses" total, outside-course petitions and DSC grading and remote-version rules are complex. Mitigation: encode only what can be cited, mark the rest `manual` or `partial`, and pin regression tests to source text.
