@@ -7,7 +7,7 @@ function course(id: string, units: Course['units'], extra: Partial<Course> = {})
   return {
     id, department: id.split(' ')[0], number: id.split(' ')[1], title: id, units, level: 'upper', catalogStatus: 'listed',
     prerequisites: { type: 'none' }, prerequisiteVerification: 'auto-parsed', prerequisiteNotes: [], prerequisiteText: null,
-    crossListedIds: [], sequenceIds: [], restrictionText: [], creditExclusionText: [], repeatableText: [], tags: [], tier: 'core', sources: [], ...extra,
+    crossListedIds: [], sequenceIds: [], restrictionText: [], creditExclusionText: [], repeatableText: [], tags: [], topics: [], tier: 'core', sources: [], ...extra,
   }
 }
 const catalog = new Map([

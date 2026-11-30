@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "notes": "Transparent topic tagging. A course gets a topic if its department is listed under 'departments' or its title matches a 'title' pattern (case-insensitive regular expression) and no 'exclude' pattern. Topics are hints for ranking interests, not official classifications. Edit and rebuild with npm run data:build.",
+  "topics": {
+    "probability": {
+      "title": [
+        "probab",
+        "stochastic",
+        "random (?:processes|variables|walks)",
+        "markov"
+      ]
+    },
+    "statistics": {
+      "title": [
+        "statistic",
+        "inference",
+        "regression",
+        "data analysis",
+        "time series",
+        "bayesian",
+        "experimental design",
+        "biostatistic"
+      ]
+    },
+    "machine learning": {
+      "title": [
+        "machine learning",
+        "deep learning",
+        "neural net",
+        "statistical learning",
+        "data mining",
+        "recommender",
+        "learning algorithms",
+        "reinforcement learning",
+        "probabilistic modeling"
+      ]
+    },
+    "artificial intelligence": {
+      "title": [
+        "artificial intelligence",
+        "\\bai\\b",
+        "natural language",
+        "language models?",
+        "computer vision",
+        "robot",
+        "intelligent"
+      ]
+    },
+    "optimization": {
+      "title": [
+        "optimi[sz]",
+        "linear programming",
+        "convex",
+        "operations research"
+      ]
+    },
+    "numerical analysis": {
+      "title": [
+        "numerical",
+        "scientific computing",
+        "computational (?:methods|mathematics|science|physics)",
+        "finite element"
+      ]
+    },
+    "algorithms": {
+      "title": [
+        "algorithm",
+        "data structures",
+        "complexity",
+        "computability",
+        "graph theory",
+        "combinatori",
+        "discrete math",
+        "cryptograph"
+      ]
+    },
+    "theoretical mathematics": {
+      "title": [
+        "abstract algebra",
+        "real analysis",
+        "complex analysis",
+        "functional analysis",
+        "topology",
+        "number theory",
+        "mathematical reasoning",
+        "geometry",
+        "linear algebra",
+        "galois",
+        "set theory",
+        "\\blogic\\b",
+        "foundations of",
+        "combinatori"
+      ],
+      "exclude": [
+        "data",
+        "computer graphics"
+      ]
+    },
+    "computer systems": {
+      "title": [
+        "operating system",
+        "computer architecture",
+        "networks?\\b",
+        "distributed",
+        "database",
+        "compiler",
+        "systems",
+        "security",
+        "cloud",
+        "parallel",
+        "embedded"
+      ],
+      "exclude": [
+        "ecosystems?",
+        "political systems",
+        "earth systems",
+        "dynamical systems",
+        "nervous system",
+        "biological systems"
+      ]
+    },
+    "programming": {
+      "title": [
+        "programming",
+        "software",
+        "object-oriented",
+        "\\bpython\\b",
+        "web (?:development|applications)",
+        "computational problem"
+      ]
+    },
+    "economics": {
+      "departments": [
+        "ECON"
+      ],
+      "title": [
+        "econom",
+        "markets?\\b",
+        "game theory"
+      ]
+    },
+    "finance": {
+      "title": [
+        "financ",
+        "investment",
+        "banking",
+        "actuarial",
+        "money",
+        "accounting",
+        "real estate",
+        "portfolio"
+      ]
+    },
+    "business": {
+      "departments": [
+        "MGT",
+        "MGTA",
+        "MGTF",
+        "MGTP"
+      ],
+      "title": [
+        "business",
+        "management",
+        "entrepreneur",
+        "marketing",
+        "accounting",
+        "strategy"
+      ]
+    },
+    "biology": {
+      "departments": [
+        "BILD",
+        "BICD",
+        "BIEB",
+        "BIMM",
+        "BIPN",
+        "BIBC",
+        "BISP",
+        "BGGN"
+      ],
+      "title": [
+        "biolog",
+        "genetic",
+        "genom",
+        "ecology",
+        "evolution",
+        "\\bcells?\\b",
+        "molecular",
+        "neurobiolog",
+        "physiology"
+      ]
+    },
+    "natural sciences": {
+      "departments": [
+        "PHYS",
+        "CHEM",
+        "SIO",
+        "SIOC",
+        "SIOG",
+        "SIOB",
+        "ESYS",
+        "ASTR"
+      ],
+      "title": [
+        "physics",
+        "chemi",
+        "ocean",
+        "climate",
+        "earth",
+        "astronom",
+        "planet",
+        "geolog",
+        "environment"
+      ]
+    },
+    "cognitive science": {
+      "departments": [
+        "COGS"
+      ],
+      "title": [
+        "cogniti",
+        "\\bmind\\b",
+        "brain"
+      ]
+    },
+    "psychology": {
+      "departments": [
+        "PSYC"
+      ],
+      "title": [
+        "psycholog",
+        "behavior"
+      ]
+    },
+    "languages": {
+      "departments": [
+        "LIAB",
+        "LIFR",
+        "LIGM",
+        "LIGN",
+        "LIHI",
+        "LIHL",
+        "LIIT",
+        "LIPO",
+        "LISL",
+        "LISP",
+        "CHIN",
+        "JAPN",
+        "LTCS",
+        "LTFR",
+        "LTGK",
+        "LTGM",
+        "LTIT",
+        "LTKO",
+        "LTLA",
+        "LTRU",
+        "LTSP"
+      ],
+      "title": [
+        "language",
+        "linguistic",
+        "spanish",
+        "french",
+        "chinese",
+        "japanese",
+        "korean",
+        "arabic",
+        "german",
+        "italian",
+        "russian",
+        "latin\\b",
+        "greek"
+      ]
+    },
+    "history": {
+      "departments": [
+        "HILD",
+        "HIUS",
+        "HITO",
+        "HIEU",
+        "HIEA",
+        "HILA",
+        "HISC",
+        "HINE",
+        "HIAF",
+        "HIGL"
+      ],
+      "title": [
+        "history",
+        "historical"
+      ]
+    },
+    "literature": {
+      "departments": [
+        "LTEN",
+        "LTWL",
+        "LTWR",
+        "LTAM",
+        "LTCS"
+      ],
+      "title": [
+        "literature",
+        "fiction",
+        "poetry",
+        "novel",
+        "writing"
+      ]
+    },
+    "politics": {
+      "departments": [
+        "POLI"
+      ],
+      "title": [
+        "politic",
+        "government",
+        "policy",
+        "\\blaw\\b",
+        "democra",
+        "justice"
+      ]
+    },
+    "arts": {
+      "departments": [
+        "VIS",
+        "TDAC",
+        "TDDE",
+        "TDDM",
+        "TDGE",
+        "TDHT",
+        "TDMV",
+        "TDPW",
+        "FILM"
+      ],
+      "title": [
+        "\\bart\\b",
+        "\\barts\\b",
+        "design",
+        "film",
+        "cinema",
+        "theatre",
+        "theater",
+        "dance",
+        "photograph",
+        "drawing",
+        "painting"
+      ],
+      "exclude": [
+        "algorithm",
+        "experiment",
+        "system",
+        "circuit",
+        "software",
+        "database",
+        "survey"
+      ]
+    },
+    "music": {
+      "departments": [
+        "MUS"
+      ],
+      "title": [
+        "music",
+        "\\bsound\\b",
+        "jazz",
+        "\\bopera\\b"
+      ]
+    },
+    "philosophy": {
+      "departments": [
+        "PHIL"
+      ],
+      "title": [
+        "philosoph",
+        "ethic",
+        "moral"
+      ]
+    }
+  }
+}

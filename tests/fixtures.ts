@@ -11,7 +11,7 @@ export function course(id: string, prerequisites: Prereq = { type: 'none' }, ext
     id, department: id.split(' ')[0], number: id.split(' ')[1], title: `Course ${id}`, units: 4,
     level: Number(id.split(' ')[1].match(/\d+/)![0]) >= 100 ? 'upper' : 'lower', catalogStatus: 'listed',
     prerequisites, prerequisiteVerification: 'auto-parsed', prerequisiteNotes: [], prerequisiteText: null,
-    crossListedIds: [], sequenceIds: [], restrictionText: [], creditExclusionText: [], repeatableText: [], tags: [], tier: 'core', sources: [], ...extra,
+    crossListedIds: [], sequenceIds: [], restrictionText: [], creditExclusionText: [], repeatableText: [], tags: [], topics: [], tier: 'core', sources: [], ...extra,
   }
 }
 

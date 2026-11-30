@@ -69,6 +69,8 @@ export const Course = z.object({
   repeatableText: z.array(z.string()),
   summary: z.string().nullable().optional(),
   tags: z.array(z.string()),
+  /** Rule-based topic hints (data/catalog/topic-rules.json), not official classifications. */
+  topics: z.array(z.string()),
   tier: z.enum(['core', 'referenced']),
   referencedBy: z.array(z.string()).optional(),
   sources: z.array(SourceReference),

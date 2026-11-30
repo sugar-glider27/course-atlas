@@ -90,6 +90,24 @@ def validate_node(node: dict, where: str, errors: list) -> None:
         errors.append(f"{where}: malformed course reference {node.get('courseId')!r}")
 
 
+def topic_tagger():
+    """Return a function course → topics, from the transparent rules in data/catalog/topic-rules.json."""
+    rules = load("data/catalog/topic-rules.json")["topics"]
+    compiled = {
+        topic: (set(r.get("departments", [])), [re.compile(x, re.I) for x in r.get("title", [])], [re.compile(x, re.I) for x in r.get("exclude", [])])
+        for topic, r in rules.items()
+    }
+
+    def tag(department: str, title: str | None) -> list[str]:
+        title = title or ""
+        out = []
+        for topic, (depts, include, exclude) in compiled.items():
+            if department in depts or (any(p.search(title) for p in include) and not any(p.search(title) for p in exclude)):
+                out.append(topic)
+        return out
+    return tag
+
+
 def build() -> tuple[dict, dict, list[str]]:
     catalog = load("data/catalog/generated/catalog-2026-27.json")
     reviews = load("data/catalog/overrides/reviews.json")
@@ -98,6 +116,7 @@ def build() -> tuple[dict, dict, list[str]]:
     programs = load("data/programs/programs.json")
     everything = {c["id"]: c for c in catalog["courses"]}
     errors: list[str] = []
+    tag = topic_tagger()
 
     # 1. Choose the published course set.
     wanted = {cid for cid, c in everything.items() if c["department"] in CORE}
@@ -132,7 +151,7 @@ def build() -> tuple[dict, dict, list[str]]:
                 "prerequisites": {"type": "unknown", "rawText": "This course has no entry in the 2026-27 catalog of record."},
                 "prerequisiteVerification": "unknown", "prerequisiteNotes": [], "prerequisiteText": None,
                 "crossListedIds": [], "sequenceIds": [], "restrictionText": [], "creditExclusionText": [],
-                "repeatableText": [], "tags": [], "tier": "referenced",
+                "repeatableText": [], "tags": [], "topics": [], "tier": "referenced",
                 "referencedBy": sorted(k for k, ids in (("ge", ge_ids), ("program", program_ids), ("offering", offered_ids)) if cid in ids),
                 "sources": [],
             })
@@ -145,7 +164,7 @@ def build() -> tuple[dict, dict, list[str]]:
             "crossListedIds": c["crossListedIds"], "sequenceIds": c.get("sequenceIds", []),
             "remoteVariantOf": c.get("remoteVariantOf"),
             "restrictionText": c["restrictionText"], "creditExclusionText": c["creditExclusionText"],
-            "repeatableText": c["repeatableText"], "tags": [],
+            "repeatableText": c["repeatableText"], "tags": [], "topics": tag(c["department"], c["title"]),
             "tier": "core" if c["department"] in CORE else "referenced",
             "sources": [c["source"]],
         }
@@ -215,6 +234,7 @@ def build() -> tuple[dict, dict, list[str]]:
             "offeringNotes": "Department plans are tentative. A course without a listing for a term has an unknown offering status. The Mathematics 2027-28 page has no published entries yet.",
             "programs": [{"id": p["id"], "name": p.get("name", p["id"]), "type": p["type"], "catalogYear": p["catalogYear"],
                           "coverage": p["coverage"], "summary": p["summary"]} for p in programs["programs"]],
+            "topicNotes": "Topics come from transparent department and title rules (data/catalog/topic-rules.json). They are hints for matching your interests, not official classifications.",
             "programNotes": "Program rules are encoded by hand from the 2026-27 catalog of record and are partial. 2024-25 rules are not yet encoded.",
             "ge": {"college": "seventh", "pathway": "first-year", "source": ge["source"]},
         },
