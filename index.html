@@ -3,15 +3,303 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="CourseAtlas is an unofficial, local-first academic discovery and planning app for UC San Diego students." />
+    <meta name="description" content="CourseAtlas is an unofficial, local-first academic discovery and planning app for UC San Diego students: explore courses, understand prerequisites and requirements, and plan your remaining quarters." />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/atlas.svg" type="image/svg+xml" />
-    <title>CourseAtlas · UC San Diego academic discovery and planning</title>
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <title>CourseAtlas · Academic discovery and planning for UC San Diego</title>
+    <script>
+      document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
+    <script type="module" src="/src/docs/main.ts"></script>
   </head>
   <body>
-    <main>
-      <h1>CourseAtlas</h1>
-      <p>An unofficial academic discovery and planning workspace for UC San Diego. Documentation is in progress.</p>
-      <p><a href="./app/">Launch CourseAtlas</a></p>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#top"><img src="/atlas.svg" alt="" />CourseAtlas</a>
+        <nav class="topnav" aria-label="Sections">
+          <a href="#why">Why</a>
+          <a href="#features">Features</a>
+          <a href="#walkthrough">Walkthrough</a>
+          <a href="#data">Data</a>
+          <a href="#develop">Develop</a>
+        </nav>
+        <div class="actions-top" style="display:flex;gap:10px">
+          <a class="btn" href="https://github.com/sugar-glider27/course-atlas">GitHub</a>
+          <a class="btn primary" href="./app/">Open the app</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap">
+          <div>
+            <div class="eyebrow">UC San Diego · DSC 190 project</div>
+            <h1>See everything you could learn before you graduate.</h1>
+            <p class="lede">CourseAtlas reads your course history, majors, minors and college requirements, then helps you
+              find, compare and plan the courses you could take. Every result comes with its reason.</p>
+            <div class="actions">
+              <a class="btn primary" href="./app/">Open CourseAtlas
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <a class="btn" href="https://github.com/sugar-glider27/course-atlas">Source code on GitHub</a>
+            </div>
+            <p class="small muted">No account and nothing to install. Choose <strong>Explore the demo profile</strong> on first launch
+              to try it with a fictional student.</p>
+            <div class="notice" role="note">
+              <span aria-hidden="true">⚠</span>
+              <span><strong>Unofficial.</strong> CourseAtlas is a student-built planning aid, not a UC San Diego service.
+                Your degree audit and your advisors are the authority. Verify important decisions with them.</span>
+            </div>
+          </div>
+
+          <!-- Original illustration made for CourseAtlas: a contour map with a planned route through quarters. -->
+          <svg class="atlas" viewBox="0 0 560 380" role="img" aria-labelledby="atlas-title">
+            <title id="atlas-title">A contour map with a dashed route climbing through quarters, Fall 2026 to Spring 2028, beside three course cards.</title>
+            <rect class="paper" x="1" y="1" width="558" height="378" rx="18" />
+            <path class="grid" d="M140 1v378M280 1v378M420 1v378M1 127h558M1 253h558" />
+            <path class="contour" d="M250 175C255 110 340 85 400 100C460 115 480 170 450 215C420 255 330 260 285 235C260 220 248 200 250 175Z" />
+            <path class="contour" d="M285 175C290 130 345 115 390 125C435 137 448 175 425 205C400 235 340 235 310 220C292 210 284 192 285 175Z" />
+            <path class="contour" d="M320 172C325 145 358 138 385 148C410 158 414 182 398 198C380 214 345 212 330 200C321 192 318 182 320 172Z" />
+            <path class="contour top" d="M348 170C352 160 370 158 380 165C390 172 388 185 376 189C362 193 348 184 348 170Z" />
+            <path class="contour" d="M70 280C75 235 140 215 190 230C235 244 245 285 215 310C185 333 110 332 85 312C74 302 69 292 70 280Z" />
+            <path class="contour" d="M105 278C110 252 150 242 180 252C205 261 210 285 192 300C172 315 125 313 112 300C106 293 104 286 105 278Z" />
+            <path class="contour top" d="M135 276C140 264 160 260 172 267C182 274 180 288 168 292C154 296 135 290 135 276Z" />
+
+            <path class="route" d="M64 344C120 360 196 360 232 334C264 310 246 272 276 254C312 232 438 300 476 268C506 242 482 206 442 200C408 196 386 184 366 176" />
+            <circle class="stop" cx="64" cy="344" r="6" /><text class="label" x="76" y="364">FA 26</text>
+            <circle class="stop" cx="232" cy="334" r="6" /><text class="label" x="244" y="352">WI 27</text>
+            <circle class="stop" cx="276" cy="254" r="6" /><text class="label" x="222" y="282">SP 27</text>
+            <circle class="stop" cx="476" cy="268" r="6" /><text class="label" x="490" y="273">FA 27</text>
+            <line class="pole" x1="366" y1="176" x2="366" y2="146" />
+            <path class="flag" d="M366 146l22 7-22 7z" />
+            <text class="label" x="394" y="162">SP 28</text>
+
+            <g transform="translate(28 34)">
+              <rect class="chip" width="138" height="32" rx="8" /><rect class="math" x="12" y="12" width="8" height="8" rx="2" /><text class="chip-text" x="28" y="21">MATH 181A</text>
+              <rect class="chip" y="42" width="138" height="32" rx="8" /><rect class="dsc" x="12" y="54" width="8" height="8" rx="2" /><text class="chip-text" x="28" y="63">DSC 140A</text>
+              <rect class="chip" y="84" width="138" height="32" rx="8" /><rect class="cse" x="12" y="96" width="8" height="8" rx="2" /><text class="chip-text" x="28" y="105">CSE 151A</text>
+            </g>
+
+            <g transform="translate(512 334)">
+              <circle class="compass" r="20" />
+              <path class="needle" d="M0 -16l4 16-4 16-4-16z" opacity="0.85" />
+              <text class="label" x="-4" y="-24">N</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="block" id="why">
+        <div class="wrap">
+          <div class="intro">
+            <h2>The problem</h2>
+            <p>The degree audit answers one question: what is left before you graduate. Students also need to know what
+              they <em>could</em> take next quarter, which courses open the most doors, whether a minor fits beside two
+              majors, and what happens to a plan when a course isn't offered when expected. Today that means cross-checking
+              the catalog, department schedules, college pages and spreadsheets by hand.</p>
+            <p>CourseAtlas brings those sources together in one workspace and explains every answer, including when the
+              honest answer is "unknown".</p>
+          </div>
+          <ul class="principles">
+            <li><strong>Unknown is not satisfied.</strong> Prerequisites the parser couldn't read with confidence, permission
+              conditions and manual checks never count as met unless you record an exception.</li>
+            <li><strong>Unknown is not unavailable.</strong> A course missing from a tentative schedule is shown as
+              "no published listing", not as "not offered".</li>
+            <li><strong>Every fact has a source.</strong> Prerequisites, requirements and offerings link back to the official
+              UC San Diego page they came from, with a review status.</li>
+            <li><strong>Hypotheticals stay labeled.</strong> Exploring a minor or a hoped-for petition never counts as official
+              progress.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" id="features">
+        <div class="wrap">
+          <div class="intro">
+            <h2>What it does</h2>
+            <p>A desktop-style app with a sidebar, a main workspace and a course panel that opens from anywhere. It runs entirely in your browser.</p>
+          </div>
+          <div class="cards">
+            <div class="card"><span class="tag">Discover</span><h3>What could I take?</h3>
+              <p>For any quarter: courses that satisfy outstanding requirements, courses you want (wishlist and interests),
+                and courses you are eligible for now or after this quarter, each with its reasons.</p></div>
+            <div class="card"><span class="tag">Prerequisites</span><h3>Am I eligible?</h3>
+              <p>Eligibility for a chosen quarter, split into completed, in progress, planned, missing and uncertain parts,
+                plus the remaining prerequisite path and what a course would unlock.</p></div>
+            <div class="card"><span class="tag">My Plan</span><h3>A board of quarters</h3>
+              <p>Drag courses between quarters and summer sessions. It checks prerequisite order, offerings and unit loads,
+                and supports several plans with undo, comparison and CSV export.</p></div>
+            <div class="card"><span class="tag">Requirements</span><h3>Majors, minors, college</h3>
+              <p>Each program is evaluated from completed courses, this quarter, and your plan. An exact search allocates
+                courses so each counts once within a program.</p></div>
+            <div class="card"><span class="tag">Overlap</span><h3>Double majors and minors</h3>
+              <p>Checks the 40 unique upper-division units between two majors, the two-course limit for a minor, and
+                incompatible combinations, and explains each result.</p></div>
+            <div class="card"><span class="tag">Your record</span><h3>History and exceptions</h3>
+              <p>Quick add, pasted lists and CSV import; transfer and exam credit; and approved or hoped-for waivers,
+                substitutions and petitions.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="walkthrough">
+        <div class="wrap">
+          <div class="intro">
+            <h2>A typical session</h2>
+            <p>The screenshots show the built-in demo: a fictional Applied Mathematics + Data Science double major in Seventh
+              College, in Fall 2026, exploring a Finance minor. Nothing in them is a real student record.</p>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <div><h3>Start from where you are</h3>
+                <p>Add your completed and in-progress courses in <strong>My Courses</strong> (typed, pasted or imported from
+                  CSV), then pick your majors, minors, college and the catalog year each one follows. Home summarizes your
+                  units and requirement progress for every program.</p></div>
+              <figure class="shot"><img src="/screenshots/home.jpg" alt="CourseAtlas Home for the demo student: units earned, requirement counts for each program, this quarter's courses and courses available after this quarter." loading="lazy" width="1440" height="900" />
+                <figcaption>Home: units, requirement counts per program, and what opens up after this quarter.</figcaption></figure>
+            </li>
+            <li class="step">
+              <div><h3>Discover next quarter's options</h3>
+                <p>Pick a quarter. <strong>Required</strong>, <strong>Want to take</strong> and <strong>Can take</strong> overlap
+                  on purpose, and every card lists why it's there: a requirement it could satisfy, a wishlist match,
+                  or prerequisites you'll have met.</p></div>
+              <figure class="shot"><img src="/screenshots/discover.jpg" alt="Discover for Winter 2027 showing course cards with tentative listings, eligibility and reasons." loading="lazy" width="1440" height="900" />
+                <figcaption>Discover: each course explains why it appears. An asterisk marks prerequisite data that needs review.</figcaption></figure>
+            </li>
+            <li class="step">
+              <div><h3>Check a course in detail</h3>
+                <p>Open any course to see eligibility for the quarter you choose, the prerequisite tree as listed, tentative
+                  offerings, what it would unlock, and a link to the catalog. Ambiguous catalog wording is flagged, not guessed.</p></div>
+              <figure class="shot"><img src="/screenshots/course.jpg" alt="Course Explorer with the detail panel for MATH 181A showing eligibility, completed and in-progress prerequisites, and a needs-review warning." loading="lazy" width="1440" height="900" />
+                <figcaption>The course panel opens from any page and keeps its place in the URL.</figcaption></figure>
+            </li>
+            <li class="step">
+              <div><h3>Plan the remaining quarters</h3>
+                <p>Drag courses onto the board. Problems are separated into definite errors, items to check (uncertain data)
+                  and notes. Here MATH 181B is planned before its prerequisite, and three courses aren't in their department's
+                  tentative schedule for the quarter they're planned in.</p></div>
+              <figure class="shot"><img src="/screenshots/plan.jpg" alt="My Plan board with quarter columns, unit totals and warnings such as 'Before its prerequisite' and 'Not listed this quarter'." loading="lazy" width="1440" height="900" />
+                <figcaption>My Plan, with a hypothetical Finance minor being explored for this plan only.</figcaption></figure>
+            </li>
+            <li class="step">
+              <div><h3>See where you stand</h3>
+                <p><strong>Requirements</strong> shows each requirement with the courses allocated to it, what remains, the
+                  catalog wording and its sources. Overlap checks explain how the majors and the explored minor share courses.
+                  A printable summary is available for advisor meetings.</p></div>
+              <figure class="shot"><img src="/screenshots/requirements.jpg" alt="Requirements page showing program overlap checks: unique upper-division units for each major and the minor's shared-course limit." loading="lazy" width="1440" height="900" />
+                <figcaption>Overlap: incomplete plans show "Not yet met", not a false conflict.</figcaption></figure>
+            </li>
+            <li class="step">
+              <div><h3>Light or dark, browser or Dock</h3>
+                <p>The app follows your system theme or a manual setting. It includes a web app manifest, so on macOS Sonoma or
+                  later Safari's <strong>File → Add to Dock</strong> can open it in its own window. The installed app keeps
+                  its own storage, so move your profile with a backup.</p></div>
+              <figure class="shot"><img src="/screenshots/plan-dark.jpg" alt="The same plan board in the dark theme." loading="lazy" width="1440" height="900" />
+                <figcaption>The plan board in the dark theme.</figcaption></figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" id="privacy">
+        <div class="wrap two-col">
+          <div>
+            <h2>Your data stays in your browser</h2>
+            <p class="muted">There is no account, no server and no analytics. Your profile is saved automatically in this browser's
+              local storage, and nothing is sent anywhere. CourseAtlas never asks for a student ID, legal name or university login,
+              and it never contacts WebReg or the degree audit.</p>
+          </div>
+          <div>
+            <ul class="plain">
+              <li>Storage is per browser and per device. Clearing website data removes it.</li>
+              <li><strong>Profile &amp; Settings → Export backup</strong> saves a versioned JSON file. Imports are validated and
+                previewed, and your current profile is backed up first.</li>
+              <li>The demo profile is stored separately and never touches your own.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="data">
+        <div class="wrap">
+          <div class="intro">
+            <h2>Where the data comes from</h2>
+            <p>All academic data comes from official UC San Diego pages. It is collected offline by scripts in the repository,
+              validated, and published as static files with the app. The app itself never contacts university servers. In the
+              app, <strong>About the data</strong> shows current coverage and verification counts.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Source</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td>Courses</td><td>2026-27 General Catalog</td><td>About 1,550 courses: every MATH, DSC and CSE course, plus courses that requirements, GE lists, offerings and prerequisites refer to. Prerequisites are parsed into logic; ambiguous wording is marked <em>needs review</em>. Descriptions are linked, not copied.</td></tr>
+                <tr><td>Offerings</td><td>Department schedules</td><td>Tentative Mathematics, CSE and Data Science listings, Fall 2025 – Spring 2027. Other departments show <em>unknown</em>.</td></tr>
+                <tr><td>General education</td><td>Seventh College</td><td>Approved course lists for first-year students.</td></tr>
+                <tr><td>Program rules</td><td>2024-25 Catalog of Record</td><td>Encoded by hand with the catalog wording, sources and review status for each requirement.</td></tr>
+                <tr><td>Overlap rules</td><td>Registrar and catalog</td><td>Double-major unique units, the major–minor sharing limit and incompatible combinations.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:36px">Supported programs</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Program</th><th>Catalog year</th><th>Coverage</th></tr></thead>
+              <tbody>
+                <tr><td>Applied Mathematics BS</td><td>2024-25</td><td>All course requirements. GPA, residency and outside-course petitions are manual checks.</td></tr>
+                <tr><td>Data Science BS</td><td>2024-25</td><td>All course requirements. Elective petitions are manual.</td></tr>
+                <tr><td>Finance minor</td><td>2024-25</td><td>Core and electives. The lower-division unit limit is manual.</td></tr>
+                <tr><td>Biological Sciences minor</td><td>2024-25</td><td>Lower division and upper-division units; the upper-division reading is marked needs review.</td></tr>
+                <tr><td>Seventh College GE</td><td>2024-25</td><td>Synthesis, Alternatives and High-Impact for first-year students. Some prose rules are manual.</td></tr>
+                <tr><td>Campus requirements</td><td>2024-25</td><td>Unit totals and climate change education. Writing, AHI, DEI, residency and GPA are manual.</td></tr>
+                <tr><td>Cognitive Science and Computer Science minors</td><td>2026-27</td><td>Partial, all marked needs review.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:36px">Known limitations</h3>
+          <ul class="plain">
+            <li>Only the programs above are encoded. Other majors and colleges are not supported yet.</li>
+            <li>Hundreds of prerequisite parses still need human review; those results carry an asterisk and a note.</li>
+            <li>Offering data exists only for MATH, DSC and CSE, and it is tentative.</li>
+            <li>Courses are allocated within each program; overlap limits between programs are checked and explained, not re-optimized automatically.</li>
+            <li>There is no automatic schedule generator and no interactive prerequisite graph.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" id="develop">
+        <div class="wrap two-col">
+          <div>
+            <h2>Run it yourself</h2>
+            <p class="muted">React, TypeScript and Vite for the app; a standard-library Python pipeline for the data. Node 20+ is required, and Python 3.12+ with uv only to rebuild data.</p>
+<pre><code>npm install
+npm run dev          # http://127.0.0.1:5173/app/
+npm test             # engine, storage and data tests
+npm run test:py      # prerequisite parser tests
+npm run build        # strict typecheck + production build</code></pre>
+          </div>
+          <div>
+            <h3>Updating data and adding programs</h3>
+<pre><code>npm run data:fetch     # polite, cached download
+npm run data:collect   # catalog, offerings, GE lists
+npm run data:build     # validate and publish</code></pre>
+            <p class="muted">Programs are JSON files that keep the catalog wording, sources and a review status for every requirement.
+              See <a href="https://github.com/sugar-glider27/course-atlas/blob/main/AGENTS.md">AGENTS.md</a> for how to add or
+              correct a rule, and the <a href="https://github.com/sugar-glider27/course-atlas#readme">README</a> for details.</p>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <div class="wrap">
+        <span>CourseAtlas is an unofficial planning aid and is not affiliated with or endorsed by UC San Diego.</span>
+        <span><a href="./app/">Open the app</a> · <a href="https://github.com/sugar-glider27/course-atlas">GitHub repository</a></span>
+      </div>
+    </footer>
   </body>
 </html>

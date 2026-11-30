@@ -114,6 +114,8 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
   a color in a component. Check both themes before committing UI work.
 - Saving is automatic. The save state is always visible, and failures are loud.
 - Icons are generated from the master SVG by `scripts/render_icons.mjs`. Don't hand-edit the PNGs.
+- Docs screenshots come from `scripts/capture_screenshots.mjs` (demo profile only, dev server running).
+  Re-run it after visible UI changes so the project page never shows an outdated app.
 
 ## Style
 
@@ -128,7 +130,7 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
 ```text
 PROJECT_SPEC.md            product specification (owner's words; do not edit without asking)
 IMPLEMENTATION_PLAN.md     architecture, decisions, milestone status, and where to resume
-index.html                 documentation page (placeholder until milestone 8)
+index.html                 documentation page (src/docs/ has its CSS and entry; screenshots in public/screenshots)
 app/index.html             the application page (theme resolved before first paint)
 src/
   app/                     shell, sidebar, hash router
@@ -162,6 +164,7 @@ npm run data:fetch     download official pages into data/raw (polite, cached, gi
 npm run data:collect   catalog, offerings and GE lists → data/**/generated
 npm run data:build     merge, validate and publish public/data/v1 (+ data/reports/review-queue.json)
 node scripts/render_icons.mjs   regenerate app icons from assets/icon/atlas.svg
+node scripts/capture_screenshots.mjs   recapture docs screenshots (needs npm run dev)
 ```
 
 ## Adding or correcting academic rules

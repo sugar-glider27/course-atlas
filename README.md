@@ -11,7 +11,8 @@ CourseAtlas is an **unofficial** planning aid. Your official degree audit and yo
 authority. Verify important decisions with them.
 
 Status: in active development for a DSC 190 final project (due December 9, 2026).
-**Live app:** <https://sugar-glider27.github.io/course-atlas/app/> (deployed from `main` by GitHub Actions).
+**Live app:** <https://sugar-glider27.github.io/course-atlas/app/> · **Project page:** <https://sugar-glider27.github.io/course-atlas/>
+(both deployed from `main` by GitHub Actions).
 See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestone status and next steps.
 
 ---
@@ -43,7 +44,7 @@ npm install
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173/app/>. The documentation placeholder is at `/`. On first launch you can set
+Open <http://127.0.0.1:5173/app/>. The documentation page is at `/`. On first launch you can set
 up your profile or choose **Explore the demo profile**.
 
 ```bash
@@ -102,7 +103,6 @@ To add or correct a program, see "Adding or correcting academic rules" in [AGENT
 
 ## Known limitations
 
-- The documentation page at `/` is still a placeholder; the page with screenshots is still to come.
 - The allocation search considers one program at a time. Overlap rules are checked afterwards and
   explained; courses are not automatically re-allocated across programs.
 - About 530 courses have prerequisite logic that needs review. These results carry an asterisk and a note.

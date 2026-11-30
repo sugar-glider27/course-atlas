@@ -42,9 +42,10 @@ milestone's details are under §6 "M… status".
    at https://sugar-glider27.github.io/course-atlas/app/ (Test and Deploy both passed; the live app loads
    its data with no errors). Still to check on the owner's Mac: Safari *Add to Dock*. Originally planned: add `.github/workflows/test.yml` and `deploy.yml` (GitHub Pages), verify the deployed `/app/`, the
    manifest, and Safari *Add to Dock* on the owner's Mac.
-6. **Documentation page and submission (M8).** Replace the placeholder `index.html` with the project page
-   (overview, motivation, walkthrough, real screenshots, data sources, links). Then write `submission.txt`
-   with the real URLs.
+6. **Documentation page and submission (M8).** The project page is built (2026-11-30): `index.html` with
+   `src/docs/`, an original contour-map illustration (inline SVG on theme tokens; the Geisel image is not
+   used), and six demo-profile screenshots from `scripts/capture_screenshots.mjs`. Checked in light, dark and
+   at 390 px. Next: write `submission.txt` with the real URLs.
 7. **Quality pass (M8).** A Playwright end-to-end run of the acceptance scenario (PROJECT_SPEC §38), keyboard
    dragging, the mobile layout, print output, an accessibility review in both themes, and screenshots.
 
