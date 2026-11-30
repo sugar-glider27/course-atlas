@@ -10,8 +10,9 @@ plan the courses you could take, with an explanation for every result.
 CourseAtlas is an **unofficial** planning aid. Your official degree audit and your advisors are the
 authority. Verify important decisions with them.
 
-Status: in active development for a DSC 190 final project (due December 9, 2026). It is not deployed
-yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestone status and next steps.
+Status: in active development for a DSC 190 final project (due December 9, 2026).
+**Live app:** <https://sugar-glider27.github.io/course-atlas/app/> (deployed from `main` by GitHub Actions).
+See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestone status and next steps.
 
 ---
 
@@ -101,7 +102,7 @@ To add or correct a program, see "Adding or correcting academic rules" in [AGENT
 
 ## Known limitations
 
-- Not deployed yet. GitHub Pages deployment and the documentation page with screenshots are still to come.
+- The documentation page at `/` is still a placeholder; the page with screenshots is still to come.
 - The allocation search considers one program at a time. Overlap rules are checked afterwards and
   explained; courses are not automatically re-allocated across programs.
 - About 530 courses have prerequisite logic that needs review. These results carry an asterisk and a note.
