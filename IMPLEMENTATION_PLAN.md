@@ -100,7 +100,7 @@ All fetches were sequential, unauthenticated and low-volume. Raw pages are kept 
 | Catalog curriculum pages (`curric/MATH-ug`, `DSC-ug`, `CSE-ug`, `COGS-ug`) | 200, HTML | Narrative prose and lists. Not machine-structured. | Authoritative but complex (depth sequences, petitions, footnotes). | Encode **by hand** into the program data, with source citations per group. No automated parse. |
 | Math planned offerings (`?year=2025-2026`, `2026-2027`, `2027-2028`) | 200, HTML | 3 tables (lower, upper, graduate). Columns `COURSE, NAME, LECT, FALL, WINTER, SPRING`, with instructor names per section. | Department-published and tentative. Three academic years are available, which provides history too. | Automated collector producing per-term `tentative` offerings. Past years become `historical`. |
 | CSE tentative offerings | Page embeds a **published Google Sheet**. The CSV export works (`pub?output=csv`, 106 rows) | `Course #, Title, Fall 2026, Winter 2027, Spring 2027`, with instructor or blank in each term column. IDs look like `CSE-008A`. | Department-published and tentative. A blank cell means unknown, not "not offered". | Automated collector from the CSV, normalizing `CSE-008A` → `CSE 8A`. |
-| DSC course offerings | 200, HTML | Mostly **patterns** ("DSC 140A: typically Winter", "DSC 180A: Fall only"), not term-specific tables. | Tentative and qualitative. | A separate status, `typical-pattern`, which the UI shows as "usually offered Winter" and never as a scheduled offering. Hand-encoded from the page with a citation. |
+| DSC course offerings | 200, HTML | **Correction (M1):** a term-by-term table (`Course #, Title, Quarter`, including DSC 190 topic titles for 2026-FA to 2027-SP), plus "typically Winter" notes. | Tentative. | Collected automatically from the table as `tentative`, with topics kept. The "typically" notes may become `typical-pattern` later. |
 | Seventh College first-year GE lists | 200, HTML | Area headings ("Arts – 2 courses"), then subject groups, then `DEPT-NUM - Title` lines. **571 distinct course codes.** Some have tags such as "(also DEI)". | Official college list. | Automated collector. This replaces the hand-picked subset in `programs.json` (22 to 39 courses per area) with the full list. |
 | Senate Regulations 600 and 635, Registrar overlap page | 200 | Prose. The Registrar page renders its case breakdown ("Double Major, Single Minor"…) in a way that plain HTML text extraction doesn't show. | Authoritative, but needs careful reading. | Hand-encoded policy constants with citations. The prior session already found a **Registrar vs HDSI discrepancy** on minor overlap with two majors. That case stays `requires-review`. |
 | Schedule of Classes / WebReg | Public Schedule of Classes is a form app. WebReg needs SSO. | — | — | **Out of scope** for the first release. No `confirmed` offerings unless a public, static source appears. |
@@ -198,6 +198,14 @@ then print view. Dark mode is no longer on the cut list, because the owner asked
 colors come only from theme tokens. Don't cut: correctness labels, the persistence and backup path, the requirement engine for AM and DS.
 
 ---
+
+### M1 status (2026-11-29)
+
+Done: the `/app/` multi-page split; a polite cached fetcher (100 sources); a full 2026-27 catalog collector (7,712 courses, 7 headings logged as unparsed); the prerequisite parser (agrees with 97 of 116 manual reviews, and the rest differ only where it is more cautious); offerings for MATH, CSE and DSC (704 records); the Seventh first-year GE lists; `build_data.py` publishing `public/data/v1` (1,403 courses), with `data/reports/review-queue.json`; TS Zod models, term ordering and contract tests.
+
+Carried into M2 and later: the **2024-25 program encoding** (AM, DS, Seventh) and the minors; topic tags; hand rules for the GE list prose ("any upper-division language course", LIHL suffix families, 195–199 high-impact); `render_icons.mjs` and the manifest; owner review of the queue (244 courses, prioritized by the owner's likely courses).
+
+Pipeline commands: `npm run data:fetch`, `npm run data:collect`, `npm run data:build`, `npm run test:py`, `npm test`.
 
 ## 7. Technical risks
 
