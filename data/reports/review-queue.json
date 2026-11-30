@@ -1,0 +1,2473 @@
+{
+ "reviewQueue": [
+  {
+   "id": "BILD 3",
+   "text": null,
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CHEM 6A",
+   "text": "CHEM 4, or AP Chemistry score of 3, or Math Placement Exam qualifying score, or AP Calculus AB score of 2, or MATH 3C or higher.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 1",
+   "text": null,
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 9",
+   "text": null,
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 14A",
+   "text": null,
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 14B",
+   "text": "COGS 14A.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 100",
+   "text": "COGS 1 or COGS 10.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 101A",
+   "text": "COGS 1.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 101B",
+   "text": "COGS 1. Recommended: COGS 101A.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 101C",
+   "text": "COGS 1 and 14A.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 107A",
+   "text": "BILD 12 or COGS 17.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 107B",
+   "text": "COGS 107A.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 107C",
+   "text": "COGS 107B and its prerequisites.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "COGS 108",
+   "text": "CSE 11 or CSE 8A or COGS 18 or DSC 10 or MAE 8.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 4GS",
+   "text": "MATH 10A or MATH 20A; department approval, and corequisite of CSE 6GS.",
+   "notes": [
+    "unrecognized text: corequisite"
+   ]
+  },
+  {
+   "id": "CSE 5",
+   "text": "none. For students to develop a high-level understanding of the AI field. Not for students who plan to study AI, computer science, or data science. Students may only receive credit for one of CSE 5, CSE 5R, or CSE 25.",
+   "notes": [
+    "clause not understood: For students to develop a high-level understanding of the AI field",
+    "clause not understood: Not for students who plan to study AI, computer science, or data science",
+    "unrecognized text: Students may only receive credit for"
+   ]
+  },
+  {
+   "id": "CSE 5R",
+   "text": "none. For students to develop a high-level understanding of the AI field. Not for students who plan to study AI, computer science, or data science. This is a distance education course. Students may only receive credit for one of CSE 5, CSE 5R, or CSE 25.",
+   "notes": [
+    "clause not understood: For students to develop a high-level understanding of the AI field",
+    "clause not understood: Not for students who plan to study AI, computer science, or data science",
+    "unrecognized text: Students may only receive credit for"
+   ]
+  },
+  {
+   "id": "CSE 6GS",
+   "text": "MATH 10A or MATH 20A; department approval, and corequisite of CSE 4GS.",
+   "notes": [
+    "unrecognized text: corequisite"
+   ]
+  },
+  {
+   "id": "CSE 8A",
+   "text": "restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 11",
+   "text": "restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 12",
+   "text": "CSE 8B or CSE 11; restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 15L",
+   "text": "CSE 8B or CSE 11 or CSE 12 or DSC 30; restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 20",
+   "text": "CSE 11 or CSE 6R or CSE 8A or CSE 8B or ECE 15. Prerequisite courses must have been completed with a grade of C– or better; restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 21",
+   "text": "CSE 20 or MATH 15A or MATH 31CH; students who have completed MATH 154 or MATH 184 or MATH 188 previously or concurrently may not receive credit for CSE 21; restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 25",
+   "text": "COGS 18 or CSE 11 or CSE 6R or CSE 8A or CSE 8B or DSC 20. Restricted to students within the CS29 major. All other students will be allowed as space permits. This course is intended for students with no prior AI or ML experience. This course is intended for students with no prior AI or ML experience. Students may receive credit for one of the following: CSE 5, CSE 5R, or CSE 25.",
+   "notes": [
+    "clause not understood: This course is intended for students with no prior AI or ML experience",
+    "clause not understood: This course is intended for students with no prior AI or ML experience",
+    "unrecognized text: following:",
+    "unrecognized text: Students may receive credit for"
+   ]
+  },
+  {
+   "id": "CSE 29",
+   "text": "CSE 11 or CSE 8B or ECE 15; two units of credit offered for CSE 29 if CSE 15L taken previously.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 30",
+   "text": "CSE 15L or CSE 29 or ECE 15; restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 55",
+   "text": "CSE 12 and CSE 25 and CSE 15L or CSE 29 and MATH 18 or MATH 31AH and MATH 20C or MATH 31BH; restricted to students within the CS29 major. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 91",
+   "text": "majors only.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "CSE 99",
+   "text": "lower-division standing. Completion of thirty units at UC San Diego with a UC San Diego GPA of 3.0. Special Studies form required. Department stamp required. Consent of instructor and approval of the department.",
+   "notes": [
+    "clause not understood: Completion of thirty units at UC San Diego with a UC San Diego GPA of 3.0",
+    "clause not understood: Special Studies form required"
+   ]
+  },
+  {
+   "id": "CSE 100",
+   "text": "CSE 21 or MATH 154 or MATH 158 or MATH 184 or MATH 188 and CSE 12 and CSE 15L or CSE 29 or ECE 15; restricted to undergraduates. Graduate students will be allowed as space permits. Students may not receive credit for both CSE 100R and CSE 100.",
+   "notes": [
+    "Catalog prose mixes 'or' and 'and' without parentheses; grouping chosen by reader, confirm with department.",
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 100R",
+   "text": "CSE 21 or MATH 154 or MATH 158 or MATH 184 or MATH 188 and CSE 12 and CSE 15L or CSE 29 or ECE 15. This course is a distance education course. Students may not receive credit for both CSE 100R and CSE 100.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 101",
+   "text": "CSE 21 or MATH 154 or MATH 158 or MATH 184 or MATH 188 and CSE 12 or DSC 30; restricted to undergraduates. Graduate students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 103",
+   "text": "MATH 20B and CSE 21 or MATH 154 or MATH 158 or MATH 184 or MATH 188; restricted to CS25, CS26, CS27, CS28, and CS29 majors. Other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 105",
+   "text": "CSE 12 and CSE 20 or MATH 109 or MATH 15A or MATH 31CH and CSE 21 or MATH 100A or MATH 103A or MATH 154 or MATH 158 or MATH 184 or MATH 188; restricted to CS25, CS26, CS27, CS29, EC26, and MA30 majors. Other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 106",
+   "text": "MATH 18 or MATH 31AH and MATH 20C or MATH 31BH and CSE 21 or DSC 40B or MATH 154 or MATH 158 or MATH 184 or MATH 188.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 107",
+   "text": "CSE 21 or MATH 154 or MATH 158 or MATH 184 or MATH 188 and CSE 101 and CSE 105; restricted to students within the CS25, CS26, CS27, CS28, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 118",
+   "text": "any course from the following: COGS 102C or COGS 121 or COGS 184 or COGS 184GS or CSE 131 or CSE 132B or ECE 111 or ECE 118 or ECE 191 or ECE 192.",
+   "notes": [
+    "unrecognized text: any from following:"
+   ]
+  },
+  {
+   "id": "CSE 120",
+   "text": "CSE 15L or CSE 29 and CSE 30 and CSE 100 or CSE 100R and CSE 101; restricted to students within the CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 122",
+   "text": "CSE 30 or ECE 30 and CSE 101 or ECE 141A and CSE 110 or ECE 141B.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 123",
+   "text": "CSE 15L or CSE 29 and CSE 101 and CSE 110; restricted to students within the CS25, CS26, EC26, CS27, CS28, and CS29 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 124",
+   "text": "CSE 15L or CSE 29 and CSE 101 and CSE 110; restricted to students within the CS25, CS26, CS27, CS28, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 125",
+   "text": "senior standing with substantial programming experience, and consent of instructor. Department stamp required.",
+   "notes": [
+    "unrecognized text: substantial programming experience"
+   ]
+  },
+  {
+   "id": "CSE 127",
+   "text": "CSE 21 or MATH 154 or MATH 158 or MATH 184 or MATH 188 and CSE 120 or CSE 123 or CSE 124 or ECE 158A or ECE 158B; restricted to students within the CS25, CS26, CS27, CS28, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 130",
+   "text": "CSE 12 and CSE 100 or CSE 100R and CSE 105; restricted to students within the CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 131",
+   "text": "CSE 30 and CSE 100 or CSE 100R and CSE 105 and CSE 130; restricted to CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 141",
+   "text": "CSE 30 or ECE 30 and CSE 140; restricted to CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 141L",
+   "text": "CSE 30 or ECE 30 and CSE 140; restricted to CS25, CS26, CS27, CS28, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 142",
+   "text": "CSE 30 or ECE 30 and CSE 100 or CSE 100R. Restricted to students within CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 142L",
+   "text": "CSE 30 or ECE 30 and CSE 100 or CSE 100R. Restricted to students within the CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 145",
+   "text": "instructor approval required, by application only.",
+   "notes": [
+    "unrecognized text: by application only"
+   ]
+  },
+  {
+   "id": "CSE 150A",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186 and MATH 20A and MATH 18 or MATH 31AH; restricted to students within the CS25, CS26, CS27, CS29, EC26, and DS25 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 150B",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186 and CSE 100 or CSE 100R; restricted to students within the CS25, CS26, CS27, CS29, EC26, and DS25 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 151A",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186 and MATH 18 or MATH 31AH and MATH 20C or MATH 31BH; restricted to students within the CS25, CS26, CS27, CS29, EC26, and DS25 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 151B",
+   "text": "MATH 20C or MATH 31BH and BENG 134 or COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186 or SE 125 and COGS 118A or COGS 118B or COGS 188 or CSE 151A or DSC 140B or ECE 175A; restricted to students within the CS25, CS26, CS27, CS28, CS29, EC26, and DS25 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 152A",
+   "text": "MATH 18 or MATH 31AH and CSE 12 or DSC 30 and CSE 15L or CSE 29 or DSC 80; Python programming experience recommended; restricted to students within the CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 153",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and BENG 100 or BENG 134 or COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186; restricted to students within the CS25, CS26, CS27, CS28, CS29, EC26, and DS25 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 153R",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and BENG 100 or BENG 134 or COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186; restricted to students within the CS25, CS26, CS27, CS28, CS29, EC26, and DS25 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 156",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and BENG 134 or COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186; restricted to students within the CS25, CS26, CS27, CS29, and EC26 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 158",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and BENG 100 or BENG 134 or COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186; restricted to students within the CS25, CS26, CS27, CS29, EC26, and DS25 majors. All other students will be allowed as space permits. May be coscheduled with CSE 258. Students may not receive credit for CSE 158 and CSE 158R or DSC 148.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 158R",
+   "text": "CSE 12 or DSC 40B and CSE 15L or CSE 29 or DSC 80 and BENG 100 or BENG 134 or COGS 118D or CSE 103 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186; restricted to students within the CS25, CS26, CS27, CS28, CS29, EC26, and DS25 majors. All other students will be allowed as space permits. This course is a distance education course. May be coscheduled with CSE 258R. Students may not receive credit for CSE 158R and CSE 158 or DSC 148.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "CSE 166",
+   "text": "DSC 40B or MATH 18 or MATH 31AH and CSE 100 or CSE 100R or DSC 80.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 170",
+   "text": "COGS 108 or CSE 12 or DSC 30 and COGS 1 or COGS 10 or DSGN 1 or ENG 100D.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 175",
+   "text": "instructor approval required to ensure sufficient project experience to be successful in the course. No credit offered for CSE 175 if ECE 150 taken previously or concurrently.",
+   "notes": [
+    "unrecognized text: to ensure sufficient project experience to be successful",
+    "unrecognized text: No credit offered for if taken previously",
+    "adjacent conditions without a conjunction read as 'and'",
+    "concurrent enrollment allowed; which courses it applies to needs review"
+   ]
+  },
+  {
+   "id": "CSE 181",
+   "text": "CSE 100 or CSE 100R and CSE 101 and BIMM 100 or CHEM 114C; restricted to BE28, BI34, CH37, and CS27 majors. Students may receive credit for one of the following: CSE 181, BIMM 181, BENG 181, or CSE 181R.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND",
+    "unrecognized text: following:",
+    "unrecognized text: Students may receive credit for"
+   ]
+  },
+  {
+   "id": "CSE 181R",
+   "text": "CSE 100 or CSE 100R and CSE 101 and BIMM 100 or CHEM 114C; restricted to BE28, BI34, CH37, and CS27 majors. This course is a distance education course. Students may receive credit for one of the following: CSE 181, BIMM 181, BENG 181, or CSE 181R.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND",
+    "unrecognized text: following:",
+    "unrecognized text: Students may receive credit for"
+   ]
+  },
+  {
+   "id": "CSE 184",
+   "text": "BIMM 181 or BENG 181 or CSE 181, BENG 182 or BIMM 182 or CSE 182 or CHEM 182. Bioinformatics majors only.",
+   "notes": [
+    "comma list without a conjunction read as 'all'"
+   ]
+  },
+  {
+   "id": "CSE 185",
+   "text": "CSE 11 or CSE 8B and CSE 12 and MATH 20C or MATH 31BH and BILD 1 and BIEB 123 or BILD 4 or BIMM 101 or CHEM 109.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 193",
+   "text": "consent of the department chair. Department stamp required.",
+   "notes": [
+    "unrecognized text: chair"
+   ]
+  },
+  {
+   "id": "CSE 194",
+   "text": "AAS 10 or CSE 12 or ECE 35 or ETHN 3 or HILD 7A or LTEN 27 and CAT 125 or CAT 125R or CAT 3 or DOC 3 or HUM 2 or MCWP 125 or MCWP 125R or MCWP 50 or MCWP 50R or MMW 121 or MMW 121R or MMW 122 or MMW 13 or SYN 2 or WCWP 100 or WCWP 10B.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "CSE 197",
+   "text": "consent of the instructor and approval of the department required. Students may receive credit for one of the following: CSE 197 or CSE 197C. Restricted to CS25, CS26, CS27, and CS29 majors only.",
+   "notes": [
+    "unrecognized text: following:",
+    "unrecognized text: Students may receive credit for"
+   ]
+  },
+  {
+   "id": "CSE 197C",
+   "text": "department approval. Restricted to CS25, CS26, CS27, and CS29 majors only. Students may receive credit for one of the following: CSE 197C or CSE 197.",
+   "notes": [
+    "unrecognized text: following:",
+    "unrecognized text: Students may receive credit for"
+   ]
+  },
+  {
+   "id": "CSE 199H",
+   "text": "Admission to the CSE department honors program. Consent of the instructor. Department stamp required.",
+   "notes": [
+    "clause not understood: Admission to the CSE department honors program"
+   ]
+  },
+  {
+   "id": "CSE 206A",
+   "text": "CSE 202, CSE 200, or concurrent.",
+   "notes": [
+    "concurrent enrollment allowed; which courses it applies to needs review"
+   ]
+  },
+  {
+   "id": "CSE 211",
+   "text": "undergraduate major in computer science or extensive industrial experience.",
+   "notes": [
+    "clause not understood: undergraduate major in computer science or extensive industrial experience."
+   ]
+  },
+  {
+   "id": "CSE 218",
+   "text": "none. Restricted to students within the CS75, CS78, CS89, CS88, CS77, CS80, CS81, CS83, and CS76 majors. All other students will be allowed as space permits. May be taken for credit up to twenty-five times.",
+   "notes": [
+    "clause not understood: May be taken for credit up to twenty-five times."
+   ]
+  },
+  {
+   "id": "CSE 223B",
+   "text": "CSE 221, CSE 222A, or consent of instructor.",
+   "notes": [
+    "comma list without a conjunction read as 'all'"
+   ]
+  },
+  {
+   "id": "CSE 231",
+   "text": "restricted to students within the CS75, CS76, CS78, CS88, and CS89 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "CSE 237A",
+   "text": "basic courses in digital hardware, algorithms and data structures, elementary calculus, and probability; or consent of instructor.",
+   "notes": [
+    "clause not understood: basic courses in digital hardware, algorithms and data structures, elementary calculus, and probability; or consent of instructor."
+   ]
+  },
+  {
+   "id": "CSE 237B",
+   "text": "CSE 237A; or basic courses in programming, algorithms and data structures, elementary calculus, discrete math, computer architecture; or consent of instructor.",
+   "notes": [
+    "unrecognized text: basic programming algorithms data structures elementary calculus discrete math computer architecture"
+   ]
+  },
+  {
+   "id": "CSE 237C",
+   "text": "CSE 237A; or basic courses in algorithms and data structures, elementary calculus, discrete math, symbolic logic, computer architecture; or consent of instructor.",
+   "notes": [
+    "unrecognized text: basic algorithms data structures elementary calculus discrete math symbolic logic computer architecture"
+   ]
+  },
+  {
+   "id": "CSE 241A",
+   "text": "layout (CSE 165 or ECE 260A) and logic design (CSE 140 or ECE 111), or consent of instructor.",
+   "notes": [
+    "unrecognized text: layout logic design"
+   ]
+  },
+  {
+   "id": "CSE 244A",
+   "text": "none. Restricted to students within the CS75, CS78, CS89, CS88, CS77, CS80, CS81, CS83, and CS76 majors. All other students will be allowed as space permits.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "CSE 252B",
+   "text": "MATH 10D and MATH 20A–F or equivalent.",
+   "notes": [
+    "unrecognized text: –F"
+   ]
+  },
+  {
+   "id": "CSE 273",
+   "text": "course is restricted to students in the following major codes: CS75, CS76, and CS78. Graduate students in other major codes will be allowed if space permits.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "CSE 276E",
+   "text": "instructor approval required to ensure sufficient programming and project experience to be successful in the course.",
+   "notes": [
+    "unrecognized text: to ensure sufficient programming project experience to be successful"
+   ]
+  },
+  {
+   "id": "CSE 280A",
+   "text": "CSE 202 preferred or consent of instructor.",
+   "notes": [
+    "unrecognized text: preferred"
+   ]
+  },
+  {
+   "id": "CSE 283",
+   "text": "Pharm 201, BENG 202/CSE 282, or consent of instructor.",
+   "notes": [
+    "unrecognized text: /CSE",
+    "adjacent conditions without a conjunction read as 'and'",
+    "comma list without a conjunction read as 'all'"
+   ]
+  },
+  {
+   "id": "CSE 290",
+   "text": "consent of instructor. (Offered as faculty resources permit.)",
+   "notes": [
+    "clause not understood: (Offered as faculty resources permit.)"
+   ]
+  },
+  {
+   "id": "CSE 291",
+   "text": "consent of instructor. S/U grades permitted. Offered as faculty resources permit.",
+   "notes": [
+    "clause not understood: S/U grades permitted",
+    "clause not understood: Offered as faculty resources permit."
+   ]
+  },
+  {
+   "id": "CSE 292",
+   "text": "CSE graduate status.",
+   "notes": [
+    "clause not understood: CSE graduate status."
+   ]
+  },
+  {
+   "id": "CSE 293",
+   "text": "CSE graduate student status. (CS 75, 76, 77, 78, 79, 80, 81) (S/U grades only.)",
+   "notes": [
+    "clause not understood: CSE graduate student status",
+    "restriction wording inside a prerequisite clause: (CS 75, 76, 77, 78, 79, 80, 81) (S/U grades only.)",
+    "comma list without a conjunction read as 'all'",
+    "unrecognized text: S/U grades only."
+   ]
+  },
+  {
+   "id": "CSE 299",
+   "text": "consent of faculty.",
+   "notes": [
+    "clause not understood: consent of faculty."
+   ]
+  },
+  {
+   "id": "CSE 599",
+   "text": "consent of faculty. UC San Diego 9500 Gilman Dr. La Jolla, CA 92093 (858) 534-2230 Copyright © 2026 Regents of the University of California. All rights reserved.",
+   "notes": [
+    "clause not understood: consent of faculty",
+    "clause not understood: UC San Diego 9500 Gilman Dr",
+    "clause not understood: La Jolla, CA 92093 (858) 534-2230 Copyright © 2026 Regents of the University of California",
+    "clause not understood: All rights reserved."
+   ]
+  },
+  {
+   "id": "DSC 10",
+   "text": "none.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 10R",
+   "text": "none.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 20",
+   "text": "DSC 10/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 20R",
+   "text": "DSC 10/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 30",
+   "text": "DSC 20/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 30R",
+   "text": "DSC 20/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 40A",
+   "text": "DSC 10/R, (MATH 20C or MATH 31BH) and (MATH 18 or MATH 20F or MATH 31AH). Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 40AR",
+   "text": "DSC 10/R, (MATH 20C or MATH 31BH) and (MATH 18 or MATH 20F or MATH 31AH). Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 40B",
+   "text": "DSC 20/R and 40A/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 40BR",
+   "text": "DSC 20/R and 40A/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 80",
+   "text": "DSC 30/R and DSC 40A/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 80R",
+   "text": "DSC 30/R and DSC 40A/R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 90",
+   "text": "DSC 10. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 95",
+   "text": "DSC 10. Students must have applied for and been accepted as a tutor for a DSC course for the first time; enrollment in DSC 95 is required for these students.",
+   "notes": [
+    "unrecognized text: Students must have applied for been accepted as tutor for DSC for first time for these students"
+   ]
+  },
+  {
+   "id": "DSC 96",
+   "text": "none. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 97",
+   "text": "(MATH 20C or MATH 31BH), and (MATH 18 or MATH 31AH), and DSC 20 and DSC 40A. Completion of thirty units at UC San Diego with a university GPA of 3.0. Special Studies form, consent of the instructor, and approval of the department required. Priority enrollment is given to data science majors DS25. Restricted to first-year and sophomore level students.",
+   "notes": [
+    "clause not understood: Completion of thirty units at UC San Diego with a university GPA of 3.0",
+    "unrecognized text: Special Studies form"
+   ]
+  },
+  {
+   "id": "DSC 98",
+   "text": "(MATH 20C or MATH 31BH) and (MATH 18 or MATH 31AH) and DSC 20 and DSC 40A. Completion of thirty units at UC San Diego with a university GPA of 3.0. Special Studies form, consent of the instructor, and approval of the department required. Priority enrollment is given to data science majors DS25. Restricted to first-year and sophomore level students.",
+   "notes": [
+    "clause not understood: Completion of thirty units at UC San Diego with a university GPA of 3.0",
+    "unrecognized text: Special Studies form"
+   ]
+  },
+  {
+   "id": "DSC 99",
+   "text": "(MATH 20C or MATH 31BH) and (MATH 18 or MATH 31AH) and DSC 20 and DSC 40A. Completion of thirty units at UC San Diego with a university GPA of 3.0. Special Studies form, consent of the instructor, and approval of the department required. Priority enrollment is given to data science majors DS25. Restricted to first-year and sophomore level students.",
+   "notes": [
+    "clause not understood: Completion of thirty units at UC San Diego with a university GPA of 3.0",
+    "unrecognized text: Special Studies form"
+   ]
+  },
+  {
+   "id": "DSC 100",
+   "text": "DSC 40B/R and DSC 80/R. Restricted to students with upper-division standing. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 102",
+   "text": "DSC 100. Restricted to students with upper-division standing. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 104",
+   "text": "DSC 100. Restricted to students with upper-division standing. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 106",
+   "text": "DSC 80/R. Restricted to students with upper-division standing. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 123A",
+   "text": "(MATH 20C or MATH 31BH) and (MATH 18 or MATH 31 AH). Students may not receive credit for both DSC 123A and MATH 173A. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 123B",
+   "text": "DSC 123A or MATH 173A. Students may not receive credit for both DSC 123B and MATH 173B. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 140A",
+   "text": "DSC 80/R and (ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 183 or MATH 186). Restricted to students with upper-division standing. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 140B",
+   "text": "DSC 80/R and (ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 183 or MATH 186). Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 148",
+   "text": "(DSC 40B or CSE 12) and (DSC 80 or CSE 15L or CSE 29) and (MATH 180A or MATH 180B or MATH 181A or MATH 183 or MATH 186 or CSE 103 or ECE 109 or ECON 120A or MAE 108). Students may not receive credit for DSC 148 and CSE 158 or CSE 158R. Restricted to students within the DS25 major. All other students will be allowed as space permits.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 155",
+   "text": "MATH 180A and (MATH 18 or MATH 31AH). Students will not receive credit for both MATH 182 and DSC 155. Completion of MATH 102 is encouraged but not required.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 180A",
+   "text": "DSC 102 and MATH 189 and DSC 140B or CSE 151A or COGS 188 or CSE 158 or CSE 158R or DSC 148 or DSC 140A or CSE 151A and DSC 106. Restricted to students with upper-division standing. Restricted to students within the DS25 major.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 180B",
+   "text": "DSC 180A. Students are only cleared to enroll into the discussion section associated with their DSC 180A discussion section. Restricted to students with upper-division standing. Restricted to students within the DS25 major.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 190",
+   "text": "department and instructor approval required to monitor enrollment and to ensure that students have the sufficient educational background for a given topic. Restricted to students with upper-division standing.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 191",
+   "text": "restricted to students with upper-division standing. Department and instructor approval is required to monitor enrollment and to ensure that students have the sufficient educational background for a given topic.",
+   "notes": [
+    "unrecognized text: Department to monitor to ensure that students have sufficient educational background for given topic"
+   ]
+  },
+  {
+   "id": "DSC 197",
+   "text": "restricted to students with upper-division standing. Consent of the instructor and approval of the department. An application for Special Studies must be filed with the Registrar’s office after approval from the instructor and the department chair.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 200",
+   "text": "none. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "DSC 202",
+   "text": "none. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 205",
+   "text": "DSC 210 or ECE 269 and DSC 212 and DSC 240. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "DSC 207R",
+   "text": "none. Restricted to major codes DS78 and DS79. All other students with graduate standing may be considered as space permits.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 210",
+   "text": "none. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 212",
+   "text": "none. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 214",
+   "text": "none. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 215",
+   "text": "none. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 215R",
+   "text": "none. Restricted to major codes DS78 and DS79. All other students with graduate standing may be considered as space permits.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 231",
+   "text": "none. The class is designed for electronic enthusiasts who are quick learners on new embedded, sensor network devices. Restricted to students within the DS75 and DS76 major.",
+   "notes": [
+    "clause not understood: The class is designed for electronic enthusiasts who are quick learners on new embedded, sensor network devices"
+   ]
+  },
+  {
+   "id": "DSC 242",
+   "text": "none. Restricted to DS75 and DS76 students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 250",
+   "text": "none. Restricted to DS75 and DS76 students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 252",
+   "text": "none. Restricted to DS75 and DS76 students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 253",
+   "text": "none. Restricted to DS75 and DS76 students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 254",
+   "text": "DSC 210 or ECE 269 and DSC 212. Need to verify background in signal processing from undergraduate or other graduate courses. Restricted to DS75 and DS76 students.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND",
+    "clause not understood: Need to verify background in signal processing from undergraduate or other graduate courses"
+   ]
+  },
+  {
+   "id": "DSC 260",
+   "text": "none. Restricted to DS75 and DS76 students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 270",
+   "text": "DSC 240. Students should be comfortable reading research papers with a critical perspective; have prior course work in machine learning (e.g., DSC 240); and have some interest in interpretability and explainability for your research or career. Restricted to major codes DS75 and DS76.",
+   "notes": [
+    "unrecognized text: e.g.",
+    "unrecognized text: Students should be comfortable reading research papers critical perspective have work machine learning have some interest interpretability explainability for your research career"
+   ]
+  },
+  {
+   "id": "DSC 294",
+   "text": "none. Only first-year PhD students are eligible.",
+   "notes": [
+    "clause not understood: Only first-year PhD students are eligible."
+   ]
+  },
+  {
+   "id": "DSC 295",
+   "text": "none. Restricted to DS76 students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 297",
+   "text": "none. Restricted to DS75 and DS76 students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 299",
+   "text": "none. Restricted to graduate-level students.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "DSC 500",
+   "text": "DSC 500 is for selected teaching assistants only; therefore, consent of instructor is required.",
+   "notes": [
+    "unrecognized text: for selected teaching assistants only therefore",
+    "comma list without a conjunction read as 'all'"
+   ]
+  },
+  {
+   "id": "DSC 599",
+   "text": "Consent of faculty required. Only graduate students who are TAing for the first time in the data science program are eligible to enroll. UC San Diego 9500 Gilman Dr. La Jolla, CA 92093 (858) 534-2230 Copyright © 2026 Regents of the University of California. All rights reserved.",
+   "notes": [
+    "clause not understood: Consent of faculty required",
+    "clause not understood: Only graduate students who are TAing for the first time in the data science program are eligible to enroll",
+    "clause not understood: UC San Diego 9500 Gilman Dr",
+    "clause not understood: La Jolla, CA 92093 (858) 534-2230 Copyright © 2026 Regents of the University of California",
+    "clause not understood: All rights reserved."
+   ]
+  },
+  {
+   "id": "ECON 1",
+   "text": null,
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 3",
+   "text": "ECON 1.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 100A",
+   "text": "ECON 1 and MATH 10C or 20C or 31BH.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 120A",
+   "text": "ECON 1; and MATH 10C or 20C or 31BH.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 120B",
+   "text": "ECON 120A or ECE 109 or MAE 108 or MATH 180A or MATH 183 or MATH 186.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 120C",
+   "text": "ECON 120B or MATH 181B.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 2",
+   "text": "Math Placement Exam qualifying score.",
+   "notes": [
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 3B",
+   "text": "Math Placement Exam qualifying score.",
+   "notes": [
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 3C",
+   "text": "Math Placement Exam qualifying score or MATH 3B.",
+   "notes": [
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 4C",
+   "text": "Math Placement Exam qualifying score, or MATH 3C, or AP Precalculus score of 4 or 5, or AP Calculus AB score (or subscore) of 2.",
+   "notes": [
+    "unrecognized text: subscore",
+    "unrecognized text: AP Calculus AB score",
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 10A",
+   "text": "Math Placement Exam qualifying score, or AP Precalculus score of 4 or 5, or AP Calculus AB score of 2, or MATH 3C, or MATH 4C.",
+   "notes": [
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 10B",
+   "text": "AP Calculus AB score of 3, 4, or 5 (or equivalent AB subscore on BC exam), or MATH 10A, or MATH 20A.",
+   "notes": [
+    "unrecognized text: AB subscore on BC exam",
+    "unrecognized text: 4 5",
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 10C",
+   "text": "AP Calculus BC score of 3, 4, or 5, or MATH 10B, or MATH 20B.",
+   "notes": [
+    "unrecognized text: 4 5",
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 11",
+   "text": "AP Calculus BC score of 3, 4, or 5, or MATH 10B or MATH 20B.",
+   "notes": [
+    "unrecognized text: 4 5",
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 18",
+   "text": "Math Placement Exam qualifying score, or AP Calculus AB score of 3 (or equivalent AB subscore on BC exam), or MATH 4C, or MATH 10A, or MATH 20A. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 20A",
+   "text": "Math Placement Exam qualifying score, or AP Precalculus score of 5, or AP Calculus AB score of 3 (or equivalent AB subscore on BC exam), or MATH 4C or MATH 10A.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 20B",
+   "text": "AP Calculus AB score of 4 or 5, or AP Calculus BC score of 3, or MATH 20A with a grade of C– or better, or MATH 10B with a grade of C– or better, or MATH 10C with a grade of C– or better.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 20C",
+   "text": "AP Calculus BC score of 4 or 5, or MATH 20B with a grade of C– or better.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 20D",
+   "text": "MATH 20C or MATH 31BH and MATH 18 or MATH 31AH with a grade of C– or better. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 20E",
+   "text": "MATH 18 or MATH 20F or MATH 31AH and MATH 20C (or MATH 21C) or MATH 31BH with a grade of C– or better.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 31AH",
+   "text": "AP Calculus BC score of 5. Students without an AP Math BC score of 5 may enroll with a prerequisite of MATH 20A-B with a grade of A or better in each. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 31BH",
+   "text": "MATH 31AH with a grade of B– or better, or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 31CH",
+   "text": "MATH 31BH with a grade of B– or better, or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 96",
+   "text": "AP Calculus AB score of 4 or more, or AP Calculus BC score of 3 or more, or MATH 20A.",
+   "notes": [
+    "unrecognized text: more more",
+    "an examination or placement route is included; scores are checked by hand"
+   ]
+  },
+  {
+   "id": "MATH 99R",
+   "text": "Must be of first-year standing and a Regent’s Scholar.",
+   "notes": [
+    "clause not understood: Must be of first-year standing and a Regent’s Scholar."
+   ]
+  },
+  {
+   "id": "MATH 100A",
+   "text": "MATH 31CH or MATH 109 or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 100B",
+   "text": "MATH 100A or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 102",
+   "text": "MATH 18 or MATH 20F or MATH 31AH and MATH 20C. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 103A",
+   "text": "MATH 31CH or MATH 109 or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 103B",
+   "text": "MATH 103A or MATH 100A or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 109",
+   "text": "MATH 18 or MATH 20F or MATH 31AH, and MATH 20C. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 110",
+   "text": "MATH 18 or MATH 20F or MATH 31AH and MATH 20D and MATH 20E or MATH 31CH. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 121A",
+   "text": "EDS 30/MATH 95 and MATH 31CH or MATH 109. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "unrecognized text: /MATH",
+    "adjacent conditions without a conjunction read as 'and'",
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 130",
+   "text": "MATH 18 or MATH 20F or MATH 31AH and MATH 20D. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 140A",
+   "text": "MATH 31CH or MATH 109. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 140B",
+   "text": "MATH 140A or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 142A",
+   "text": "MATH 31CH or MATH 109. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 142B",
+   "text": "MATH 142A or MATH 140A. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 150A",
+   "text": "MATH 20E or MATH 31CH and either MATH 18 or MATH 20F or MATH 31AH. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 152",
+   "text": "MATH 20D and either MATH 18 or MATH 20F or MATH 31AH. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 154",
+   "text": "MATH 31CH or MATH 109. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 157",
+   "text": "MATH 18 or MATH 20F or MATH 31AH and one of BILD 62, COGS 18 or CSE 5A or CSE 6R or CSE 8A or CSE 11 or DSC 10 or ECE 15 or ECE 143 or MATH 189. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 163",
+   "text": "MATH 20B or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 170A",
+   "text": "MATH 18 or MATH 31AH, and MATH 20C or MATH 31BH and CSE 20 or MATH 15A or MATH 31CH or MATH 109. Students who have not completed the listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 170B",
+   "text": "MATH 170A.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 170C",
+   "text": "MATH 20D or 21D and MATH 170B, or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 171A",
+   "text": "MATH 18 or MATH 20F or MATH 31AH, and MATH 20C. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 171B",
+   "text": "MATH 20C or MATH 31BH and MATH 171A or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 173A",
+   "text": "MATH 20C or MATH 31BH and MATH 18 or 31AH. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "Catalog prose mixes 'or' and 'and' without parentheses; grouping chosen by reader, confirm with department.",
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 173B",
+   "text": "DSC 123A or MATH 173A. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 174",
+   "text": "Math 20D or MATH 21D, and either MATH 20F or MATH 31AH, or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 180A",
+   "text": "Math 20C or MATH 31BH, or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 180B",
+   "text": "MATH 20D and either MATH 18 or MATH 20F or MATH 31AH, and MATH 109 or MATH 31CH, and MATH 180A. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 181A",
+   "text": "MATH 180A, and MATH 18 or MATH 20F or MATH 31AH, and MATH 20C. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 183",
+   "text": "MATH 20C or MATH 31BH, or consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 184",
+   "text": "MATH 31CH or MATH 109. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 185",
+   "text": "MATH 181A, or ECON 120B, and either MATH 18 or MATH 20F or MATH 31AH, and MATH 20C or MATH 31BH. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "mixed conjunctions after commas; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 187B",
+   "text": "MATH 187A and MATH 18 or MATH 31AH. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 188",
+   "text": "MATH 31CH or MATH 109 and MATH 18 or MATH 31AH and MATH 100A or 103A. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "'and' and 'or' mixed without commas or parentheses; OR grouped inside AND"
+   ]
+  },
+  {
+   "id": "MATH 189",
+   "text": "MATH 18 or MATH 20F or MATH 31AH, and MATH 20C and one of BENG 134, CSE 103, ECE 109, ECON 120A, MAE 108, MATH 180A, MATH 183, MATH 186, or SE 125. Students who have not completed listed prerequisites may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 194",
+   "text": "MATH 20D, and either MATH 18 or MATH 20F or MATH 31AH, and MATH 180A. Students who have not completed listed prerequisites may enroll with consent of instructor. Students completing ECON 120A instead of MATH 180A must obtain consent of instructor to enroll.",
+   "notes": [
+    "unrecognized text: Students completing instead must obtain to enroll",
+    "adjacent conditions without a conjunction read as 'and'",
+    "adjacent conditions without a conjunction read as 'and'"
+   ]
+  },
+  {
+   "id": "MATH 196",
+   "text": "upper-division status.",
+   "notes": [
+    "clause not understood: upper-division status."
+   ]
+  },
+  {
+   "id": "MATH 199H",
+   "text": "admission to the Honors Program in mathematics, department stamp.",
+   "notes": [
+    "text present but no academic condition was extracted"
+   ]
+  },
+  {
+   "id": "MATH 200A",
+   "text": "graduate standing in MA75, MA76, MA77, MA80, MA81. All other students may enroll with consent of instructor.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MATH 210A",
+   "text": "MATH 20D-E-F, 140A/142A, or consent of instructor.",
+   "notes": [
+    "unrecognized text: /142A",
+    "comma list without a conjunction read as 'all'"
+   ]
+  },
+  {
+   "id": "MATH 210C",
+   "text": "MATH 210B or consent of instructor. (S)",
+   "notes": [
+    "clause not understood: (S)"
+   ]
+  },
+  {
+   "id": "MATH 211A",
+   "text": "graduate standing. Nongraduate students may enroll with consent of instructor. May be taken for credit nine times. (S/U grades only.)",
+   "notes": [
+    "clause not understood: May be taken for credit nine times"
+   ]
+  },
+  {
+   "id": "MATH 211B",
+   "text": "graduate standing. Nongraduate students may enroll with consent of instructor. May be taken for credit nine times. (S/U grades only.)",
+   "notes": [
+    "clause not understood: May be taken for credit nine times"
+   ]
+  },
+  {
+   "id": "MATH 240A",
+   "text": "graduate standing in MA75, MA76, MA77, MA80, MA81. All other students may enroll with consent of instructor.",
+   "notes": [
+    "unrecognized text: MA75 MA76 MA77 MA80 MA81"
+   ]
+  },
+  {
+   "id": "MATH 242",
+   "text": "MATH 240C, students who have not completed MATH 240C may enroll with consent of instructor.",
+   "notes": [
+    "unrecognized text: students who have not may enroll",
+    "adjacent conditions without a conjunction read as 'and'",
+    "comma list without a conjunction read as 'all'"
+   ]
+  },
+  {
+   "id": "MATH 259A",
+   "text": "graduate standing in mathematics, physics, or engineering, or consent of instructor.",
+   "notes": [
+    "unrecognized text: mathematics physics engineering"
+   ]
+  },
+  {
+   "id": "MATH 259B",
+   "text": "graduate standing in mathematics, physics, or engineering, or consent of instructor.",
+   "notes": [
+    "unrecognized text: mathematics physics engineering"
+   ]
+  },
+  {
+   "id": "MATH 259C",
+   "text": "graduate standing in mathematics, physics, or engineering, or consent of instructor.",
+   "notes": [
+    "unrecognized text: mathematics physics engineering"
+   ]
+  },
+  {
+   "id": "MATH 280B",
+   "text": "a grade of B or better required in MATH 280A. Students who have not completed MATH 280A may enroll with consent of instructor.",
+   "notes": [
+    "minimum grade applied to every course in the clause"
+   ]
+  },
+  {
+   "id": "MATH 280C",
+   "text": "a grade of B or better required in MATH 280B. Students who have not completed MATH 280B may enroll with consent of instructor.",
+   "notes": [
+    "minimum grade applied to every course in the clause"
+   ]
+  },
+  {
+   "id": "MATH 281A",
+   "text": "advanced calculus and basic probability theory or consent of instructor.",
+   "notes": [
+    "clause not understood: advanced calculus and basic probability theory or consent of instructor."
+   ]
+  },
+  {
+   "id": "MATH 281B",
+   "text": "advanced calculus and basic probability theory or consent of instructor.",
+   "notes": [
+    "clause not understood: advanced calculus and basic probability theory or consent of instructor."
+   ]
+  },
+  {
+   "id": "MATH 281C",
+   "text": "advanced calculus and basic probability theory or consent of instructor.",
+   "notes": [
+    "clause not understood: advanced calculus and basic probability theory or consent of instructor."
+   ]
+  },
+  {
+   "id": "MATH 282A",
+   "text": "graduate standing or consent of instructor. (S/U grades permitted.)",
+   "notes": [
+    "clause not understood: (S/U grades permitted.)"
+   ]
+  },
+  {
+   "id": "MATH 282B",
+   "text": "MATH 282A or consent of instructor. (S/U grades permitted.)",
+   "notes": [
+    "clause not understood: (S/U grades permitted.)"
+   ]
+  },
+  {
+   "id": "MATH 283",
+   "text": "one year of calculus, one statistics course or consent of instructor.",
+   "notes": [
+    "clause not understood: one year of calculus, one statistics course or consent of instructor."
+   ]
+  },
+  {
+   "id": "MATH 294",
+   "text": "MATH 180A (or equivalent probability course) or consent of instructor.",
+   "notes": [
+    "unrecognized text: probability"
+   ]
+  },
+  {
+   "id": "MATH 299",
+   "text": "consent of instructor. (S/U grades permitted.)",
+   "notes": [
+    "clause not understood: (S/U grades permitted.)"
+   ]
+  },
+  {
+   "id": "MATH 500",
+   "text": "consent of adviser. (S/U grades only.) UC San Diego 9500 Gilman Dr. La Jolla, CA 92093 (858) 534-2230 Copyright © 2026 Regents of the University of California. All rights reserved.",
+   "notes": [
+    "clause not understood: consent of adviser",
+    "clause not understood: La Jolla, CA 92093 (858) 534-2230 Copyright © 2026 Regents of the University of California",
+    "clause not understood: All rights reserved."
+   ]
+  },
+  {
+   "id": "MUS 6",
+   "text": "none.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "MUS 7",
+   "text": "none.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "PHIL 13",
+   "text": null,
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "PHIL 16",
+   "text": null,
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "SYN 1",
+   "text": "Seventh College students only, completion of UC Entry Level Writing requirement, must be taken for a letter grade to count toward Seventh College general-education requirements. Duplicate credit with SYN 1R.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "SYN 1R",
+   "text": "Seventh College students only, completion of UC Entry Level Writing requirement, must be taken for a letter grade to count toward Seventh College general-education requirements. Duplicate credit with SYN 1.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "SYN 2",
+   "text": "Seventh College students only, SYN 1/1R, must be taken for a letter grade to count toward Seventh College general-education requirements. Duplicate credit with SYN 2R.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "SYN 2R",
+   "text": "Seventh College students only, SYN 1/1R, must be taken for a letter grade to count toward Seventh College general-education requirements. Duplicate credit with SYN 2.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "SYN 100",
+   "text": "restricted to Seventh College students only, upper-division standing, completion of SYN 1/1R and SYN 2/2R, must be taken for a letter grade to count toward Seventh College general-education requirements.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "VIS 1",
+   "text": "none.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  }
+ ],
+ "parserReviewDisagreements": [
+  {
+   "id": "BILD 3",
+   "parsed": "<none>",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "CHEM 6A",
+   "parsed": "all(<unknown>|any(<exam>|<exam>|<exam>|CHEM 4|MATH 3C))",
+   "reviewed": "any(<unknown>|CHEM 4|MATH 3C)"
+  },
+  {
+   "id": "COGS 1",
+   "parsed": "<none>",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "COGS 9",
+   "parsed": "<none>",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "COGS 14A",
+   "parsed": "<none>",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "COGS 107C",
+   "parsed": "all(<unknown>|COGS 107B)",
+   "reviewed": "all(COGS 107A|COGS 107B|any(BILD 12|COGS 17))"
+  },
+  {
+   "id": "DSC 180A",
+   "parsed": "all(DSC 102|DSC 106|MATH 189|any(COGS 188|CSE 151A|CSE 151A|CSE 158|CSE 158R|DSC 140A|DSC 140B|DSC 148))",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "DSC 190",
+   "parsed": "all(<permission>|<unknown>)",
+   "reviewed": "<permission>"
+  },
+  {
+   "id": "DSC 197",
+   "parsed": "all(<permission>|<permission>)",
+   "reviewed": "<permission>"
+  },
+  {
+   "id": "ECON 1",
+   "parsed": "<none>",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "MATH 18",
+   "parsed": "any(<exam>|<exam>|<permission>|<unknown>|MATH 10A|MATH 20A|MATH 4C)",
+   "reviewed": "any(<permission>|<unknown>|MATH 10A|MATH 20A|MATH 4C)"
+  },
+  {
+   "id": "MATH 20A",
+   "parsed": "any(<exam>|<exam>|<exam>|<unknown>|MATH 10A|MATH 4C)",
+   "reviewed": "any(<unknown>|MATH 10A|MATH 4C)"
+  },
+  {
+   "id": "MATH 20B",
+   "parsed": "any(<exam>|<exam>|MATH 10B|MATH 10C|MATH 20A)",
+   "reviewed": "any(<unknown>|MATH 10B|MATH 10C|MATH 20A)"
+  },
+  {
+   "id": "MATH 20C",
+   "parsed": "any(<exam>|MATH 20B)",
+   "reviewed": "any(<unknown>|MATH 20B)"
+  },
+  {
+   "id": "MATH 31AH",
+   "parsed": "any(<exam>|<permission>|all(<unknown>|MATH 20A|MATH 20B))",
+   "reviewed": "any(<permission>|<unknown>|all(MATH 20A|MATH 20B))"
+  },
+  {
+   "id": "MATH 200A",
+   "parsed": "any(<permission>|all(<standing>|<unknown>))",
+   "reviewed": "any(<permission>|<unknown>)"
+  },
+  {
+   "id": "PHIL 13",
+   "parsed": "<none>",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "PHIL 16",
+   "parsed": "<none>",
+   "reviewed": "<unknown>"
+  },
+  {
+   "id": "SYN 100",
+   "parsed": "all(<standing>|any(SYN 1|SYN 1R)|any(SYN 2|SYN 2R))",
+   "reviewed": "all(any(SYN 1|SYN 1R)|any(SYN 2|SYN 2R))"
+  }
+ ],
+ "staleReviews": [],
+ "unresolvedPrerequisiteReferences": {
+  "BE 25": [
+   "MAE 170"
+  ],
+  "BE 27": [
+   "MAE 170"
+  ],
+  "BENG 102": [
+   "BENG 140A",
+   "BENG 140B"
+  ],
+  "BENG 110": [
+   "MAE 150"
+  ],
+  "BENG 120": [
+   "BIMM 100"
+  ],
+  "BIBC 100": [
+   "CHEM 114C"
+  ],
+  "BIBC 103": [
+   "BIMM 100"
+  ],
+  "BIEB 100": [
+   "BIEB 143",
+   "HDS 181",
+   "MGT 153"
+  ],
+  "BIPN 100R": [
+   "BIPN 102"
+  ],
+  "CAT 1": [
+   "CAT 2",
+   "CAT 2CE"
+  ],
+  "CENG 100": [
+   "CENG 113",
+   "CENG 122"
+  ],
+  "CENG 101C": [
+   "CENG 122"
+  ],
+  "CENG 102": [
+   "CENG 122"
+  ],
+  "CENG 15": [
+   "CENG 113",
+   "NANO 110"
+  ],
+  "CHEM 114A": [
+   "CHEM 109",
+   "CHEM 114C"
+  ],
+  "CHEM 140B": [
+   "CHEM 143C",
+   "CHEM 145"
+  ],
+  "CHEM 140BH": [
+   "CHEM 143C",
+   "CHEM 145"
+  ],
+  "CHEM 143A": [
+   "CHEM 109",
+   "CHEM 143C"
+  ],
+  "CHEM 143AH": [
+   "CHEM 143C"
+  ],
+  "CHEM 143AM": [
+   "CHEM 109",
+   "CHEM 143C"
+  ],
+  "CHEM 40AH": [
+   "BIMM 100",
+   "CHEM 43A",
+   "CHEM 43AM",
+   "CHEM 151"
+  ],
+  "CHEM 40BH": [
+   "BIMM 100",
+   "CHEM 143C",
+   "CHEM 145"
+  ],
+  "CHEM 7L": [
+   "CHEM 43A",
+   "CHEM 43AM"
+  ],
+  "CHEM 7LM": [
+   "CHEM 43A",
+   "CHEM 43AM"
+  ],
+  "COGS 102B": [
+   "COGS 102C"
+  ],
+  "COGS 184GS": [
+   "CSE 118"
+  ],
+  "CS 75": [
+   "CSE 293"
+  ],
+  "CS 76": [
+   "CSE 293"
+  ],
+  "CS 77": [
+   "CSE 293"
+  ],
+  "CS 78": [
+   "CSE 293"
+  ],
+  "CS 79": [
+   "CSE 293"
+  ],
+  "CS 80": [
+   "CSE 293"
+  ],
+  "CS 81": [
+   "CSE 293"
+  ],
+  "CSE 123A": [
+   "CSE 222A",
+   "CSE 222B"
+  ],
+  "CSE 150": [
+   "COGS 118A",
+   "COGS 181"
+  ],
+  "CSE 151": [
+   "COGS 118A"
+  ],
+  "CSE 152": [
+   "CSE 152B"
+  ],
+  "CSE 242A": [
+   "CSE 248"
+  ],
+  "CSE 250B": [
+   "CSE 252C"
+  ],
+  "CSE 252": [
+   "CSE 252C"
+  ],
+  "CSE 5A": [
+   "MATH 157"
+  ],
+  "CSE 7": [
+   "COGS 109"
+  ],
+  "DOC 1": [
+   "DOC 2"
+  ],
+  "ECE 16": [
+   "ECE 143"
+  ],
+  "ECE 17": [
+   "ECE 141A"
+  ],
+  "ECE 192": [
+   "CSE 118"
+  ],
+  "ECE 45": [
+   "ECE 118"
+  ],
+  "EDS 30": [
+   "MATH 121A"
+  ],
+  "EDS 95": [
+   "MATH 121A"
+  ],
+  "FMPH 101": [
+   "PH 193",
+   "PH 193R",
+   "PH 194",
+   "PH 194R"
+  ],
+  "FMPH 102": [
+   "PH 193",
+   "PH 193R",
+   "PH 194",
+   "PH 194R"
+  ],
+  "FMPH 110": [
+   "PH 193",
+   "PH 193R",
+   "PH 194",
+   "PH 194R"
+  ],
+  "FMPH 120": [
+   "PH 193",
+   "PH 193R",
+   "PH 194",
+   "PH 194R"
+  ],
+  "FMPH 193": [
+   "PH 193",
+   "PH 193R",
+   "PH 194",
+   "PH 194R"
+  ],
+  "FMPH 194": [
+   "PH 194",
+   "PH 194R"
+  ],
+  "FMPH 244A": [
+   "PHB 244B"
+  ],
+  "FMPH 244B": [
+   "MATH 213"
+  ],
+  "FMPH 40": [
+   "PH 45",
+   "PH 101",
+   "PH 102",
+   "PH 110",
+   "PH 120",
+   "PH 193",
+   "PH 193R",
+   "PH 194",
+   "PH 194R"
+  ],
+  "GPA 3": [
+   "USP 190"
+  ],
+  "HDP 1": [
+   "HDS 133"
+  ],
+  "ICAM 102": [
+   "VIS 145B"
+  ],
+  "LIAB 1A": [
+   "LIAB 1B",
+   "LIAB 1BX"
+  ],
+  "LIAB 1AX": [
+   "LIAB 1B",
+   "LIAB 1BX"
+  ],
+  "LIFR 1A": [
+   "LIFR 1B",
+   "LIFR 1BX"
+  ],
+  "LIFR 1AX": [
+   "LIFR 1B",
+   "LIFR 1BX"
+  ],
+  "LIFR 3": [
+   "LTFR 2A"
+  ],
+  "LIGM 1A": [
+   "LIGM 1B",
+   "LIGM 1BX"
+  ],
+  "LIGM 1AX": [
+   "LIGM 1B",
+   "LIGM 1BX"
+  ],
+  "LIHI 1A": [
+   "LIHI 1B",
+   "LIHI 1BX"
+  ],
+  "LIHI 1AX": [
+   "LIHI 1B",
+   "LIHI 1BX"
+  ],
+  "LIIT 1A": [
+   "LIIT 1B",
+   "LIIT 1BX"
+  ],
+  "LIIT 1AX": [
+   "LIIT 1B",
+   "LIIT 1BX"
+  ],
+  "LIIT 3": [
+   "LTIT 2A"
+  ],
+  "LIIT 4": [
+   "LTIT 2A"
+  ],
+  "LIPO 1A": [
+   "LIPO 1B",
+   "LIPO 1BX"
+  ],
+  "LIPO 1AX": [
+   "LIPO 1B",
+   "LIPO 1BX"
+  ],
+  "LISL 1A": [
+   "LISL 1B",
+   "LISL 1BX"
+  ],
+  "LISL 1AR": [
+   "LISL 1B",
+   "LISL 1BX"
+  ],
+  "LISL 1AX": [
+   "LISL 1B",
+   "LISL 1BX"
+  ],
+  "LISP 1A": [
+   "LISP 1B",
+   "LISP 1BX"
+  ],
+  "LISP 1AX": [
+   "LISP 1B",
+   "LISP 1BX"
+  ],
+  "LISP 3": [
+   "LTSP 2A"
+  ],
+  "LISP 4": [
+   "LTSP 2A"
+  ],
+  "LTFR 3": [
+   "LTFR 2B"
+  ],
+  "LTFR 4": [
+   "LTFR 2B",
+   "LTFR 2C"
+  ],
+  "LTFR 5": [
+   "LTFR 2C"
+  ],
+  "LTGM 1C": [
+   "LTGM 2A"
+  ],
+  "LTGM 1CX": [
+   "LTGM 2A"
+  ],
+  "LTGM 3": [
+   "LTGM 2A"
+  ],
+  "LTGM 4": [
+   "LTGM 2B"
+  ],
+  "LTGM 5": [
+   "LTGM 2C"
+  ],
+  "LTIT 1C": [
+   "LTIT 2A"
+  ],
+  "LTIT 4": [
+   "LTIT 2B"
+  ],
+  "LTKO 1A": [
+   "LTKO 1B"
+  ],
+  "LTRU 1B": [
+   "LTRU 1C"
+  ],
+  "LTSP 100B": [
+   "LTSP 166"
+  ],
+  "LTSP 2D": [
+   "LTSP 3F"
+  ],
+  "LTSP 2E": [
+   "LTSP 100F"
+  ],
+  "LTSP 3": [
+   "LTSP 2B"
+  ],
+  "LTSP 4": [
+   "LTSP 2B",
+   "LTSP 2C"
+  ],
+  "LTSP 5": [
+   "LTSP 2C"
+  ],
+  "MAE 101A": [
+   "MAE 104"
+  ],
+  "MAE 101B": [
+   "MAE 104"
+  ],
+  "MAE 107": [
+   "MAE 150"
+  ],
+  "MAE 130A": [
+   "MAE 131A",
+   "MAE 150"
+  ],
+  "MAE 130C": [
+   "MAE 155A"
+  ],
+  "MAE 131": [
+   "SE 142"
+  ],
+  "MAE 131AR": [
+   "SE 142",
+   "SE 160A"
+  ],
+  "MAE 140": [
+   "MAE 170"
+  ],
+  "MAE 2": [
+   "ECE 148",
+   "MAE 148",
+   "MAE 150",
+   "MAE 155A"
+  ],
+  "MAE 3": [
+   "ECE 148",
+   "MAE 148",
+   "MAE 150",
+   "MAE 156A"
+  ],
+  "MAE 30A": [
+   "MAE 30B",
+   "MAE 131A",
+   "MAE 150"
+  ],
+  "MAE 40": [
+   "MAE 170"
+  ],
+  "MAE 8": [
+   "COGS 108",
+   "NANO 110"
+  ],
+  "MATH 10D": [
+   "CSE 252B"
+  ],
+  "MATH 200": [
+   "MATH 251A",
+   "MATH 251B",
+   "MATH 251C"
+  ],
+  "MATH 20F": [
+   "DSC 40A",
+   "DSC 40AR",
+   "MAE 108",
+   "MATH 20E",
+   "MATH 102",
+   "MATH 109",
+   "MATH 110",
+   "MATH 111A",
+   "MATH 130",
+   "MATH 150A",
+   "MATH 152",
+   "MATH 155A",
+   "MATH 157",
+   "MATH 168A",
+   "MATH 171A",
+   "MATH 174",
+   "MATH 180B",
+   "MATH 181A",
+   "MATH 185",
+   "MATH 189",
+   "MATH 194",
+   "MATH 210A",
+   "MATH 274",
+   "NANO 110",
+   "PHYS 4C",
+   "PHYS 4D",
+   "PHYS 4E"
+  ],
+  "MATH 21C": [
+   "MATH 20E"
+  ],
+  "MATH 21D": [
+   "MATH 170C",
+   "MATH 174",
+   "MATH 274"
+  ],
+  "MATH 250": [
+   "MATH 251A",
+   "MATH 251B",
+   "MATH 251C"
+  ],
+  "MC 25": [
+   "MAE 21",
+   "MAE 104",
+   "MAE 170"
+  ],
+  "MC 27": [
+   "MAE 104",
+   "MAE 156A",
+   "MAE 170"
+  ],
+  "MC 29": [
+   "MAE 104",
+   "MAE 170"
+  ],
+  "MC 30": [
+   "MAE 104",
+   "MAE 156A",
+   "MAE 170"
+  ],
+  "MC 35": [
+   "MAE 21",
+   "MAE 104",
+   "MAE 170"
+  ],
+  "MMW 12R": [
+   "MMW 13"
+  ],
+  "MMW 2": [
+   "ENG 100D"
+  ],
+  "MUS 171": [
+   "MUS 172"
+  ],
+  "MUS 2C": [
+   "MUS 137A"
+  ],
+  "MUS 33B": [
+   "MUS 33C"
+  ],
+  "NANO 102": [
+   "NANO 110"
+  ],
+  "NANO 104": [
+   "NANO 110"
+  ],
+  "NANO 15": [
+   "NANO 110"
+  ],
+  "PHARM 201": [
+   "BENG 202",
+   "BENG 203",
+   "CSE 282",
+   "CSE 283"
+  ],
+  "PHB 244A": [
+   "PHB 244B"
+  ],
+  "PHYS 2AR": [
+   "ASTR 150",
+   "ASTR 154",
+   "BENG 140B"
+  ],
+  "PHYS 2BL": [
+   "PHYS 2DL"
+  ],
+  "PSYC 116A": [
+   "PSYC 116B"
+  ],
+  "SE 101A": [
+   "MAE 131A",
+   "MAE 150"
+  ],
+  "SE 101B": [
+   "SE 101C",
+   "SE 160A"
+  ],
+  "SE 103": [
+   "SE 150A"
+  ],
+  "SE 104": [
+   "MAE 155A"
+  ],
+  "SE 105": [
+   "SE 160A"
+  ],
+  "SE 110A": [
+   "SE 142",
+   "SE 160A",
+   "SE 181"
+  ],
+  "SE 110B": [
+   "SE 142",
+   "SE 150A"
+  ],
+  "SE 121": [
+   "MAE 150"
+  ],
+  "SE 130A": [
+   "SE 130B",
+   "SE 150A"
+  ],
+  "SE 2": [
+   "MAE 155A"
+  ],
+  "SE 27": [
+   "MAE 104"
+  ],
+  "SOCL 60": [
+   "SOCI 109"
+  ],
+  "TDMV 1": [
+   "TDMV 110"
+  ],
+  "TDMV 2": [
+   "TDMV 120"
+  ],
+  "TDMV 3": [
+   "TDMV 130"
+  ],
+  "VIS 141A": [
+   "VIS 141B"
+  ],
+  "VIS 142": [
+   "VIS 145A"
+  ],
+  "VIS 147A": [
+   "VIS 147B"
+  ],
+  "WARR 11A": [
+   "LTWR 8A",
+   "LTWR 8B",
+   "LTWR 8C",
+   "PHIL 27",
+   "POLI 27"
+  ],
+  "WARR 11B": [
+   "LTWR 8A",
+   "LTWR 8B",
+   "LTWR 8C",
+   "PHIL 27"
+  ]
+ }
+}
