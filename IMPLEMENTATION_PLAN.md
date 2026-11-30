@@ -179,9 +179,19 @@ dark mode. Don't cut: correctness labels, the persistence and backup path, the r
 ## 8. Decisions for the owner
 
 - **D1 Prior work.** Keep the three commits and adopt the untracked files: commit the reviews, the program data and the validator, with the reviews marked `needs-review`. *Recommended.* The alternative is to start over.
-- **D2 Minors to explore.** Data Science excludes the CS minor, so a CS minor what-if shows the incompatibility explicitly. Proposal: fully encode **one or two minors the owner would actually consider** with AM + DS. The Cognitive Science minor is already partly encoded. Which minors are genuinely of interest?
-- **D3 Catalog year.** Requirements follow the catalog year a student is held to. Which catalog year does the owner's degree audit use for AM, DS and Seventh? If it isn't 2026-27, encode that year first (2026-27 can follow).
-- **D3b Admission pathway.** First-year or transfer for Seventh? This decides which GE tree matters most.
+- **D2 Minors to explore (answered 2026-11-29: finance, business, biology, cognitive science).** All four exist, and none is barred for AM + DS in the current catalog text:
+  - *Finance* (Rady, `MGT-ug`): 28 units. One core course (MGT 180/R or 181) plus six electives. The electives include MATH 193A/B and MATH 194, so a course could count toward both AM and the minor: a real major/minor overlap case. Letter grade only. No more than 8 lower-division units.
+  - *Business* (Rady, RSM-MN-002): the DSC page bars it only for *Business* Data Science majors, not Data Science.
+  - *Biology* (School of Biological Sciences): 28 units, at least 20 upper-division, C– or better in letter-graded courses. Prerequisite chains are long (BILD and CHEM), which is a good test for the planner.
+  - *Cognitive Science*: already partly encoded.
+  - Related options worth showing in the what-if list: Accounting (Rady), and Economics or Business Economics (ECON).
+  - **Encoding order:** Finance, then Cognitive Science, then Business, then Biology. Finance and Cognitive Science overlap most with the majors, and Biology has the most prerequisites. The validator gets one regression test per minor. Double-minor overlap (Finance + Business) stays `requires-review` until its rule is verified.
+- **D3 Catalog year (owner: entered Fall 2024 as a first-year student, Seventh College).** Findings:
+  - UCSD has no single catalog-year rule. The catalog's "Changes in Requirements" policy says only that changes must not "substantially hinder" continuing students. Departments and colleges decide the details, so the binding year is whatever the student's degree audit shows for each program.
+  - The requirements did change across years. Applied Math's programming and science options differ between 2025-26 and 2026-27 (for example, CSE 5A, the PHYS 2 options and MATH 174 left the list, and DSC 20 and MATH 170B were added). The Data Science unit totals are the same across 2024-25, 2025-26 and 2026-27, but some course lists need a line-by-line comparison.
+  - **Design decision:** the catalog year is set **per program** in the profile, not once globally. Program datasets are keyed by `(programId, catalogYear)`. **Course** prerequisites and offerings always come from the catalog for the target term, because a future enrollment follows the prerequisites that apply then.
+  - **Plan:** encode **2024-25** for AM, DS and Seventh (first-year) as the primary target. Keep the existing 2026-27 encoding as a second year, which enables a "compare with the newer catalog" what-if. Still open: the owner confirms the catalog year their audit shows for AM and DS (it may be the year they declared rather than 2024-25).
+- **D3b Admission pathway: resolved.** First-year. The Seventh first-year tree and the climate change requirement (CCER, for first-year students starting Fall 2024 or later) apply. Transfer rules stay encoded but secondary.
 - **D4 Allocation behavior.** Automatic exact allocation with user pins, with cross-program cases the rules don't settle shown as `needs-review`. Is that acceptable?
 - **D5 Recommendations.** Rule-based, itemized reasons with fixed default weights, and user-adjustable weights as a stretch goal?
 - **D6 Push timing.** Authorize creating the public GitHub repository and the first push around Dec 1 for an early Pages check?
