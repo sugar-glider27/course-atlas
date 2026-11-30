@@ -282,6 +282,8 @@ div.history-main { cursor: default; }
 .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 16px; margin: 0; }
 .kv div { display: flex; flex-direction: column; }
 .kv dt { color: var(--text-3); font-size: 12.5px; }
+.home-programs { list-style: none; margin: 12px 0 6px; padding: 0; display: grid; gap: 6px; }
+.home-programs li { display: flex; flex-direction: column; gap: 1px; padding-top: 6px; border-top: 1px solid var(--border); }
 .kv dd { margin: 0; font-weight: 600; font-size: 15px; }
 .quick-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 

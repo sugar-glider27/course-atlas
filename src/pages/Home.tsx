@@ -27,6 +27,7 @@ export function Home() {
   const next = nextTerm(profile.currentTerm)
   const current = profile.attempts.filter((a) => a.status === 'in-progress')
   const wishNext = profile.wishlist.filter((w) => (index.offeringsByCourse.get(w.courseId) ?? []).some((o) => o.termId === next))
+  const programViews = useMemo(() => derived.programViews().filter((v) => !v.missing), [derived])
   const programNames = profile.programs.map((p) => metadata.coverage.programs.find((x) => x.id === p.programId)?.name ?? p.programId)
 
   return (
@@ -45,7 +46,27 @@ export function Home() {
             <div><dt>Graduation target</dt><dd>{profile.graduationTerm ? termLabel(profile.graduationTerm) : <span className="muted">Not set</span>}</dd></div>
           </dl>
           {totals.partial && <p className="hint">Some units are variable or unknown, so totals are lower bounds.</p>}
-          <p className="hint">Requirement progress for your programs appears once the requirement engine is connected. Until then, no progress percentage is shown.</p>
+          {programViews.length === 0
+            ? <p className="hint">Choose your majors, minors and college in <a href={href('/settings')}>Profile & Settings</a> to see requirement progress.</p>
+            : (
+              <ul className="home-programs">
+                {programViews.map(({ view, hypothetical, programId, catalogYear }) => {
+                  const counted = view.requirements.filter((r) => r.state !== 'not-applicable')
+                  const c = view.counts
+                  return (
+                    <li key={`${programId}|${catalogYear}`}>
+                      <span>{view.program.name}{hypothetical && <> <Badge tone="info">Hypothetical</Badge></>}</span>
+                      <span className="muted small">
+                        <strong>{c.completed + c.exception}</strong> of {counted.length} requirements completed
+                        {c.planned > 0 && <> · {c.planned} covered by your plan</>}
+                        {c.manual > 0 && <> · {c.manual} manual {c.manual === 1 ? 'check' : 'checks'}</>}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          {programViews.length > 0 && <a className="small" href={href('/requirements')}>See every requirement</a>}
         </section>
 
         <section className="panel">
