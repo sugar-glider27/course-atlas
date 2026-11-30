@@ -509,3 +509,21 @@ div.history-main { cursor: default; }
 .whatif { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-m); font-size: 13px; }
 .whatif-label { font-weight: 600; color: var(--text-2); }
 .whatif-chip { display: inline-flex; align-items: center; gap: 2px; }
+
+/* ---------- Printing (advisor meetings) ---------- */
+.print-only { display: none; }
+@media print {
+  .print-only { display: block; font-size: 12px; color: #000; }
+  :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --text-2: #222; --text-3: #444; --border: #bbb; }
+  .sidebar, .detail-panel, .banner, .page-actions, .find-link, .icon-toggle { display: none !important; }
+  .shell { display: block; height: auto; }
+  .workspace { overflow: visible; }
+  .workspace-inner { padding: 0; }
+  .program-section, .req-row, .issue-bar { break-inside: avoid; }
+  .program-section { border: 0; padding: 0 0 12px; }
+  .req-main { grid-template-columns: 130px minmax(0, 1fr); }
+  .req-details { margin-left: 0; }
+  .req-details summary { display: none; }
+  .credit-chip { border-color: #999; }
+  a.source-link::after { content: " (" attr(href) ")"; font-size: 10px; }
+}

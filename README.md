@@ -104,8 +104,8 @@ To add or correct a program, see "Adding or correcting academic rules" in [AGENT
 - The allocation search considers one program at a time. Overlap rules are checked afterwards and
   explained; courses are not automatically re-allocated across programs.
 - About 530 courses have prerequisite logic that needs review. These results carry an asterisk and a note.
-- Plan comparison, a printable requirement summary, an interactive prerequisite graph and automatic
-  schedule generation are not built.
+- Plan comparison, an interactive prerequisite graph and automatic schedule generation are not built.
+  The printable requirement summary exists, but its print layout has not been checked on paper yet.
 - Offering data exists only for MATH, DSC and CSE.
 
 ## Project documents

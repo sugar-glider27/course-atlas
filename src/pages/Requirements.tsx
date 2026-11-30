@@ -5,13 +5,13 @@
 import { CheckCircle2, CircleDashed, CalendarClock, CircleHelp, ExternalLink, ListChecks, MinusCircle, Search, ShieldCheck, Wrench, XCircle } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { href, openCourse } from '../app/router'
-import { Badge, Empty, PageHeader, type Tone } from '../components/common/ui'
+import { Badge, Button, Empty, PageHeader, type Tone } from '../components/common/ui'
 import type { Credit, DisplayState, ProgramView, RequirementView } from '../engine/requirements/evaluate'
 import { termLabel } from '../models/terms'
 import { useDerived } from '../state/derived'
 import { useData } from '../data/DataContext'
 import { analyzeOverlap, type OverlapStatus } from '../engine/requirements/overlap'
-import { AlertTriangle, Info } from 'lucide-react'
+import { AlertTriangle, Info, Printer } from 'lucide-react'
 
 const STATE: Record<DisplayState, { label: string; tone: Tone; icon: ReactNode }> = {
   completed: { label: 'Completed', tone: 'ok', icon: <CheckCircle2 size={14} /> },
@@ -30,7 +30,12 @@ export function Requirements() {
   const views = derived.programViews()
   return (
     <div className="page">
+      <p className="print-only">CourseAtlas requirement summary, printed {new Date().toLocaleDateString()}. Unofficial planning aid: your official degree audit is the authority.</p>
       <PageHeader title="Requirements"
+        actions={<Button icon={<Printer size={15} />} onClick={() => {
+          document.querySelectorAll<HTMLDetailsElement>('.req-details').forEach((d) => { d.open = true })
+          window.print()
+        }}>Print summary</Button>}
         subtitle={<>Each program is checked three ways: completed courses only, then with this quarter's courses, then with your plan. Within a program a course counts toward one requirement, chosen to satisfy as many requirements as possible. Overlap limits between programs are checked below. <a href={href('/data')}>About the rules</a></>} />
       {views.length === 0 && (
         <Empty icon={<ListChecks size={28} />} title="No programs selected">
