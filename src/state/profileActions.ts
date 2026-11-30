@@ -1,0 +1,75 @@
+/**
+ * Profile mutations as plain functions on a draft copy. The store clones the profile, applies
+ * one of these, stamps updatedAt and saves. Keeping them pure makes them unit-testable.
+ */
+import { newId, type Attempt, type PreferenceLevel, type Profile, type ProgramSelection } from '../models/profile'
+
+export type AttemptInput = Omit<Attempt, 'id'>
+
+export function addAttempt(p: Profile, input: AttemptInput): string {
+  const id = newId('att')
+  p.attempts.push({ ...input, id })
+  // Completing or starting a course that was planned turns the plan entry into history in every
+  // plan, so it is never counted as both history and future coursework.
+  if (input.courseId && (input.status === 'completed' || input.status === 'in-progress')) {
+    for (const plan of p.plans) plan.placements = plan.placements.filter((x) => x.courseId !== input.courseId)
+  }
+  return id
+}
+
+export function updateAttempt(p: Profile, id: string, changes: Partial<AttemptInput>): void {
+  const a = p.attempts.find((x) => x.id === id)
+  if (!a) return
+  Object.assign(a, changes)
+  for (const key of Object.keys(a) as (keyof Attempt)[]) if (a[key] === undefined) delete a[key]
+}
+
+export function removeAttempt(p: Profile, id: string): void {
+  p.attempts = p.attempts.filter((x) => x.id !== id)
+}
+
+export function setCoursePreference(p: Profile, courseId: string, level: PreferenceLevel | null): void {
+  if (level === null || level === 'neutral') delete p.preferences.courses[courseId]
+  else p.preferences.courses[courseId] = level
+}
+
+export function setTopicPreference(p: Profile, area: 'departments' | 'topics', key: string, level: PreferenceLevel | null): void {
+  if (level === null || level === 'neutral') delete p.preferences[area][key]
+  else p.preferences[area][key] = level
+}
+
+export function isWishlisted(p: Profile, courseId: string): boolean {
+  return p.wishlist.some((w) => w.courseId === courseId)
+}
+
+export function toggleWishlist(p: Profile, courseId: string, now = new Date()): boolean {
+  if (isWishlisted(p, courseId)) {
+    p.wishlist = p.wishlist.filter((w) => w.courseId !== courseId)
+    return false
+  }
+  p.wishlist.push({ courseId, addedAt: now.toISOString() })
+  return true
+}
+
+export function setNote(p: Profile, courseId: string, text: string): void {
+  if (text.trim()) p.notes[courseId] = text
+  else delete p.notes[courseId]
+}
+
+export function setPrograms(p: Profile, programs: ProgramSelection[]): void {
+  p.programs = programs
+}
+
+/** Attempts for one course, most recent last (by entry order, since a term may be unknown). */
+export function attemptsFor(p: Profile, courseId: string): Attempt[] {
+  return p.attempts.filter((a) => a.courseId === courseId)
+}
+
+export type HistoryStatus = 'completed' | 'in-progress' | 'failed' | 'withdrawn' | null
+
+/** The most meaningful status of a course in the student's history: completed > in progress > failed > withdrawn. */
+export function historyStatus(p: Profile, courseId: string): HistoryStatus {
+  const statuses = new Set(attemptsFor(p, courseId).map((a) => a.status))
+  for (const s of ['completed', 'in-progress', 'failed', 'withdrawn'] as const) if (statuses.has(s)) return s
+  return null
+}

@@ -1,0 +1,100 @@
+/** Indexes over the public dataset, built once at load time. Pure functions, no React. */
+import type { Course, Offering, Prereq } from '../models/catalog'
+import { compareCourseIds, normalizeCourseId } from '../models/courseId'
+import { compareTerms } from '../models/terms'
+
+export interface CatalogIndex {
+  courses: Course[]
+  byId: Map<string, Course>
+  offeringsByCourse: Map<string, Offering[]>
+  /** courseId → courses whose prerequisite expression mentions it (any position, including OR alternatives). */
+  mentionedBy: Map<string, string[]>
+  departments: string[]
+  terms: string[]
+  search: (query: string) => Course[]
+}
+
+export function prereqCourseIds(expr: Prereq, out = new Set<string>()): Set<string> {
+  if (expr.type === 'course') out.add(expr.courseId)
+  else if (expr.type === 'all' || expr.type === 'any') for (const c of expr.children) prereqCourseIds(c, out)
+  return out
+}
+
+interface Entry { course: Course; code: string; compact: string; title: string; words: string[]; text: string }
+
+export function buildIndex(courses: Course[], offerings: Offering[]): CatalogIndex {
+  const sorted = [...courses].sort((a, b) => compareCourseIds(a.id, b.id))
+  const byId = new Map(sorted.map((c) => [c.id, c]))
+  const offeringsByCourse = new Map<string, Offering[]>()
+  for (const o of offerings) {
+    const list = offeringsByCourse.get(o.courseId) ?? []
+    list.push(o)
+    offeringsByCourse.set(o.courseId, list)
+  }
+  for (const list of offeringsByCourse.values()) list.sort((a, b) => compareTerms(a.termId, b.termId))
+  const mentionedBy = new Map<string, string[]>()
+  for (const c of sorted) {
+    for (const ref of prereqCourseIds(c.prerequisites)) {
+      const list = mentionedBy.get(ref) ?? []
+      list.push(c.id)
+      mentionedBy.set(ref, list)
+    }
+  }
+  const entries: Entry[] = sorted.map((c) => {
+    const title = (c.title ?? '').toLowerCase()
+    return {
+      course: c, code: c.id.toLowerCase(), compact: c.id.replace(' ', '').toLowerCase(), title,
+      words: title.split(/[^a-z0-9]+/).filter(Boolean),
+      text: [c.id, c.title, c.summary, c.department, ...c.tags].filter(Boolean).join(' ').toLowerCase(),
+    }
+  })
+
+  // Without a query, show the core departments (MATH, DSC, CSE) first, then everything else.
+  const browseOrder = [...sorted.filter((c) => c.tier === 'core'), ...sorted.filter((c) => c.tier !== 'core')]
+  const search = (query: string): Course[] => {
+    const q = query.trim().toLowerCase()
+    if (!q) return browseOrder
+    const asCode = normalizeCourseId(q)?.toLowerCase()
+    const deptOnly = /^[a-z]{2,7}$/.test(q) ? q : null
+    const tokens = q.split(/\s+/).filter(Boolean)
+    const scored: { course: Course; score: number }[] = []
+    for (const e of entries) {
+      let score = 0
+      if (asCode && e.code === asCode) score = 1000
+      else if (e.compact.startsWith(q.replace(/\s+/g, '')) || e.code.startsWith(q)) score = 600
+      else if (deptOnly && e.course.department.toLowerCase() === deptOnly) score = 500
+      else if (tokens.every((t) => e.text.includes(t))) {
+        score = 100
+        if (e.title.includes(q)) score += 150
+        score += tokens.filter((t) => e.words.some((w) => w.startsWith(t))).length * 20
+      }
+      if (score > 0) scored.push({ course: e.course, score })
+    }
+    // Array.prototype.sort is stable, so equal scores keep catalog order.
+    // Stable sort: equal scores keep browse order, so core departments come first among ties.
+    const rank = new Map(browseOrder.map((c, i) => [c.id, i]))
+    return scored.sort((a, b) => b.score - a.score || rank.get(a.course.id)! - rank.get(b.course.id)!).map((s) => s.course)
+  }
+
+  return {
+    courses: sorted, byId, offeringsByCourse, mentionedBy,
+    departments: [...new Set(sorted.map((c) => c.department))].sort(),
+    terms: [...new Set(offerings.map((o) => o.termId))].sort(compareTerms),
+    search,
+  }
+}
+
+/** Units as a short label: "4", "2–4", "2 or 4". Returns "?" when the catalog does not state units. */
+export function unitsLabel(units: Course['units']): string {
+  if (units === null) return '?'
+  if (typeof units === 'number') return String(units)
+  if (units.options && units.options.length <= 3) return units.options.join(' or ')
+  return `${units.min}–${units.max}`
+}
+
+/** Units used for totals. Variable-unit courses count their minimum, and callers mark totals as partial. */
+export function nominalUnits(units: Course['units']): { value: number; exact: boolean } {
+  if (units === null) return { value: 0, exact: false }
+  if (typeof units === 'number') return { value: units, exact: true }
+  return { value: units.min, exact: units.min === units.max }
+}
