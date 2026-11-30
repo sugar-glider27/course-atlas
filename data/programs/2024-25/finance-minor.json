@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "id": "finance-minor",
+  "name": "Finance",
+  "type": "minor",
+  "catalogYear": "2024-25",
+  "coverage": "partial",
+  "summary": "Core and elective lists of the 2024-25 Rady School finance minor (28 units). The eight-unit lower-division limit and the MGT 4/ECON 4 + MGT 5 pairing are manual checks.",
+  "sources": {
+    "catalog": { "title": "Rady School of Management, 2024-25 Catalog of Record: The Finance Minor", "url": "https://catalog.ucsd.edu/archive/2024-25/curric/MGT-ug.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-29" }
+  },
+  "defaults": { "minimumGrade": "C-", "letterGrade": true, "sourceIds": ["catalog"] },
+  "notes": ["All courses for the minor must be taken for a letter grade with at least a C– in each course."],
+  "requirements": [
+    { "id": "core", "group": "Core", "label": "One core finance course", "text": "Core courses options–Choose one (four units): MGT 180. Business Finance; MGT 181. Enterprise Finance",
+      "rule": { "type": "choose", "count": 1, "from": { "courses": ["MGT 180", "MGT 180R", "MGT 181"] } },
+      "notes": ["MGT 180R, the remote version, is accepted here as MGT 180. Confirm with Rady if unsure."] },
+    { "id": "electives", "group": "Electives", "label": "Six approved electives", "text": "Elective courses options–Choose six (twenty-four units): MGT 12; MGT 45 or MGT 4/ECON 4 and MGT 5 (eight units, counts as one elective); MGT 137, 148, 157, 158, 176, 183, 184, 185, 186, 187, 189; MATH 193A, 193B, 194. No more than eight units can be lower division.",
+      "rule": { "type": "choose", "count": 6, "from": { "courses": ["MGT 12", "MGT 45", "MGT 137", "MGT 148", "MGT 157", "MGT 158", "MGT 176", "MGT 183", "MGT 184", "MGT 185", "MGT 186", "MGT 187", "MGT 189", "MATH 193A", "MATH 193B", "MATH 194"] } },
+      "notes": ["MGT 4 (or ECON 4) together with MGT 5 counts as one elective. Record that pair as an approved elective petition if you take it."] },
+    { "id": "review", "group": "Review", "label": "Lower-division limit and grades", "text": "No more than eight units can be lower division. All courses taken for the minor must be taken for a letter grade; at least a C– in each course.",
+      "rule": { "type": "manual", "instructions": "Check that no more than eight minor units are lower division." } }
+  ]
+}

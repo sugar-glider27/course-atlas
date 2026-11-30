@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "registrar-overlap": { "title": "Registrar: upper-division course overlap for majors and minors", "url": "https://students.ucsd.edu/academics/advising/majors-minors/upper-division-course-overlap.html", "sourceType": "registrar", "retrievedAt": "2026-11-29" },
+    "seventh-2024": { "title": "Seventh College, 2024-25 Catalog of Record (Minors)", "url": "https://catalog.ucsd.edu/archive/2024-25/undergraduate/colleges/seventh-college/index.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-29" },
+    "degree-requirements": { "title": "Undergraduate Degree Requirements (minors)", "url": "https://catalog.ucsd.edu/undergraduate/degree-requirements/index.html", "sourceType": "catalog", "retrievedAt": "2026-11-29" },
+    "dsc-2026": { "title": "Data Science, 2026-27 Catalog of Record", "url": "https://catalog.ucsd.edu/archive/2026-27/curric/DSC-ug.html", "sourceType": "catalog", "catalogYear": "2026-27", "retrievedAt": "2026-11-29" }
+  },
+  "doubleMajor": {
+    "uniqueUpperUnits": 40,
+    "text": "Each major in a double major must include the equivalent of at least ten upper-division courses (forty units) not used for the other major.",
+    "sourceIds": ["registrar-overlap"]
+  },
+  "majorMinor": {
+    "maxSharedUpperCourses": 2,
+    "maxSharedUpperUnits": 8,
+    "text": "A student may apply the equivalent of two upper-division courses (a maximum of eight units) that have also been used to satisfy the requirements of a major to fulfill the requirements for a minor.",
+    "sourceIds": ["seventh-2024", "degree-requirements"]
+  },
+  "minorWithTwoMajors": {
+    "status": "requires-review",
+    "text": "Sources differ on whether the two-course minor overlap limit applies per major or across both majors. Courses used by a minor and both majors are flagged for review.",
+    "sourceIds": ["registrar-overlap"]
+  },
+  "incompatible": [
+    { "programs": ["data-science", "computer-science-minor"], "catalogYears": ["2026-27"],
+      "text": "Students majoring or minoring in computer science engineering programs (including CSE MN-001) may not double major or minor in data science.", "sourceIds": ["dsc-2026"] }
+  ]
+}

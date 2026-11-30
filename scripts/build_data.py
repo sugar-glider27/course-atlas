@@ -151,7 +151,7 @@ def load_programs(ge: dict, everything: dict) -> tuple[list[dict], set[str], lis
     """Load every program (schema 2), resolve GE-list sets, and return programs, referenced IDs and errors."""
     errors: list[str] = []
     programs = legacy_to_v2(load("data/programs/programs.json"))
-    for path in sorted((ROOT / "data/programs").glob("*/*.json")):
+    for path in sorted((ROOT / "data/programs").glob("[0-9]*/*.json")):
         programs.append(json.loads(path.read_text()))
     sections = {s["heading"]: s for s in ge["sections"]}
     referenced: set[str] = set()
@@ -342,7 +342,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "catalog.json": {"schemaVersion": 1, "catalogYear": catalog["catalogYear"], "courses": published},
         "offerings.json": {"schemaVersion": 1, "sources": offerings["sources"], "offerings": offerings["offerings"]},
         "ge.json": ge,
-        "programs.json": {"schemaVersion": 2, "programs": programs},
+        "programs.json": {"schemaVersion": 2, "programs": programs, "policies": load("data/programs/policies.json")},
         "metadata.json": metadata,
     }
     return files, report, errors

@@ -71,4 +71,15 @@ export const ProgramV2 = z.object({
 })
 export type ProgramV2 = z.infer<typeof ProgramV2>
 
-export const ProgramsFileV2 = z.object({ schemaVersion: z.literal(2), programs: z.array(ProgramV2) })
+const PolicySources = z.array(z.string())
+export const OverlapPolicies = z.object({
+  schemaVersion: z.literal(1),
+  sources: z.record(z.string(), z.object({ title: z.string(), url: z.string(), sourceType: z.string() }).passthrough()),
+  doubleMajor: z.object({ uniqueUpperUnits: z.number(), text: z.string(), sourceIds: PolicySources }),
+  majorMinor: z.object({ maxSharedUpperCourses: z.number(), maxSharedUpperUnits: z.number(), text: z.string(), sourceIds: PolicySources }),
+  minorWithTwoMajors: z.object({ status: z.literal('requires-review'), text: z.string(), sourceIds: PolicySources }),
+  incompatible: z.array(z.object({ programs: z.tuple([z.string(), z.string()]), catalogYears: z.array(z.string()), text: z.string(), sourceIds: PolicySources })),
+})
+export type OverlapPolicies = z.infer<typeof OverlapPolicies>
+
+export const ProgramsFileV2 = z.object({ schemaVersion: z.literal(2), programs: z.array(ProgramV2), policies: OverlapPolicies })
