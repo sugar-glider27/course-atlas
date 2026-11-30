@@ -222,6 +222,20 @@ Checked in the browser: the demo Home, the detail panel, Explorer search and dar
 
 Not yet checked in a browser: the bulk-paste, CSV and backup-import dialogs, personal onboarding end to end, mobile layout, and Add to Dock on a real Mac. They're covered by unit tests at the logic level only.
 
+### M3 status (2026-11-29)
+
+Done:
+- **Prerequisite engine:** quarter-relative, three-valued, with an explanation for every condition and the five eligibility states.
+- **Unlocks:** a before/after comparison, a cycle-safe missing-prerequisite path, and strategic prerequisites for the wishlist.
+- **Topic tags:** from `data/catalog/topic-rules.json`.
+- **Discover:** Required, Want to take and Can take with itemized reasons.
+- **Eligibility in the app:** in the detail panel, as an Explorer filter, and in Home's "available after this quarter".
+- **Tests:** 80 Vitest tests, including the spec's prerequisite, unlock and recommendation cases.
+
+Interim decision: Discover's Required list uses a **preliminary** relevance check against the partial 2026-27 rules. Each requirement group is checked separately, with no allocation or overlap rules, and the page labels this. M5 replaces it with the real requirement and allocation engine and the 2024-25 rules.
+
+Checked in the browser: the demo Home, Discover (all three lists), the detail panel's eligibility and unlocks, and Explorer's eligibility filter.
+
 ## 7. Technical risks
 
 1. **Degree-rule encoding.** This is the biggest risk. AM depth sequences, the "13 upper-division courses" total, outside-course petitions and DSC grading and remote-version rules are complex. Mitigation: encode only what can be cited, mark the rest `manual` or `partial`, and pin regression tests to source text.
