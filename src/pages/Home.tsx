@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, CircleDashed, FileUp, GraduationCap, Search } from 'lucide-react'
+import { ArrowRight, Bookmark, CircleDashed, Compass, FileUp, GraduationCap, Search } from 'lucide-react'
 import { useMemo } from 'react'
 import { href, navigate } from '../app/router'
 import { CourseCard } from '../components/courses/CourseCard'
@@ -7,12 +7,23 @@ import { useData } from '../data/DataContext'
 import { computeUnitTotals } from '../engine/units'
 import { nextTerm, termLabel } from '../models/terms'
 import { useApp } from '../state/store'
+import { useDerived } from '../state/derived'
+import { availableAfterCurrentQuarter } from '../engine/prerequisites/unlocks'
+import { openCourse } from '../app/router'
 
 export function Home() {
   const { index, metadata } = useData()
   const profile = useApp((s) => s.profile)
   const kind = useApp((s) => s.kind)
   const totals = useMemo(() => computeUnitTotals(profile, index.byId), [profile, index])
+  const derived = useDerived()
+  const unlockedNext = useMemo(() => {
+    const wish = new Set(profile.wishlist.map((w) => w.courseId))
+    const pool = index.courses.filter((c) => c.level !== 'graduate' && c.level !== 'other' && (c.tier === 'core' || wish.has(c.id)))
+    return availableAfterCurrentQuarter(pool, derived.ctx, nextTerm(profile.currentTerm), derived.isDoneOrPlanned)
+      .sort((a, b) => Number(wish.has(b.id)) - Number(wish.has(a.id)))
+  }, [index, profile, derived])
+  const strategic = [...derived.strategic(nextTerm(profile.currentTerm)).values()].slice(0, 3)
   const next = nextTerm(profile.currentTerm)
   const current = profile.attempts.filter((a) => a.status === 'in-progress')
   const wishNext = profile.wishlist.filter((w) => (index.offeringsByCourse.get(w.courseId) ?? []).some((o) => o.termId === next))
@@ -51,6 +62,32 @@ export function Home() {
         </section>
 
         <section className="panel span-2">
+          <div className="panel-title-row"><h2 className="panel-title">Available after this quarter</h2>
+            <a className="link-button" href={href('/discover', { list: 'can', elig: 'expected', avail: 'all' })}>See all in Discover <ArrowRight size={14} /></a></div>
+          {unlockedNext.length === 0 ? (
+            <p className="muted">{current.length === 0 ? 'Record in-progress courses to see what finishing them opens up.' : 'No additional MATH, DSC, CSE or wishlist course depends only on your current courses.'}</p>
+          ) : (
+            <>
+              <p className="hint">MATH, DSC, CSE and wishlist courses whose prerequisites will be met once your in-progress courses are done.</p>
+              <div className="chip-row">
+                {unlockedNext.slice(0, 14).map((c) => (
+                  <button key={c.id} type="button" className="course-chip" onClick={() => openCourse(c.id)} title={c.title ?? ''}>
+                    <span className="mono">{c.id}</span> <span className="muted">{c.title}</span>
+                  </button>
+                ))}
+                {unlockedNext.length > 14 && <span className="muted small">+{unlockedNext.length - 14} more</span>}
+              </div>
+            </>
+          )}
+          {strategic.length > 0 && (
+            <p className="hint">Toward your wishlist: {strategic.map((s, i) => (
+              <span key={s.courseId}>{i > 0 && '; '}<button type="button" className="link-button mono" onClick={() => openCourse(s.courseId)}>{s.courseId}</button>
+                {s.unlocks.length ? ` would make ${s.unlocks.join(', ')} eligible` : ` brings ${s.closer.join(', ')} closer`}</span>
+            ))}.</p>
+          )}
+        </section>
+
+        <section className="panel span-2">
           <div className="panel-title-row"><h2 className="panel-title">Wishlist courses listed for {termLabel(next)}</h2>
             <a className="link-button" href={href('/wishlist')}>Wishlist <ArrowRight size={14} /></a></div>
           {wishNext.length === 0 ? (
@@ -64,11 +101,12 @@ export function Home() {
           <h2 className="panel-title">Quick actions</h2>
           <div className="quick-actions">
             <Button icon={<GraduationCap size={16} />} onClick={() => navigate('/courses')}>Add completed courses</Button>
+            <Button icon={<Compass size={16} />} onClick={() => navigate('/discover')}>Discover {termLabel(next)} courses</Button>
             <Button icon={<Search size={16} />} onClick={() => navigate('/explorer', { term: next })}>Browse {termLabel(next)} listings</Button>
             <Button icon={<Bookmark size={16} />} onClick={() => navigate('/wishlist')}>Wishlist and interests</Button>
             <Button icon={<FileUp size={16} />} onClick={() => navigate('/settings')}>Import or export profile</Button>
           </div>
-          <p className="hint">Discover (Required, Want to take, Can take), the planner and requirement tracking are being built next. <Badge>In development</Badge></p>
+          <p className="hint">The planner and full requirement tracking are being built next. <Badge>In development</Badge></p>
         </section>
       </div>
     </div>

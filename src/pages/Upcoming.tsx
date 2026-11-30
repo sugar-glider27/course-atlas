@@ -1,12 +1,8 @@
-import { CalendarRange, Compass, ListChecks } from 'lucide-react'
+import { CalendarRange, ListChecks } from 'lucide-react'
 import { href } from '../app/router'
 import { Empty, PageHeader } from '../components/common/ui'
 
 const COPY = {
-  discover: {
-    title: 'Discover', icon: <Compass size={28} />, milestone: 'the prerequisite engine milestone',
-    body: 'Pick a quarter and see three overlapping lists: courses relevant to your remaining requirements, courses you want to take, and courses you can take, each with the reasons it appears.',
-  },
   plan: {
     title: 'My Plan', icon: <CalendarRange size={28} />, milestone: 'the planner milestone',
     body: 'A drag-and-drop board of future quarters with unit totals, prerequisite-order warnings and offering status, plus alternative plans.',

@@ -11,7 +11,7 @@ interface Item { path: string; label: string; icon: ReactNode; soon?: boolean }
 const ICON = 17
 const MAIN: Item[] = [
   { path: '/', label: 'Home', icon: <House size={ICON} /> },
-  { path: '/discover', label: 'Discover', icon: <Compass size={ICON} />, soon: true },
+  { path: '/discover', label: 'Discover', icon: <Compass size={ICON} /> },
   { path: '/plan', label: 'My Plan', icon: <CalendarRange size={ICON} />, soon: true },
   { path: '/requirements', label: 'Requirements', icon: <ListChecks size={ICON} />, soon: true },
   { path: '/explorer', label: 'Course Explorer', icon: <Search size={ICON} /> },

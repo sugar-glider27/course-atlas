@@ -14,10 +14,11 @@ import { Wishlist } from '../pages/Wishlist'
 import { Settings } from '../pages/Settings'
 import { DataCoverage } from '../pages/DataCoverage'
 import { Upcoming } from '../pages/Upcoming'
+import { Discover } from '../pages/Discover'
 
 const PAGES: Record<string, () => ReactNode> = {
   '/': () => <Home />,
-  '/discover': () => <Upcoming page="discover" />,
+  '/discover': () => <Discover />,
   '/plan': () => <Upcoming page="plan" />,
   '/requirements': () => <Upcoming page="requirements" />,
   '/explorer': () => <Explorer />,

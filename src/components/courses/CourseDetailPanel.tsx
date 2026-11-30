@@ -8,7 +8,10 @@ import { openCourse, setQuery } from '../../app/router'
 import { unitsLabel } from '../../data/indexes'
 import { useData } from '../../data/DataContext'
 import type { Course } from '../../models/catalog'
-import { compareTerms, termLabel, termRange } from '../../models/terms'
+import { compareTerms, nextTerm, termLabel, termRange } from '../../models/terms'
+import { useDerived } from '../../state/derived'
+import { missingPath, unlocksOf, type MissingStep } from '../../engine/prerequisites/unlocks'
+import { EligibilityBadge, EligibilityExplanation, TermPicker } from './eligibility'
 import { addAttempt, attemptsFor, historyStatus, isWishlisted, setCoursePreference, setNote, toggleWishlist } from '../../state/profileActions'
 import { useApp } from '../../state/store'
 import { Badge, Button, DeptMark } from '../common/ui'
@@ -45,6 +48,13 @@ function CourseDetail({ course }: { course: Course }) {
   const profile = useApp((s) => s.profile)
   const update = useApp((s) => s.update)
   const [adding, setAdding] = useState(false)
+  const derived = useDerived()
+  const [term, setTerm] = useState(derived.nextTerm)
+  const eligibility = derived.eligibility(course.id, term)
+  const pickTerms = termRange(profile.currentTerm, nextTerm(nextTerm(nextTerm(nextTerm(nextTerm(profile.currentTerm))))))
+  const done = derived.isDoneOrPlanned(course.id)
+  const unlocks = unlocksOf(course.id, derived.ctx, nextTerm(term), index)
+  const path = eligibility && eligibility.state === 'not-eligible' ? missingPath(course.id, derived.ctx, term, index.byId) : []
   const saved = isWishlisted(profile, course.id)
   const attempts = attemptsFor(profile, course.id)
   const offerings = index.offeringsByCourse.get(course.id) ?? []
@@ -105,9 +115,29 @@ function CourseDetail({ course }: { course: Course }) {
       )}
 
       <section className="detail-section">
-        <div className="section-title-row"><h3>Prerequisites</h3><VerificationBadge course={course} /></div>
+        <div className="section-title-row"><h3>Academic eligibility</h3><TermPicker value={term} terms={pickTerms} onChange={setTerm} label="Quarter to check" /></div>
+        {eligibility && <div><EligibilityBadge eligibility={eligibility} withTerm /></div>}
+        {eligibility && <EligibilityExplanation eligibility={eligibility} known={(id) => index.byId.has(id)} />}
+        {path.length > 0 && (
+          <div className="missing-path">
+            <h4>Still needed</h4>
+            <MissingList steps={path} />
+          </div>
+        )}
+        <p className="hint">Academic eligibility only. Enrollment restrictions, seats and approvals are separate.</p>
+      </section>
+
+      {!done && (unlocks.unlocked.length > 0 || unlocks.closer.length > 0) && (
+        <section className="detail-section">
+          <h3>What completing it would open</h3>
+          {unlocks.unlocked.length > 0 && <p><span className="muted">Becomes eligible by {termLabel(nextTerm(term))}:</span> <CourseLinks ids={unlocks.unlocked} /></p>}
+          {unlocks.closer.length > 0 && <p><span className="muted">Closer, but still needs something else:</span> <CourseLinks ids={unlocks.closer} /></p>}
+        </section>
+      )}
+
+      <section className="detail-section">
+        <div className="section-title-row"><h3>Prerequisites as listed</h3><VerificationBadge course={course} /></div>
         <PrereqTree expr={course.prerequisites} known={(id) => index.byId.has(id)} statusOf={(id) => historyStatus(profile, id)} />
-        <p className="hint">Eligibility for a chosen quarter, using your in-progress and planned courses, comes with the prerequisite engine (next milestone).</p>
         {course.prerequisiteText && (
           <details className="disclosure">
             <summary>Catalog wording and parsing notes</summary>
@@ -166,6 +196,19 @@ function CourseDetail({ course }: { course: Course }) {
         ))}
       </footer>
     </div>
+  )
+}
+
+function MissingList({ steps }: { steps: MissingStep[] }) {
+  return (
+    <ul className="missing-list">
+      {steps.map((s, i) => (
+        <li key={i}>
+          {s.options.length > 1 ? <>One of <CourseLinks ids={s.options} /></> : <CourseLinks ids={s.options} />}
+          {s.needs.length > 0 && <><span className="muted"> which needs</span><MissingList steps={s.needs} /></>}
+        </li>
+      ))}
+    </ul>
   )
 }
 

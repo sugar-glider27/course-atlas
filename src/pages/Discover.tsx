@@ -1,0 +1,150 @@
+/**
+ * Discover: for a chosen quarter, what you need (Required), what you'd like (Want to take) and
+ * what you can take (Can take). The lists overlap, and every course explains why it is there.
+ */
+import { Compass, Lightbulb } from 'lucide-react'
+import { useMemo } from 'react'
+import { href, openCourse, setQuery, useRoute } from '../app/router'
+import { CourseCard } from '../components/courses/CourseCard'
+import { EligibilityBadge, TermPicker } from '../components/courses/eligibility'
+import { Badge, Empty, PageHeader, Segmented } from '../components/common/ui'
+import { useData } from '../data/DataContext'
+import { discover, type ListName, type Recommendation } from '../engine/recommendations/discover'
+import type { EligibilityState } from '../engine/prerequisites/evaluate'
+import { nextTerm, termLabel, termRange } from '../models/terms'
+import { useDerived } from '../state/derived'
+import { useApp } from '../state/store'
+
+const LISTS: { id: ListName; label: string }[] = [
+  { id: 'required', label: 'Required' },
+  { id: 'want', label: 'Want to take' },
+  { id: 'can', label: 'Can take' },
+]
+const LIMIT = 60
+
+export function Discover() {
+  const { index, metadata } = useData()
+  const profile = useApp((s) => s.profile)
+  const derived = useDerived()
+  const { query } = useRoute()
+  const term = query.get('term') ?? derived.nextTerm
+  const list = (query.get('list') as ListName) || 'can'
+  const avail = query.get('avail') ?? 'listed'
+  const elig = (query.get('elig') ?? 'all') as 'all' | EligibilityState
+  const mode = query.get('mode') === 'plan' ? 'plan' : 'completed'
+  const grad = query.get('grad') === '1'
+  const reveal = query.get('reveal') === '1'
+  const terms = termRange(profile.currentTerm, nextTerm(nextTerm(nextTerm(nextTerm(nextTerm(profile.currentTerm))))), { includeSummer: false })
+
+  const recs = useMemo(() => discover({
+    courses: index.courses, offeringsByCourse: index.offeringsByCourse, profile, ctx: derived.ctx, target: term,
+    requirementHits: derived.requirementHits(mode, term), strategic: derived.strategic(term),
+    offeringTerms: metadata.coverage.offeringTerms, includeGraduate: grad,
+  }), [index, profile, derived, term, mode, grad, metadata])
+
+  const visible = (r: Recommendation, l: ListName) =>
+    r.lists.has(l) && (reveal || !r.hiddenByAvoid) &&
+    (avail === 'all' || r.offering === avail || (l === 'want' && r.wishlisted && avail === 'listed')) &&
+    (l !== 'can' || elig === 'all' || r.eligibility.state === elig)
+  const counts = Object.fromEntries(LISTS.map(({ id }) => [id, recs.filter((r) => visible(r, id)).length])) as Record<ListName, number>
+  const shown = recs.filter((r) => visible(r, list))
+  const hiddenAvoid = recs.filter((r) => r.lists.has(list) && r.hiddenByAvoid).length
+  const strategic = [...derived.strategic(term).values()]
+  const noPrograms = profile.programs.length === 0
+
+  return (
+    <div className="page">
+      <PageHeader title="Discover"
+        subtitle="Three overlapping views of what you could take. A course can appear in all three, and each one says why it's here."
+        actions={<TermPicker value={term} terms={terms} onChange={(t) => setQuery({ term: t })} label="Quarter to plan" />} />
+
+      <div className="tabs" role="tablist" aria-label="Discover lists">
+        {LISTS.map((l) => (
+          <button key={l.id} type="button" role="tab" aria-selected={list === l.id} className={list === l.id ? 'tab is-active' : 'tab'} onClick={() => setQuery({ list: l.id })}>
+            {l.label} <span className="tab-count">{counts[l.id]}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="filter-row">
+        <Segmented label="Offering status" value={avail} onChange={(v) => setQuery({ avail: v === 'listed' ? null : v })}
+          options={[{ value: 'listed', label: `Listed for ${termLabel(term)}` }, { value: 'unknown', label: 'No published listing' }, { value: 'all', label: 'All' }]} />
+        {list === 'can' && (
+          <select className={elig !== 'all' ? 'select is-set' : 'select'} value={elig} aria-label="Eligibility" onChange={(e) => setQuery({ elig: e.target.value === 'all' ? null : e.target.value })}>
+            <option value="all">Any eligible state</option><option value="eligible-now">Eligible now</option>
+            <option value="expected">Expected after this quarter</option><option value="per-plan">Eligible according to plan</option>
+          </select>
+        )}
+        {list === 'required' && (
+          <Segmented label="Requirement view" value={mode} onChange={(v) => setQuery({ mode: v === 'plan' ? 'plan' : null })}
+            options={[{ value: 'completed', label: 'Not yet completed' }, { value: 'plan', label: 'Not covered by my plan' }]} />
+        )}
+        <label className="check"><input type="checkbox" checked={grad} onChange={(e) => setQuery({ grad: e.target.checked ? '1' : null })} /> Include graduate courses</label>
+        {hiddenAvoid > 0 && <label className="check"><input type="checkbox" checked={reveal} onChange={(e) => setQuery({ reveal: e.target.checked ? '1' : null })} /> Show {hiddenAvoid} course{hiddenAvoid === 1 ? '' : 's'} you avoid</label>}
+      </div>
+
+      <p className="hint legend">* Based on prerequisite data that needs review. “Tentative” means listed in a department's planned schedule; “unknown” means no listing is published, not that the course won't be offered.</p>
+
+      {list === 'required' && (
+        <div className="callout">
+          {noPrograms
+            ? <>Choose your majors and minors in <a href={href('/settings')}>Profile & Settings</a> to see requirement options.</>
+            : <>Preliminary: a course appears if it is listed in a requirement group of your programs that doesn't look complete yet. Each requirement is checked separately, so the double-major and overlap rules aren't applied yet. Rules are partial, from the 2026-27 catalog. Your own catalog year may differ.</>}
+        </div>
+      )}
+
+      <div className={list === 'want' && strategic.length ? 'discover-layout' : undefined}>
+        <div>
+          {shown.length === 0 ? (
+            <Empty icon={<Compass size={28} />} title={`Nothing in “${LISTS.find((l) => l.id === list)!.label}” with these filters`}>
+              {avail === 'listed' ? <>Many courses have no published listing yet. Try <button type="button" className="link-button" onClick={() => setQuery({ avail: 'all' })}>all offering statuses</button>.</>
+                : list === 'want' ? <>Save courses or set interests on the <a href={href('/wishlist')}>Wishlist</a> page.</> : null}
+            </Empty>
+          ) : (
+            <>
+              <div className="card-grid">
+                {shown.slice(0, LIMIT).map((r) => (
+                  <CourseCard key={r.course.id} course={r.course} term={term} extra={<RecommendationDetail rec={r} list={list} />} />
+                ))}
+              </div>
+              {shown.length > LIMIT && <p className="hint">Showing the top {LIMIT} of {shown.length}. Use the <a href={href('/explorer', { term })}>Explorer</a> for the full list.</p>}
+            </>
+          )}
+        </div>
+        {list === 'want' && strategic.length > 0 && (
+          <aside className="panel strategic">
+            <h2 className="panel-title"><Lightbulb size={15} aria-hidden="true" /> Prerequisites that open doors</h2>
+            <p className="hint">Courses that would move your wishlist forward. Other prerequisites may still be needed.</p>
+            <ul className="plain-list">
+              {strategic.map((s) => (
+                <li key={s.courseId}>
+                  <button type="button" className="link-button mono" onClick={() => openCourse(s.courseId)}>{s.courseId}</button>{' '}
+                  <span className="muted">{index.byId.get(s.courseId)?.title}</span>
+                  {s.unlocks.length > 0 && <div className="small">Makes eligible: {s.unlocks.join(', ')}</div>}
+                  {s.closer.length > 0 && <div className="small muted">Brings closer: {s.closer.join(', ')}</div>}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function RecommendationDetail({ rec, list }: { rec: Recommendation; list: ListName }) {
+  const reasons = rec.reasons.filter((r) => r.kind !== 'offering' || list !== 'can')
+  return (
+    <div className="rec-detail">
+      <div className="course-badges">
+        <EligibilityBadge eligibility={rec.eligibility} />
+        {rec.mandatory && <Badge tone="accent">Mandatory course</Badge>}
+        {rec.wishlisted && list === 'want' && <Badge tone="accent">Saved by you</Badge>}
+        {!rec.wishlisted && list === 'want' && <Badge>Suggested</Badge>}
+      </div>
+      <ul className="reasons" aria-label="Why this course appears">
+        {reasons.slice(0, 4).map((r, i) => <li key={i} className={r.weight < 0 ? 'is-negative' : undefined}>{r.text}</li>)}
+      </ul>
+    </div>
+  )
+}

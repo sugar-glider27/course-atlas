@@ -110,3 +110,12 @@ describe('Discover', () => {
     expect(outstandingHits(p, [program], cat.byId, 'plan').has('M 100')).toBe(false)
   })
 })
+
+describe('Discover reason wording', () => {
+  it('words course-level preferences as the student’s own choice', () => {
+    const p = student([['M 1', 'completed']])
+    p.preferences.courses = { 'M 110': 'strong' }
+    const r = run(p)
+    expect(r['M 110'].reasons.map((x) => x.text)).toContain('You marked this course as a strong interest')
+  })
+})

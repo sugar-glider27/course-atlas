@@ -14,19 +14,23 @@ import type { Course } from '../models/catalog'
 import { compareTerms, termLabel } from '../models/terms'
 import { historyStatus, isWishlisted } from '../state/profileActions'
 import { useApp } from '../state/store'
+import { useDerived } from '../state/derived'
+import { EligibilityBadge } from '../components/courses/eligibility'
 
 const PAGE = 60
-const FILTER_KEYS = ['q', 'dept', 'level', 'units', 'term', 'avail', 'mine', 'wish', 'ver', 'pref'] as const
+const FILTER_KEYS = ['q', 'dept', 'level', 'units', 'term', 'avail', 'mine', 'wish', 'ver', 'pref', 'elig'] as const
 
 export function Explorer() {
   const { index } = useData()
   const { query } = useRoute()
   const profile = useApp((s) => s.profile)
+  const derived = useDerived()
   const [limit, setLimit] = useState(PAGE)
   const get = (k: (typeof FILTER_KEYS)[number]) => query.get(k) ?? ''
   const q = useDeferredValue(get('q'))
-  const f = { dept: get('dept'), level: get('level'), units: get('units'), term: get('term'), avail: get('avail'), mine: get('mine'), wish: get('wish'), ver: get('ver'), pref: get('pref') }
+  const f = { dept: get('dept'), level: get('level'), units: get('units'), term: get('term'), avail: get('avail'), mine: get('mine'), wish: get('wish'), ver: get('ver'), pref: get('pref'), elig: get('elig') }
   const futureTerms = index.terms.filter((t) => compareTerms(t, profile.currentTerm) >= 0)
+  const eligTerm = f.term || derived.nextTerm
   const activeFilters = FILTER_KEYS.filter((k) => k !== 'q' && query.get(k)).length
 
   const results = useMemo(() => {
@@ -49,11 +53,15 @@ export function Explorer() {
       if (f.ver && c.prerequisiteVerification !== f.ver) return false
       if (f.pref === 'hide-avoid' && profile.preferences.courses[c.id] === 'avoid') return false
       if (f.pref === 'interested' && !['strong', 'interested'].includes(profile.preferences.courses[c.id] ?? '')) return false
+      if (f.elig) {
+        const state = derived.eligibility(c.id, eligTerm)?.state
+        if (f.elig === 'eligible' ? !['eligible-now', 'expected', 'per-plan'].includes(state ?? '') : state !== f.elig) return false
+      }
       return true
     }
     return index.search(q).filter(matches)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, q, profile, f.dept, f.level, f.units, f.term, f.avail, f.mine, f.wish, f.ver, f.pref])
+  }, [index, q, profile, derived, eligTerm, f.dept, f.level, f.units, f.term, f.avail, f.mine, f.wish, f.ver, f.pref, f.elig])
 
   const select = (key: (typeof FILTER_KEYS)[number], label: string, options: [string, string][]) => (
     <label className="filter">
@@ -82,6 +90,7 @@ export function Explorer() {
         {select('avail', 'Availability', [['listed', 'Has an upcoming listing'], ['unknown', 'No published offering']])}
         {select('mine', 'My history', [['not-taken', 'Not taken yet'], ['completed', 'Completed'], ['in-progress', 'In progress']])}
         {select('wish', 'Wishlist', [['1', 'On my wishlist']])}
+        {select('elig', `Eligibility · ${termLabel(eligTerm)}`, [['eligible', 'Any eligible state'], ['eligible-now', 'Eligible now'], ['expected', 'Expected after this quarter'], ['per-plan', 'Eligible according to plan'], ['not-eligible', 'Not eligible yet'], ['needs-verification', 'Needs verification']])}
         {select('pref', 'Interest', [['interested', 'Interested or strong'], ['hide-avoid', 'Hide courses I avoid']])}
         {select('ver', 'Prerequisite data', [['auto-parsed', 'Parsed from catalog'], ['needs-review', 'Needs review'], ['unknown', 'Unknown'], ['verified', 'Verified']])}
         {activeFilters > 0 && <Button variant="ghost" size="s" onClick={() => setQuery(Object.fromEntries(FILTER_KEYS.filter((k) => k !== 'q').map((k) => [k, null])))}>Reset filters</Button>}
@@ -93,7 +102,7 @@ export function Explorer() {
         </Empty>
       ) : (
         <>
-          <div className="card-grid">{results.slice(0, limit).map((c) => <CourseCard key={c.id} course={c} term={f.term || undefined} />)}</div>
+          <div className="card-grid">{results.slice(0, limit).map((c) => <CourseCard key={c.id} course={c} term={f.term || undefined} extra={f.elig ? <ExplorerEligibility id={c.id} term={eligTerm} /> : undefined} />)}</div>
           {results.length > limit && (
             <div className="load-more"><Button onClick={() => setLimit(limit + PAGE * 2)}>Show more ({(results.length - limit).toLocaleString()} remaining)</Button></div>
           )}
@@ -101,4 +110,9 @@ export function Explorer() {
       )}
     </div>
   )
+}
+
+function ExplorerEligibility({ id, term }: { id: string; term: string }) {
+  const e = useDerived().eligibility(id, term)
+  return e ? <div><EligibilityBadge eligibility={e} withTerm /></div> : null
 }

@@ -107,7 +107,10 @@ export function discover(input: DiscoverInput): Recommendation[] {
     if (wishlisted) add('wishlist', 'On your wishlist', 40)
     if (interest) {
       const s = LEVEL_SCORE[interest.level]
-      if (s > 0) add('interest', `Matches your ${interest.level === 'strong' ? 'strong ' : ''}interest in ${interest.because}`, s === 2 ? 22 : 12)
+      const own = interest.because.startsWith('you marked')
+      const levelText = { strong: 'a strong interest', interested: 'interesting', neutral: 'neutral', low: 'low interest', avoid: 'a course to avoid' }[interest.level]
+      if (own) add(s > 0 ? 'interest' : 'low-interest', `You marked this course as ${levelText}`, s === 2 ? 26 : s === 1 ? 16 : s === -1 ? -15 : -40)
+      else if (s > 0) add('interest', `Matches your ${interest.level === 'strong' ? 'strong ' : ''}interest in ${interest.because}`, s === 2 ? 22 : 12)
       else add('low-interest', `${interest.level === 'avoid' ? 'You chose to avoid' : 'Lower interest:'} ${interest.because}`, s === -2 ? -40 : -15)
     }
     switch (eligibility.state) {
