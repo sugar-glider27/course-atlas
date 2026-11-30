@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { CatalogFile, GeFile, MetadataFile, OfferingsFile } from '../../src/models/catalog'
+import { CatalogFile, GeFile, MetadataFile, OfferingsFile, ProgramsFile } from '../../src/models/catalog'
 import { isTermId } from '../../src/models/terms'
 import { dataUrl } from '../../src/data/load'
 
@@ -13,6 +13,7 @@ describe('published dataset', () => {
   const offerings = OfferingsFile.parse(read('offerings.json'))
   const ge = GeFile.parse(read('ge.json'))
   const metadata = MetadataFile.parse(read('metadata.json'))
+  const programs = ProgramsFile.parse(read('programs.json'))
   const ids = new Set(catalog.courses.map((c) => c.id))
 
   it('has unique course IDs and the core departments', () => {
@@ -38,6 +39,9 @@ describe('published dataset', () => {
       expect(isTermId(o.termId)).toBe(true)
     }
     for (const s of ge.sections) for (const g of s.courses) expect(ids.has(g.id)).toBe(true)
+  })
+  it('parses the program rules and references only published courses', () => {
+    for (const p of programs.programs) for (const r of p.requirements) for (const id of r.courseIds) expect(ids.has(id)).toBe(true)
   })
   it('reports coverage consistently', () => {
     expect(metadata.coverage.courses).toBe(catalog.courses.length)

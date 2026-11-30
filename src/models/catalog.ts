@@ -134,3 +134,35 @@ export const MetadataFile = z.object({
   }).passthrough(),
 })
 export type MetadataFile = z.infer<typeof MetadataFile>
+
+/** Hand-encoded program rules (data/programs/programs.json). Partial; see each program's coverage. */
+export const ProgramRequirement = z.object({
+  id: z.string(),
+  label: z.string(),
+  group: z.string(),
+  courseIds: z.array(z.string()),
+  sourceIds: z.array(z.string()),
+  count: z.number().optional(),
+  units: z.number().optional(),
+  aggregate: z.enum(['all', 'upper']).optional(),
+  alternatives: z.array(z.array(z.string())).optional(),
+  manual: z.string().optional(),
+  admission: z.enum(['first-year', 'transfer']).optional(),
+  minimumGrade: z.string().optional(),
+  letterGradeOnly: z.boolean().optional(),
+})
+export type ProgramRequirement = z.infer<typeof ProgramRequirement>
+
+export const Program = z.object({
+  id: z.string(), name: z.string(), type: z.enum(['major', 'minor', 'college', 'university']), catalogYear: z.string(),
+  coverage: z.enum(['partial', 'full']), summary: z.string(), sourceIds: z.array(z.string()), requirements: z.array(ProgramRequirement),
+})
+export type Program = z.infer<typeof Program>
+
+export const ProgramsFile = z.object({
+  schemaVersion: z.literal(1),
+  catalogYear: z.string(),
+  sources: z.record(z.string(), z.object({ title: z.string(), url: z.string(), sourceType: z.string(), retrievedAt: z.string() }).passthrough()),
+  policies: z.record(z.string(), z.unknown()),
+  programs: z.array(Program),
+})
