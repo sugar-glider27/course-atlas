@@ -36,7 +36,10 @@ milestone's details are under §6 "M… status".
    courses (build_data.py). Each is encoded from the 2024-25 catalog text exactly as the
    Finance minor was. First confirm that a Business Analytics minor exists in the 2024-25 catalog (the
    earlier survey found the Rady Business minor, RSM-MN-002); if it doesn't, ask the owner which one to use.
-5. **Deployment (M8).** The repository exists and `main` is pushed. Next: add `.github/workflows/test.yml` and `deploy.yml` (GitHub Pages), verify the deployed `/app/`, the
+5. **Deployment (M8).** The repository exists and `main` is pushed. `.github/workflows/test.yml` (build, Vitest,
+   Python tests, published data up to date) and `deploy.yml` (tests, build, GitHub Pages) are written and were
+   rehearsed in a clean clone, with the build served under `/course-atlas/`. Remaining: the owner sets
+   Settings → Pages → Source: GitHub Actions, then verify the live site. Originally planned: add `.github/workflows/test.yml` and `deploy.yml` (GitHub Pages), verify the deployed `/app/`, the
    manifest, and Safari *Add to Dock* on the owner's Mac.
 6. **Documentation page and submission (M8).** Replace the placeholder `index.html` with the project page
    (overview, motivation, walkthrough, real screenshots, data sources, links). Then write `submission.txt`

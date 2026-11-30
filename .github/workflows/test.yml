@@ -1,0 +1,33 @@
+# Checks every push and pull request: typecheck and build, engine and data tests, the Python pipeline
+# tests, and that public/data/v1 is exactly what the committed sources and reviewed overrides produce.
+# It never fetches from university servers (data:fetch is a manual, local step).
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - name: Typecheck and build
+        run: npm run build
+      - name: Vitest
+        run: npm test
+      - name: Python tests
+        run: npm run test:py
+      - name: Rebuild and validate the published data
+        run: npm run data:build
+      - name: Published data is up to date
+        run: git diff --exit-code -- public/data data/reports
