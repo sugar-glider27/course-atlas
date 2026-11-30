@@ -1,0 +1,188 @@
+# CourseAtlas — Implementation Plan
+
+Status: **proposal, awaiting owner review** · Written 2026-11-29 · Deadline 2026-12-09 (late: 12-10)
+
+This plan covers architecture, data collection, milestones and risks. It supersedes `docs/roadmap.md` and
+builds on the work already in the repository (see §1). Open decisions are collected in §8.
+
+---
+
+## 0. Guiding strategy: personal first, generic engine
+
+The owner's direction (2026-11-29): optimize the first release for **one real student's situation**, not for
+breadth across the university. The engines stay generic, and the data and profile stay separate.
+
+- **Depth over breadth.** Applied Mathematics + Data Science double major, Seventh College GE (first-year
+  pathway), university requirements, and minors explored as what-if programs. Course depth: MATH, DSC and CSE
+  in full. Other departments only where a requirement or GE list references them.
+- **The owner's catalog year matters more than "current".** The rules must match the catalog year the
+  owner is actually held to (see D3).
+- **Personal features are first-class, not stretch goals:** prerequisite waivers, approved
+  equivalencies and substitutions, approved petitions, preferences, the remaining-quarters planner and
+  minor exploration.
+- **Separation is non-negotiable.** No personal history in code, data or Git. The owner's profile enters
+  only through onboarding or a local import (JSON or CSV). A separate **synthetic demo profile** serves the
+  instructor and other visitors.
+- **Extensibility through data.** Nothing in `src/engine` names a specific program, department or college.
+  Adding a program means adding validated JSON plus regression tests, not new engine code. A lint-style
+  test enforces this by grepping `src/engine` for program and department literals.
+- **Use the owner as the acceptance test.** Before release, the owner's real profile (imported locally,
+  never committed) should produce results that match their official degree audit, apart from documented gaps.
+
+---
+
+## 1. Current repository state (inspected 2026-11-29)
+
+The repository was **not empty**. An earlier agent session (a `refs/codex/turn-diffs` ref is present)
+made three commits on `master` between 16:26 and 16:32 today, authored as the configured Git user. It also
+left four untracked paths.
+
+| Item | State | Assessment |
+|---|---|---|
+| `docs/roadmap.md` | committed | Sound summary of source feasibility and a staged delivery plan. Folded into this document. |
+| `scripts/catalog_extract.py` | committed | Parses saved catalog HTML into `id, title, units, anchor URL, SHA-256 fingerprint of the entry text`. **Reproduced exactly:** I re-downloaded the 11 archived 2026-27 pages, and all 116 fingerprints match. It does not store description or prerequisite text, which avoids republishing catalog prose. |
+| `data/catalog/selection.json` | committed | A hand-picked list of 116 courses across 11 departments. This is not a full department catalog. |
+| `data/catalog/generated/facts.json` | committed | The 116 extracted entries. |
+| `data/catalog/overrides/reviews.json` | **untracked** | 116 hand-written entries (one per course), each with a summary, tags, a prerequisite tree, restrictions and credit exclusions, keyed to the source fingerprint. **Spot-checked 11 against the raw text:** the trees are faithful, and AND/OR nesting is correct (for example DSC 148 and DSC 140A). Problems: (a) there is no verification status, so ambiguous prose such as CSE 100 ("A or B or C and D and E or F") and MATH 173A was resolved silently; (b) "upper-division standing" and major restrictions are free text, not structured; (c) the provenance is "manual reading", produced in minutes by an agent. Treat these as `needs-review` until the owner or a second pass confirms them. |
+| `data/programs/programs.json` | **untracked** | 6 programs and 62 requirement groups (Applied Math BS, Data Science BS, Cognitive Science minor, CS minor, Seventh College, university), plus overlap policy numbers. All are marked `partial`. Several groups are `manual` (AM depth sequences, the 13-course upper-division total, residency). 199 referenced courses fall outside the catalog snapshot. |
+| `scripts/program_validate.py` | **untracked** | Structural validator plus regression checks for the 2026-27 rules. It passes. |
+| `public/images/campus-atlas.webp` | **untracked** | A 2172×724 image of **unknown provenance**. I won't commit it until its source and license are known. |
+| React scaffold | committed | React 19, Vite 8, TS strict, Zod 4, Vitest, Playwright, Lucide, DM Sans and Plex Mono. `base: './'`. A placeholder page. `npm run build` passes. There are no tests, no routing and no dnd-kit yet. |
+
+Toolchain: Node 26.13, npm 11.20, Python 3.13, uv 0.13.6. **`gh` is not installed.** There is no Git remote,
+and the branch is `master`.
+
+---
+
+## 2. UCSD source assessment
+
+All fetches were sequential, unauthenticated and low-volume. Raw pages are kept only in a scratch directory.
+
+| Source | Access | Structure | Reliability | Plan |
+|---|---|---|---|---|
+| Catalog course pages, current and `archive/2026-27/courses/*.html` | 200, static HTML | One `p.course-name` heading (`DEPT NUM. Title (units)`) per course, then body paragraphs. `/R` suffix shorthand. Unit ranges. | Catalog of record. High for identity, title and units. Prerequisites are prose with inconsistent grammar. | Extend the extractor to **whole departments** (MATH, DSC, CSE, plus departments referenced by programs and GE lists). Store the factual prerequisite sentence, then auto-parse it (§4.2). |
+| Catalog curriculum pages (`curric/MATH-ug`, `DSC-ug`, `CSE-ug`, `COGS-ug`) | 200, HTML | Narrative prose and lists. Not machine-structured. | Authoritative but complex (depth sequences, petitions, footnotes). | Encode **by hand** into the program data, with source citations per group. No automated parse. |
+| Math planned offerings (`?year=2025-2026`, `2026-2027`, `2027-2028`) | 200, HTML | 3 tables (lower, upper, graduate). Columns `COURSE, NAME, LECT, FALL, WINTER, SPRING`, with instructor names per section. | Department-published and tentative. Three academic years are available, which provides history too. | Automated collector producing per-term `tentative` offerings. Past years become `historical`. |
+| CSE tentative offerings | Page embeds a **published Google Sheet**. The CSV export works (`pub?output=csv`, 106 rows) | `Course #, Title, Fall 2026, Winter 2027, Spring 2027`, with instructor or blank in each term column. IDs look like `CSE-008A`. | Department-published and tentative. A blank cell means unknown, not "not offered". | Automated collector from the CSV, normalizing `CSE-008A` → `CSE 8A`. |
+| DSC course offerings | 200, HTML | Mostly **patterns** ("DSC 140A: typically Winter", "DSC 180A: Fall only"), not term-specific tables. | Tentative and qualitative. | A separate status, `typical-pattern`, which the UI shows as "usually offered Winter" and never as a scheduled offering. Hand-encoded from the page with a citation. |
+| Seventh College first-year GE lists | 200, HTML | Area headings ("Arts – 2 courses"), then subject groups, then `DEPT-NUM - Title` lines. **571 distinct course codes.** Some have tags such as "(also DEI)". | Official college list. | Automated collector. This replaces the hand-picked subset in `programs.json` (22 to 39 courses per area) with the full list. |
+| Senate Regulations 600 and 635, Registrar overlap page | 200 | Prose. The Registrar page renders its case breakdown ("Double Major, Single Minor"…) in a way that plain HTML text extraction doesn't show. | Authoritative, but needs careful reading. | Hand-encoded policy constants with citations. The prior session already found a **Registrar vs HDSI discrepancy** on minor overlap with two majors. That case stays `requires-review`. |
+| Schedule of Classes / WebReg | Public Schedule of Classes is a form app. WebReg needs SSO. | — | — | **Out of scope** for the first release. No `confirmed` offerings unless a public, static source appears. |
+
+Conclusions:
+1. Course identity, units and offerings can be collected **automatically and reproducibly**.
+2. Prerequisites can be **auto-parsed with a review queue**. Simple patterns parse cleanly. Mixed and/or prose without parentheses, standing, majors, exams and consent need structured nodes or `needs-review`.
+3. Degree requirements must be **hand-encoded and reviewed**. That is the slowest, highest-risk work, and it bounds what "supported" can mean by Dec 9.
+4. **The Data Science major prohibits the Computer Science minor** (DSC curriculum page; already encoded as an incompatible pair). So the spec's preferred minor cannot be used for the owner's AM + DS combination (see Decision D2).
+
+---
+
+## 3. Architecture
+
+```text
+UCSD pages ──(uv run scripts/collect_*.py, ≤1 req/s, raw cache gitignored)──▶ data/raw/ (local only)
+   ▼ extract/normalize (deterministic, fingerprinted)
+data/<domain>/generated/*.json        (machine output, never hand-edited, committed)
+   ▼ merge with
+data/<domain>/overrides/*.json        (reviewed corrections: reason, source, fingerprint, reviewer, date)
+   ▼ scripts/build_data.py → validate (Python) → atomic swap
+public/data/v1/{catalog,offerings,programs,ge,metadata}.json   (published, versioned)
+   ▼ fetch(BASE_URL + 'data/v1/…'), Zod-validated at load
+Browser: src/models (Zod schemas & types) → src/engine (pure functions) → src/state → React pages
+                                   ▲
+                       localStorage `courseatlas:v1:profile` (personal, versioned, migrated)
+```
+
+- **Frontend only.** React 19 + TS strict + Vite. **Hash routing** through a ~60-line router of our own (or `react-router` `HashRouter` if nested routes grow). **dnd-kit** for the planner. **Zustand** for profile state, with persistence and undo through a small action log. CSS modules or plain well-organized CSS with custom properties, rather than Tailwind (fewer dependencies, easier theming and dark mode). Lucide icons.
+- **Engine isolation.** `src/engine/{terms,courses,prerequisites,requirements,allocation,recommendations,planning}`. These are pure functions on immutable snapshots and are unit-tested with synthetic fixtures. Derived results are memoized by snapshot identity. The allocation solver runs in a Web Worker only if profiling shows it is needed.
+- **Deployment.** GitHub Actions: `test.yml` (typecheck, Vitest, Python validators) and `deploy.yml` (build, then Pages artifact). The docs landing page lives at `/` and the app at `/app/` within the same Pages deployment. I'll set this up as soon as pushing is authorized, to verify the Pages paths early.
+
+### Proposed source layout
+
+```text
+src/app/ (shell, router, layout)   src/pages/   src/components/{courses,planner,requirements,discovery,common}
+src/models/   src/engine/…   src/state/   src/storage/   tests/{engine,storage,data}/   tests/e2e/
+scripts/{collect_catalog,collect_offerings,collect_ge,build_data,validate_data,program_validate}.py
+data/{catalog,offerings,ge,programs}/{generated,overrides}/   public/data/v1/   examples/ (CSV + demo backup)
+docs/ (Pages landing + screenshots)
+```
+
+---
+
+## 4. Data models (summary; Zod schemas in `src/models` will be canonical)
+
+### 4.1 Public data
+- **Course**: `id` (canonical `DEPT NUM[SUFFIX]`), `department`, `number`, `title`, `units` (`number | {min,max}`), `level` (`lower <100`, `upper 100–199`, `graduate 200+`, `other` for 300/400/500-level professional courses), `prerequisites: Prereq`, `rawPrerequisiteText`, `prerequisiteVerification: verified | auto-parsed | needs-review | unknown`, `restrictions: Restriction[]` (structured kinds: `standing`, `major`, `level`, `priority`, `text`), `creditExclusions`, `equivalentIds`, `crossListedIds`, `repeatable` (`{maxUnits?|maxTimes?}`), `summary?` (hand-written), `tags`, `subjectAreas`, `sources`.
+- **Prereq expression**: the spec's union plus `{type:'course', courseId, minimumGrade?, concurrentAllowed?}`, `{type:'standing', minimum}`, `{type:'program', programIds}`, `{type:'exam', examId, description}`, `{type:'permission', description}`, `{type:'unknown', rawText}`. A reference to a course outside the dataset stays a `course` node, and the UI marks it as an *unresolved reference*.
+- **Offering**: `{courseId, termId, status: scheduled | tentative | typical-pattern | not-offered | historical, instructors?, sections?, sourceId}`. If there is no record, the status is `unknown`.
+- **Term**: `{year, season: FA|WI|SP|S1|S2|S3}`. Ordered by `(academicYear, seasonIndex)`. ID `2027-WI`.
+- **Program**: `{id, name, type, catalogYear, coverage: full|partial, requirements: ReqNode[], sources}`. **ReqNode** is a tree: `all`, `course`, `chooseN {n, from: CourseSet}`, `units {units, from}`, `sequence {options: courseId[][]}`, `aggregate {units|courses, level?}`, `manual {instructions}`, `conditional {when: {admission|catalogYear|program}, then, else?}`. **CourseSet** is an explicit list, `{dept, range:[lo,hi], exclude}`, or a union. This generalizes the prior session's flat groups, and `programs.json` migrates mechanically.
+- **Policies**: per-combination constraints: `uniqueUpperUnits(majorA, majorB) ≥ 40`, `sharedUpper(minor, majors) ≤ 2 courses / 8 units`, `incompatible(pairs)`, `requiresReview(cases)`. Each has a citation.
+- **Coverage metadata**: departments included (full or partial), programs with coverage level, terms with offering data, and counts of courses by verification status.
+
+### 4.2 Prerequisite parsing
+A tokenizer and recursive-descent parser over the factual prerequisite sentence:
+- Course lists with department carry-over (`MATH 18 or 31AH`), `/R` alternates and parentheses.
+- Recognized clauses: "consent of instructor/department" → `permission` OR-alternative; "upper-division standing" → `standing`; "restricted to … major" → restriction; "concurrent enrollment" → `concurrentAllowed`; placement exam / AP → `exam`.
+- **Ambiguity rule:** if `and` and `or` mix at the same level without parentheses, the parse is stored with `needs-review`. Any leftover unrecognized text makes the course `needs-review` too, and the leftover text is kept.
+- Reviewed overrides (the existing 116 included) replace the auto-parse only while the fingerprint matches.
+
+### 4.3 Personal profile (localStorage, `schemaVersion: 1`)
+`{college, admission: first-year|transfer, catalogYear, currentTerm, graduationTerm, declaredPrograms[], attempts[] {id, courseId|custom, termId, status: completed|in-progress|failed|withdrawn, grade?, units?, credit: ucsd|transfer|exam}, exceptions[] {kind, status: approved|hoped, …}, preferences {courses, departments, topics → strong|interested|neutral|low|avoid}, wishlist[], notes, workload {preferredUnits}, plans[] {id, name, terms[], placements[] {courseId, termId, enrollment?}, hypotheticalPrograms[], pinnedAllocations[]}, activePlanId, settings}`.
+Attempts are history. Placements are plan-specific. Completing a planned course moves it from placement to attempt in one action.
+
+---
+
+## 5. Engines
+
+- **Prerequisites.** `evaluate(expr, ctx, targetTerm)` returns a three-valued result (`satisfied | unsatisfied | uncertain`), with a *basis* (`completed | in-progress | planned-earlier | same-term | exception`) for each leaf and an explanation tree. The eligibility state is the weakest basis needed: now, then expected, then per plan. Any uncertain leaf on every satisfying path gives `needs-verification`. Grades: a failed attempt doesn't count, and a missing grade against a minimum grade is `uncertain`. Cycle-safe (expressions are trees; graph walks use visited sets). Reverse index: `courseId → dependents`. **Unlocks** come from a before/after eligibility diff, never from edge counting.
+- **Requirements.** Each node is evaluated at three horizons (completed; plus in-progress; plus planned), given an allocation. States: completed, in-progress, planned, partial, unsatisfied, needs-verification, exception, unsupported. `manual` nodes are never auto-completed.
+- **Allocation.** Each requirement leaf is a slot with capacity (courses or units). Within one program, a course fills at most one slot (unless a rule says otherwise). **Exact branch-and-bound** over the student's candidate courses. A realistic student has about 30–60 courses, but each course has only a few candidate slots, so the search space is small. The search is lexicographic: hard constraints, then mandatory slots, then total satisfied, then preserving completed allocations, then respecting pins, then minimal overlap. Cross-program policies (unique-40, minor-overlap budgets) are checked as constraints in the same search. The result is labeled `verified-feasible`, `verified-infeasible` (search finished), `best-found` (node budget hit) or `needs-review` (an unencoded policy applies, for example a three-way use). Greedy-trap cases are included in the tests.
+- **Recommendations.** Hard filters (completed and non-repeatable, explicitly avoided unless revealed, level and graduate gating), then an additive, *itemized* ranking. Each factor contributes a labeled reason (interest, requirement relevance, wishlist, eligibility, offering in the selected term, wishlist courses unlocked, last published offering). The UI shows the reasons, not a raw score. Required courses are never removed for low interest.
+- **Planning validation.** Units per term, duplicate non-repeatable placements, prerequisite order, offering status, credit exclusions, workload above preference (labeled personal, not policy) and policy conflicts. Errors are separated from uncertain warnings. Courses are never moved automatically.
+
+---
+
+## 6. Milestones (each ends with tests passing, a working build and commits)
+
+| Dates | Milestone | Deliverables |
+|---|---|---|
+| **Nov 29–30** | M1 Data and foundation | Reconcile the prior work. `pyproject.toml`. Full-department catalog collector for MATH, DSC and CSE, plus the departments referenced by programs. Prereq parser and review queue (the existing 116 reviews merged, ambiguous ones flagged). Math, CSE and DSC offering collectors. Seventh GE list collector. `build_data.py` → `public/data/v1`. TS models and Zod loaders. Term ordering. Vitest setup. CI workflows written. |
+| **Dec 1** | M2 Profile and catalog | App shell and hash routes. Zustand store with persistence and migrations. Onboarding (skippable). My Courses (search, bulk paste, CSV import, statuses). Course Explorer with fast indexed search and filters. Course detail panel. Wishlist and preferences. JSON export/import with preview. |
+| **Dec 2–3** | M3 Prereqs and discovery | Prerequisite engine with explanations and tests. Eligibility filters. Discover page (Required / Want / Can take) with reasons. Unlocks after current quarter. Offering filters. |
+| **Dec 4** | M4 Planner | dnd-kit multi-term planner, move-to menu, unscheduled tray, unit totals, warnings, undo/redo, summer terms. |
+| **Dec 5–6** | M5–6 Requirements, multi-program, GE | ReqNode engine. AM and DS requirements migrated and re-reviewed. Allocation solver and overlap policies. Minor. Seventh GE tracking. GE discovery. Overlap view. Requirement → Explorer deep links. Exceptions. |
+| **Dec 7** | M7 (subset) | Alternative plans and comparison, what-if program, strategic prerequisites, limited-offering notes, plan CSV export, print stylesheet. |
+| **Dec 8** | M8 Polish and ship | Synthetic demo profile (loaded without overwriting the user's profile). Accessibility pass. Dark mode if consistent. Playwright end-to-end run of the acceptance scenario. README. Pages landing page with real screenshots. Deployment verified. |
+| **Dec 9** | Submission | `submission.txt` with real URLs. Buffer for fixes. |
+
+**Cut order if time runs short:** graph visualization, then plan comparison, then what-if, then print view, then
+dark mode. Don't cut: correctness labels, the persistence and backup path, the requirement engine for AM and DS.
+
+---
+
+## 7. Technical risks
+
+1. **Degree-rule encoding.** This is the biggest risk. AM depth sequences, the "13 upper-division courses" total, outside-course petitions and DSC grading and remote-version rules are complex. Mitigation: encode only what can be cited, mark the rest `manual` or `partial`, and pin regression tests to source text.
+2. **Catalog year mismatch.** Students follow the catalog year they entered under. Only 2026-27 is encoded so far. If the owner's year differs, their own audit will be wrong unless that year is encoded too (D3).
+3. **Prerequisite prose ambiguity.** Mitigated by the ambiguity rule and the review queue. The coverage page shows counts by verification status.
+4. **Overlap policy ambiguity** (Registrar vs HDSI on minor overlap with two majors; three-way use). These cases are labeled `needs-review` and are never silently resolved.
+5. **Offering data is tentative.** No source gives confirmed schedules. The UI vocabulary must keep "tentative", "usually" and "unknown" distinct.
+6. **Allocation search blow-up** for unusual profiles. A node budget with a `best-found` label, plus the Worker fallback.
+7. **Schedule.** Ten days for a large scope. Daily vertical slices and the cut order above.
+8. **Deployment verification** needs a public repository. Pushing must be authorized early (about Dec 1) to catch base-path problems. `gh` is not installed, so you'll create the repository or install `gh`.
+9. **Copyright.** No full descriptions are republished. Short hand-written summaries for reviewed courses, and links to the catalog for everything else.
+10. **The image asset** has unknown provenance and stays uncommitted until cleared.
+
+---
+
+## 8. Decisions for the owner
+
+- **D1 Prior work.** Keep the three commits and adopt the untracked files: commit the reviews, the program data and the validator, with the reviews marked `needs-review`. *Recommended.* The alternative is to start over.
+- **D2 Minors to explore.** Data Science excludes the CS minor, so a CS minor what-if shows the incompatibility explicitly. Proposal: fully encode **one or two minors the owner would actually consider** with AM + DS. The Cognitive Science minor is already partly encoded. Which minors are genuinely of interest?
+- **D3 Catalog year.** Requirements follow the catalog year a student is held to. Which catalog year does the owner's degree audit use for AM, DS and Seventh? If it isn't 2026-27, encode that year first (2026-27 can follow).
+- **D3b Admission pathway.** First-year or transfer for Seventh? This decides which GE tree matters most.
+- **D4 Allocation behavior.** Automatic exact allocation with user pins, with cross-program cases the rules don't settle shown as `needs-review`. Is that acceptable?
+- **D5 Recommendations.** Rule-based, itemized reasons with fixed default weights, and user-adjustable weights as a stretch goal?
+- **D6 Push timing.** Authorize creating the public GitHub repository and the first push around Dec 1 for an early Pages check?
+- **D7 Visual direction.** Calm academic: light paper tones, navy, department accent colors, DM Sans and Plex Mono (from the prior scaffold). Or another direction?
