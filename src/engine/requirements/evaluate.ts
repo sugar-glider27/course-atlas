@@ -58,7 +58,16 @@ export interface RequirementResult {
   uncertain: string[]
   /** Explanations that are not uncertainty, e.g. a course left out because a sub-list limit is full. */
   notes: string[]
+  /**
+   * Courses still needed for this requirement at this horizon. Unit rules assume 4 units per course and
+   * are marked approximate. null for manual checks, exceptions and requirements that don't apply.
+   */
+  coursesNeeded: CoursesNeeded | null
 }
+
+export interface CoursesNeeded { courses: number; approximate: boolean }
+const UNITS_PER_COURSE = 4
+const byUnits = (units: number): CoursesNeeded => ({ courses: Math.ceil(Math.max(0, units) / UNITS_PER_COURSE), approximate: units > 0 })
 
 export interface ProgramResult {
   program: ProgramV2
@@ -146,7 +155,7 @@ function gradeFit(credit: Credit, req: Requirement, program: ProgramV2): { fit: 
 
 /* ------------------------------------------------------------------ allocation */
 
-interface OptionDetail { label: string; progress: number; missing: string[] }
+interface OptionDetail { label: string; progress: number; missing: string[]; have: number; need: number }
 
 interface Assignment {
   consumed: string[]
@@ -211,7 +220,7 @@ function optionAssignments(option: SequenceOption, unused: Credit[], all: Credit
   return partials.map((p) => ({
     consumed: option.shared ? [] : p.picked.map((c) => c.key), sharedKeys: option.shared ? p.picked.map((c) => c.key) : [],
     complete: p.have >= p.need, progress: p.need ? p.have / p.need : 0, options: [option.label],
-    details: [{ label: option.label, progress: p.need ? p.have / p.need : 0, missing: p.missing }], basisPenalty: penalty(p.picked),
+    details: [{ label: option.label, progress: p.need ? p.have / p.need : 0, missing: p.missing, have: p.have, need: p.need }], basisPenalty: penalty(p.picked),
   }))
 }
 
@@ -416,7 +425,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
   const byKey = new Map(credits.map((c) => [c.key, c]))
 
   const results: RequirementResult[] = program.requirements.map((req) => {
-    const base = { requirement: req, allocated: [] as Credit[], counted: [] as Credit[], options: [] as string[], uncertain: uncertainByReq.get(req.id) ?? [], notes: [] as string[] }
+    const base = { requirement: req, allocated: [] as Credit[], counted: [] as Credit[], options: [] as string[], uncertain: uncertainByReq.get(req.id) ?? [], notes: [] as string[], coursesNeeded: null as CoursesNeeded | null }
     if (!appliesTo(req, profile)) return { ...base, state: 'not-applicable', have: 0, need: 0, measure: null, remaining: `Applies to ${req.admission} students only.` }
     if (waived.has(`${program.id}/${req.id}`)) return { ...base, state: 'exception', have: 0, need: 0, measure: null, remaining: 'Satisfied by an approved exception.' }
     const rule = req.rule
@@ -451,6 +460,9 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
         ...base, uncertain: unc, notes, counted, state: done ? 'complete' : count || units ? 'partial' : 'none',
         have: rule.units ? units : count, need: rule.units ?? needCount, measure: rule.units ? 'units' : 'courses',
         remaining: done ? 'Complete.' : `${remainingParts.join(' and ')} (${describeSet(rule.from)}).`,
+        coursesNeeded: done ? { courses: 0, approximate: false }
+          : needUnits > units ? (() => { const u = byUnits(needUnits - units); return u.courses >= needCount - count ? u : { courses: needCount - count, approximate: false } })()
+          : { courses: needCount - count, approximate: false },
       }
     }
     const a = chosen.get(req.id) ?? EMPTY
@@ -461,12 +473,14 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     if (rule.type === 'choose') {
       const left = rule.count - allocated.length
       return { ...base, allocated, counted, state, have: allocated.length, need: rule.count, measure: 'courses',
-        remaining: left <= 0 ? 'Complete.' : `${left} more course${left === 1 ? '' : 's'} from ${describeSet(rule.from)}.` }
+        remaining: left <= 0 ? 'Complete.' : `${left} more course${left === 1 ? '' : 's'} from ${describeSet(rule.from)}.`,
+        coursesNeeded: { courses: Math.max(0, left), approximate: false } }
     }
     if (rule.type === 'units') {
       const have = allocated.reduce((s, c) => s + c.units, 0)
       return { ...base, allocated, counted, state, have, need: rule.units, measure: 'units',
-        remaining: have >= rule.units ? 'Complete.' : `${rule.units - have} more units from ${describeSet(rule.from)}.` }
+        remaining: have >= rule.units ? 'Complete.' : `${rule.units - have} more units from ${describeSet(rule.from)}.`,
+        coursesNeeded: byUnits(rule.units - have) }
     }
     // sequences: report only options with progress; name exactly what each still needs.
     const started = a.details.filter((d) => d.progress > 0)
@@ -479,6 +493,14 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     return {
       ...base, allocated, counted, options: started.map((d) => d.label), state, have: Math.round(a.progress * rule.choose * 100) / 100, need: rule.choose, measure: 'options',
       remaining: a.complete ? 'Complete.' : `${parts.join('; ')}.`.replace(/^./, (ch) => ch.toUpperCase()),
+      // Started options need their missing courses; open slots take the smallest unstarted options.
+      coursesNeeded: a.complete ? { courses: 0, approximate: false } : {
+        courses: a.details.filter((d) => d.progress > 0).reduce((n, d) => n + d.need - d.have, 0)
+          + rule.options.filter((o) => !started.some((d) => d.label === o.label))
+            .map((o) => o.parts.reduce((n, part) => n + ('all' in part ? part.all.length : part.count), 0))
+            .sort((x, y) => x - y).slice(0, Math.max(0, open)).reduce((n, x) => n + x, 0),
+        approximate: false,
+      },
     }
   })
   return { program, horizon, requirements: results, search: truncated ? 'best-found' : 'optimal', nodes }

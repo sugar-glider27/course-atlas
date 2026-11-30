@@ -1,5 +1,5 @@
 import {
-  Bookmark, CalendarRange, CheckCircle2, CircleAlert, Compass, Database, GraduationCap, House, ListChecks, Loader2,
+  Bookmark, CalendarRange, CheckCircle2, CircleAlert, Compass, Database, GraduationCap, House, Layers, ListChecks, Loader2,
   PanelLeftClose, PanelLeftOpen, Search, Settings as SettingsIcon, UserRound,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -14,6 +14,7 @@ const MAIN: Item[] = [
   { path: '/discover', label: 'Discover', icon: <Compass size={ICON} /> },
   { path: '/plan', label: 'My Plan', icon: <CalendarRange size={ICON} /> },
   { path: '/requirements', label: 'Requirements', icon: <ListChecks size={ICON} /> },
+  { path: '/minors', label: 'Minors', icon: <Layers size={ICON} /> },
   { path: '/explorer', label: 'Course Explorer', icon: <Search size={ICON} /> },
   { path: '/courses', label: 'My Courses', icon: <GraduationCap size={ICON} /> },
   { path: '/wishlist', label: 'Wishlist', icon: <Bookmark size={ICON} /> },

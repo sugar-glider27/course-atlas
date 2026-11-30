@@ -70,7 +70,7 @@ function ProgramSection({ view, hypothetical }: { view: ProgramView; hypothetica
         </div>
         <p className="program-summary" aria-label="Requirement counts">
           <strong>{c.completed + c.exception}</strong> of {counted.length} requirements completed
-          {c['in-progress'] > 0 && <> · <strong>{c['in-progress']}</strong> finish with this quarter</>}
+          {c['in-progress'] > 0 && <> · <strong>{c['in-progress']}</strong> {c['in-progress'] === 1 ? 'finishes' : 'finish'} with this quarter</>}
           {c.planned > 0 && <> · <strong>{c.planned}</strong> covered by your plan</>}
           {c['needs-verification'] > 0 && <> · {c['needs-verification']} need verification</>}
           {c.manual > 0 && <> · {c.manual} manual {c.manual === 1 ? 'check' : 'checks'}</>}

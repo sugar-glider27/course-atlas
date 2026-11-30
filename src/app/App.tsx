@@ -16,12 +16,14 @@ import { DataCoverage } from '../pages/DataCoverage'
 import { Discover } from '../pages/Discover'
 import { Planner } from '../pages/Planner'
 import { Requirements } from '../pages/Requirements'
+import { Minors } from '../pages/Minors'
 
 const PAGES: Record<string, () => ReactNode> = {
   '/': () => <Home />,
   '/discover': () => <Discover />,
   '/plan': () => <Planner />,
   '/requirements': () => <Requirements />,
+  '/minors': () => <Minors />,
   '/explorer': () => <Explorer />,
   '/courses': () => <MyCourses />,
   '/wishlist': () => <Wishlist />,

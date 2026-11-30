@@ -36,6 +36,14 @@ milestone's details are under §6 "M… status".
    courses (build_data.py). Each is encoded from the 2024-25 catalog text exactly as the
    Finance minor was. First confirm that a Business Analytics minor exists in the 2024-25 catalog (the
    earlier survey found the Rady Business minor, RSM-MN-002); if it doesn't, ask the owner which one to use.
+4b. **Minor comparison (owner request, 2026-11-30, from the owner's planning spreadsheet).** **Done:** the
+   Minors page (`src/pages/Minors.tsx`, engine `src/engine/requirements/minorFit.ts`) ranks every encoded
+   minor beside the declared majors by courses still needed (from history, and after the plan), with
+   courses already counting, major sharing against the limit and incompatible pairs. Requirement results now
+   carry a `coursesNeeded` estimate (units at 4 per course, labeled approximate). The Economics and Business
+   Economics minors (2024-25) were encoded for it. Other ideas from the spreadsheet, not built yet:
+   placeholder and either/or cards in the plan, a course-by-program allocation table, and wishlist
+   priorities with notes. Accounting and Physics minors are also in the spreadsheet.
 5. **Deployment (M8).** The repository exists and `main` is pushed. `.github/workflows/test.yml` (build, Vitest,
    Python tests, published data up to date) and `deploy.yml` (tests, build, GitHub Pages) are written and were
    rehearsed in a clean clone, with the build served under `/course-atlas/`. **Live since 2026-11-30**

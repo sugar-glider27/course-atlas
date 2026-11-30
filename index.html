@@ -135,9 +135,9 @@
             <div class="card"><span class="tag">Requirements</span><h3>Majors, minors, college</h3>
               <p>Each program is evaluated from completed courses, this quarter, and your plan. An exact search allocates
                 courses so each counts once within a program.</p></div>
-            <div class="card"><span class="tag">Overlap</span><h3>Double majors and minors</h3>
-              <p>Checks the 40 unique upper-division units between two majors, the two-course limit for a minor, and
-                incompatible combinations, and explains each result.</p></div>
+            <div class="card"><span class="tag">Minors &amp; overlap</span><h3>Which minor fits?</h3>
+              <p>Every encoded minor side by side, ranked by courses still needed, with what already counts. Overlap checks
+                cover the 40 unique units between two majors, the two-course limit for a minor, and incompatible combinations.</p></div>
             <div class="card"><span class="tag">Your record</span><h3>History and exceptions</h3>
               <p>Quick add, pasted lists and CSV import; transfer and exam credit; and approved or hoped-for waivers,
                 substitutions and petitions.</p></div>
@@ -193,6 +193,14 @@
                 <figcaption>Overlap: incomplete plans show "Not yet met", not a false conflict.</figcaption></figure>
             </li>
             <li class="step">
+              <div><h3>Compare minors</h3>
+                <p><strong>Minors</strong> lists every minor CourseAtlas has rules for, ranked by how many courses you'd still need.
+                  Each shows the courses that already count, how much it would share with your majors under the two-course limit,
+                  and any combination that isn't allowed. One click explores a minor in your plan.</p></div>
+              <figure class="shot"><img src="/screenshots/minors.jpg" alt="The Minors page ranking Cognitive Science, Biological Sciences, Economics, Finance and Business Economics by courses still needed, with courses already counting and sharing limits." loading="lazy" width="1440" height="900" />
+                <figcaption>Unit requirements are estimated at four units per course, and the page says so.</figcaption></figure>
+            </li>
+            <li class="step">
               <div><h3>Light or dark, browser or Dock</h3>
                 <p>The app follows your system theme or a manual setting. It includes a web app manifest, so on macOS Sonoma or
                   later Safari's <strong>File → Add to Dock</strong> can open it in its own window. The installed app keeps
@@ -235,7 +243,7 @@
             <table>
               <thead><tr><th>Data</th><th>Source</th><th>Notes</th></tr></thead>
               <tbody>
-                <tr><td>Courses</td><td>2026-27 General Catalog</td><td>About 1,550 courses: every MATH, DSC and CSE course, plus courses that requirements, GE lists, offerings and prerequisites refer to. Prerequisites are parsed into logic; ambiguous wording is marked <em>needs review</em>. Descriptions are linked, not copied.</td></tr>
+                <tr><td>Courses</td><td>2026-27 General Catalog</td><td>About 1,700 courses: every MATH, DSC and CSE course, plus courses that requirements, GE lists, offerings and prerequisites refer to. Prerequisites are parsed into logic; ambiguous wording is marked <em>needs review</em>. Descriptions are linked, not copied.</td></tr>
                 <tr><td>Offerings</td><td>Department schedules</td><td>Tentative Mathematics, CSE and Data Science listings, Fall 2025 – Spring 2027. Other departments show <em>unknown</em>.</td></tr>
                 <tr><td>General education</td><td>Seventh College</td><td>Approved course lists for first-year students.</td></tr>
                 <tr><td>Program rules</td><td>2024-25 Catalog of Record</td><td>Encoded by hand with the catalog wording, sources and review status for each requirement.</td></tr>
@@ -252,6 +260,7 @@
                 <tr><td>Applied Mathematics BS</td><td>2024-25</td><td>All course requirements. GPA, residency and outside-course petitions are manual checks.</td></tr>
                 <tr><td>Data Science BS</td><td>2024-25</td><td>All course requirements. Elective petitions are manual.</td></tr>
                 <tr><td>Finance minor</td><td>2024-25</td><td>Core and electives. The lower-division unit limit is manual.</td></tr>
+                <tr><td>Economics and Business Economics minors</td><td>2024-25</td><td>All course requirements; the reading of "otherwise not restricted" upper-division courses is marked needs review.</td></tr>
                 <tr><td>Biological Sciences minor</td><td>2024-25</td><td>Lower division and upper-division units; the upper-division reading is marked needs review.</td></tr>
                 <tr><td>Seventh College GE</td><td>2024-25</td><td>Synthesis, Alternatives and High-Impact for first-year students. Some prose rules are manual.</td></tr>
                 <tr><td>Campus requirements</td><td>2024-25</td><td>Unit totals and climate change education. Writing, AHI, DEI, residency and GPA are manual.</td></tr>

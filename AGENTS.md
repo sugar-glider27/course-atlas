@@ -134,12 +134,12 @@ index.html                 documentation page (src/docs/ has its CSS and entry; 
 app/index.html             the application page (theme resolved before first paint)
 src/
   app/                     shell, sidebar, hash router
-  pages/                   Home, Discover, Planner (My Plan), Requirements, Explorer, MyCourses,
+  pages/                   Home, Discover, Planner (My Plan), Requirements, Minors, Explorer, MyCourses,
                            Wishlist, Settings, DataCoverage (About the data), Onboarding
   components/              common UI primitives, course cards and panels, planner, requirements
   engine/                  pure logic, no React:
     prerequisites/         context, evaluate (eligibility), unlocks
-    requirements/          courseSet, evaluate (allocation, horizons), hits, overlap
+    requirements/          courseSet, evaluate (allocation, horizons), hits, overlap, minorFit (minor comparison)
     recommendations/       discover (Required / Want / Can take with reasons)
     planning/              plan operations, validation, CSV export
     units.ts               unit totals

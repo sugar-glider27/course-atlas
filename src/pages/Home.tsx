@@ -58,7 +58,7 @@ export function Home() {
                       <span>{view.program.name}{hypothetical && <> <Badge tone="info">Hypothetical</Badge></>}</span>
                       <span className="muted small">
                         <strong>{c.completed + c.exception}</strong> of {counted.length} requirements completed
-                        {c['in-progress'] > 0 && <> · {c['in-progress']} finish with this quarter</>}
+                        {c['in-progress'] > 0 && <> · {c['in-progress']} {c['in-progress'] === 1 ? 'finishes' : 'finish'} with this quarter</>}
                         {c.planned > 0 && <> · {c.planned} covered by your plan</>}
                         {c.manual > 0 && <> · {c.manual} manual {c.manual === 1 ? 'check' : 'checks'}</>}
                       </span>

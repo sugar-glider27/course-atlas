@@ -16,6 +16,7 @@ const shots = [
   ['plan', '#/plan', 'light'],
   ['plan-dark', '#/plan', 'dark'],
   ['requirements', '#/requirements', 'light'],
+  ['minors', '#/minors', 'light'],
   ['discover', '#/discover', 'light'],
   ['course', '#/explorer?q=MATH%20181&course=MATH%20181A', 'light'],
 ]
