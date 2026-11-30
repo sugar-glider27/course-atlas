@@ -236,6 +236,20 @@ Interim decision: Discover's Required list uses a **preliminary** relevance chec
 
 Checked in the browser: the demo Home, Discover (all three lists), the detail panel's eligibility and unlocks, and Explorer's eligibility filter.
 
+### M4 status (2026-11-29)
+
+Done:
+- **Planner board:** dnd-kit with pointer and keyboard dragging, a "Move to" menu, an in-progress column, summer sessions, and quarter clear/remove that sends courses to the tray.
+- **Validation:** problems, items to check and notes kept separate; workload is described as a personal preference.
+- **Plan tools:** undo/redo, plan switch/rename/duplicate/new/delete, CSV export with formula-injection guard, print styles, and add-to-plan from the course panel.
+- **Tests:** 100 Vitest tests.
+
+Fixed along the way: offering terms were sorted as strings in `build_data.py`.
+
+Checked in the browser: drag between quarters, undo, issue messages, and the panel's plan controls.
+
+Not checked in a browser yet: keyboard dragging, the mobile layout and print output.
+
 ## 7. Technical risks
 
 1. **Degree-rule encoding.** This is the biggest risk. AM depth sequences, the "13 upper-division courses" total, outside-course petitions and DSC grading and remote-version rules are complex. Mitigation: encode only what can be cited, mark the rest `manual` or `partial`, and pin regression tests to source text.
