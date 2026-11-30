@@ -1,0 +1,104 @@
+/**
+ * Course Explorer: search and filter the whole published dataset. All filters live in the URL
+ * query, so other pages can deep-link here with filters already applied.
+ */
+import { Search, SearchX } from 'lucide-react'
+import { useDeferredValue, useMemo, useState } from 'react'
+import { setQuery, useRoute } from '../app/router'
+import { CourseCard } from '../components/courses/CourseCard'
+import { upcomingOfferings } from '../components/courses/badges'
+import { Button, Empty, PageHeader } from '../components/common/ui'
+import { useData } from '../data/DataContext'
+import { nominalUnits } from '../data/indexes'
+import type { Course } from '../models/catalog'
+import { compareTerms, termLabel } from '../models/terms'
+import { historyStatus, isWishlisted } from '../state/profileActions'
+import { useApp } from '../state/store'
+
+const PAGE = 60
+const FILTER_KEYS = ['q', 'dept', 'level', 'units', 'term', 'avail', 'mine', 'wish', 'ver', 'pref'] as const
+
+export function Explorer() {
+  const { index } = useData()
+  const { query } = useRoute()
+  const profile = useApp((s) => s.profile)
+  const [limit, setLimit] = useState(PAGE)
+  const get = (k: (typeof FILTER_KEYS)[number]) => query.get(k) ?? ''
+  const q = useDeferredValue(get('q'))
+  const f = { dept: get('dept'), level: get('level'), units: get('units'), term: get('term'), avail: get('avail'), mine: get('mine'), wish: get('wish'), ver: get('ver'), pref: get('pref') }
+  const futureTerms = index.terms.filter((t) => compareTerms(t, profile.currentTerm) >= 0)
+  const activeFilters = FILTER_KEYS.filter((k) => k !== 'q' && query.get(k)).length
+
+  const results = useMemo(() => {
+    const matches = (c: Course) => {
+      if (f.dept && c.department !== f.dept) return false
+      if (f.level && c.level !== f.level) return false
+      if (f.units) {
+        const u = nominalUnits(c.units)
+        if (f.units === 'variable' ? u.exact && c.units !== null : String(c.units) !== f.units) return false
+      }
+      const offerings = index.offeringsByCourse.get(c.id)
+      if (f.term && !(offerings ?? []).some((o) => o.termId === f.term && o.status !== 'not-offered')) return false
+      if (f.avail === 'listed' && upcomingOfferings(offerings, profile.currentTerm).length === 0) return false
+      if (f.avail === 'unknown' && upcomingOfferings(offerings, profile.currentTerm).length > 0) return false
+      const status = historyStatus(profile, c.id)
+      if (f.mine === 'not-taken' && (status === 'completed' || status === 'in-progress')) return false
+      if (f.mine === 'completed' && status !== 'completed') return false
+      if (f.mine === 'in-progress' && status !== 'in-progress') return false
+      if (f.wish === '1' && !isWishlisted(profile, c.id)) return false
+      if (f.ver && c.prerequisiteVerification !== f.ver) return false
+      if (f.pref === 'hide-avoid' && profile.preferences.courses[c.id] === 'avoid') return false
+      if (f.pref === 'interested' && !['strong', 'interested'].includes(profile.preferences.courses[c.id] ?? '')) return false
+      return true
+    }
+    return index.search(q).filter(matches)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, q, profile, f.dept, f.level, f.units, f.term, f.avail, f.mine, f.wish, f.ver, f.pref])
+
+  const select = (key: (typeof FILTER_KEYS)[number], label: string, options: [string, string][]) => (
+    <label className="filter">
+      <span className="sr-only">{label}</span>
+      <select className={get(key) ? 'select is-set' : 'select'} value={get(key)} onChange={(e) => { setQuery({ [key]: e.target.value }); setLimit(PAGE) }} aria-label={label}>
+        <option value="">{label}</option>
+        {options.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+      </select>
+    </label>
+  )
+
+  return (
+    <div className="page">
+      <PageHeader title="Course Explorer"
+        subtitle={<>Search every MATH, DSC and CSE course and the other-department courses your requirements refer to. <a href="#/data">What's included?</a></>} />
+      <div className="search-bar">
+        <Search size={18} aria-hidden="true" />
+        <input id="explorer-search" className="search-input" type="search" placeholder="Search by code, title, department or topic (⌘K)"
+          value={get('q')} onChange={(e) => { setQuery({ q: e.target.value }); setLimit(PAGE) }} aria-label="Search courses" autoComplete="off" />
+      </div>
+      <div className="filter-row" role="group" aria-label="Filters">
+        {select('dept', 'Department', index.departments.map((d) => [d, d]))}
+        {select('level', 'Level', [['lower', 'Lower division'], ['upper', 'Upper division'], ['graduate', 'Graduate'], ['other', 'Professional']])}
+        {select('units', 'Units', [['2', '2 units'], ['4', '4 units'], ['5', '5 units'], ['variable', 'Variable units']])}
+        {select('term', 'Listed for quarter', futureTerms.map((t) => [t, termLabel(t)]))}
+        {select('avail', 'Availability', [['listed', 'Has an upcoming listing'], ['unknown', 'No published offering']])}
+        {select('mine', 'My history', [['not-taken', 'Not taken yet'], ['completed', 'Completed'], ['in-progress', 'In progress']])}
+        {select('wish', 'Wishlist', [['1', 'On my wishlist']])}
+        {select('pref', 'Interest', [['interested', 'Interested or strong'], ['hide-avoid', 'Hide courses I avoid']])}
+        {select('ver', 'Prerequisite data', [['auto-parsed', 'Parsed from catalog'], ['needs-review', 'Needs review'], ['unknown', 'Unknown'], ['verified', 'Verified']])}
+        {activeFilters > 0 && <Button variant="ghost" size="s" onClick={() => setQuery(Object.fromEntries(FILTER_KEYS.filter((k) => k !== 'q').map((k) => [k, null])))}>Reset filters</Button>}
+      </div>
+      <p className="result-count" role="status">{results.length.toLocaleString()} {results.length === 1 ? 'course' : 'courses'}{f.term ? ` listed for ${termLabel(f.term)}` : ''}</p>
+      {results.length === 0 ? (
+        <Empty icon={<SearchX size={28} />} title="No courses match">
+          Try a shorter search or <button type="button" className="link-button" onClick={() => setQuery(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>clear everything</button>.
+        </Empty>
+      ) : (
+        <>
+          <div className="card-grid">{results.slice(0, limit).map((c) => <CourseCard key={c.id} course={c} term={f.term || undefined} />)}</div>
+          {results.length > limit && (
+            <div className="load-more"><Button onClick={() => setLimit(limit + PAGE * 2)}>Show more ({(results.length - limit).toLocaleString()} remaining)</Button></div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}

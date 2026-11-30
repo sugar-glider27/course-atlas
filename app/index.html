@@ -2,11 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#182f48" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Explore UC San Diego courses, understand prerequisites, and build your own academic plan." />
+    <meta name="theme-color" content="#efeee9" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-title" content="CourseAtlas" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/app/manifest.webmanifest" />
     <link rel="icon" href="/atlas.svg" type="image/svg+xml" />
-    <title>CourseAtlas · Academic workspace</title>
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>CourseAtlas</title>
+    <script>
+      // Resolve the saved theme before first paint so there is no flash of the wrong theme.
+      (function () {
+        var theme = 'system'
+        try {
+          var kind = localStorage.getItem('courseatlas:v1:active') === 'demo' ? 'demo' : 'personal'
+          var saved = JSON.parse(localStorage.getItem('courseatlas:v1:profile:' + kind) || 'null')
+          if (saved && saved.settings && saved.settings.theme) theme = saved.settings.theme
+        } catch (e) {}
+        if (theme === 'system') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

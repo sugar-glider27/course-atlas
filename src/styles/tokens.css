@@ -1,0 +1,89 @@
+/*
+ * CourseAtlas design tokens. Every color in the app comes from these custom properties.
+ * Light is the default. app/index.html resolves the theme setting ("system" follows
+ * prefers-color-scheme) before first paint and writes data-theme="light" or "dark" on <html>.
+ */
+:root {
+  color-scheme: light;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-s: 6px;
+  --radius-m: 9px;
+  --radius-l: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --sidebar-width: 236px;
+  --sidebar-collapsed: 60px;
+  --panel-width: 440px;
+
+  /* Surfaces: a calm paper-and-ink palette. */
+  --bg: #f7f6f3;
+  --bg-sidebar: #efeee9;
+  --surface: #ffffff;
+  --surface-2: #f3f2ee;
+  --surface-hover: #ecebe6;
+  --border: #e2e0da;
+  --border-strong: #cfccc4;
+  --text: #1f2328;
+  --text-2: #55595f;
+  --text-3: #80848a;
+  --shadow: 0 1px 2px rgb(20 20 15 / 6%), 0 6px 24px rgb(20 20 15 / 8%);
+  --overlay: rgb(20 20 15 / 28%);
+
+  /* One accent, from the app icon. */
+  --accent: #1d6b57;
+  --accent-hover: #175747;
+  --accent-soft: #e2efe9;
+  --accent-text: #ffffff;
+  --focus: #2f7de1;
+
+  /* Status colors. Always paired with text or an icon, never used alone. */
+  --ok: #2c7a3f;       --ok-soft: #e3f1e5;
+  --info: #2b62b8;     --info-soft: #e4ecf8;
+  --warn: #9a6400;     --warn-soft: #f8ecd4;
+  --danger: #b4372f;   --danger-soft: #f8e3e1;
+  --muted-soft: #ecebe6;
+
+  /* Department accents (user-adjustable later). */
+  --dept-math: #3561b0;
+  --dept-dsc: #1d7f74;
+  --dept-cse: #7a4bb7;
+  --dept-ge: #a8641a;
+  --dept-other: #6d7178;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17181a;
+  --bg-sidebar: #1c1d20;
+  --surface: #212226;
+  --surface-2: #26282c;
+  --surface-hover: #2d2f34;
+  --border: #33353a;
+  --border-strong: #45484e;
+  --text: #ececea;
+  --text-2: #b2b4b7;
+  --text-3: #85888d;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 28px rgb(0 0 0 / 45%);
+  --overlay: rgb(0 0 0 / 50%);
+  --accent: #5fbf9f;
+  --accent-hover: #74ccad;
+  --accent-soft: #20352e;
+  --accent-text: #0f1a16;
+  --focus: #6aa8ff;
+  --ok: #6cc282;     --ok-soft: #1f3324;
+  --info: #7fa9ec;   --info-soft: #1e2a3d;
+  --warn: #e0ad55;   --warn-soft: #3a2f1b;
+  --danger: #ee8a82; --danger-soft: #3d2220;
+  --muted-soft: #2a2c30;
+  --dept-math: #7ea2e6;
+  --dept-dsc: #5cc2b4;
+  --dept-cse: #b092e3;
+  --dept-ge: #dca25a;
+  --dept-other: #a2a5ab;
+}

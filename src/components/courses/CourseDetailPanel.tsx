@@ -1,0 +1,181 @@
+/**
+ * Contextual course details, opened from anywhere with ?course=ID. It slides in beside the
+ * current page, so the student never loses their place.
+ */
+import { Bookmark, BookmarkCheck, ExternalLink, Plus, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { openCourse, setQuery } from '../../app/router'
+import { unitsLabel } from '../../data/indexes'
+import { useData } from '../../data/DataContext'
+import type { Course } from '../../models/catalog'
+import { compareTerms, termLabel, termRange } from '../../models/terms'
+import { addAttempt, attemptsFor, historyStatus, isWishlisted, setCoursePreference, setNote, toggleWishlist } from '../../state/profileActions'
+import { useApp } from '../../state/store'
+import { Badge, Button, DeptMark } from '../common/ui'
+import { AttemptForm, STATUS_LABEL } from './AttemptForm'
+import { HistoryBadge, levelLabel, PrereqTree, VerificationBadge } from './badges'
+import { PreferenceSelect } from './preferences'
+
+export function CourseDetailPanel({ courseId }: { courseId: string }) {
+  const { index } = useData()
+  const course = index.byId.get(courseId)
+  const close = () => setQuery({ course: null }, { replace: false })
+  const panel = useRef<HTMLElement>(null)
+  useEffect(() => { panel.current?.focus() }, [courseId])
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) close() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+  return (
+    <aside className="detail-panel" ref={panel} tabIndex={-1} aria-label={`Details for ${courseId}`}>
+      <div className="detail-toolbar">
+        <span className="muted">Course details</span>
+        <Button variant="ghost" size="s" icon={<X size={16} />} onClick={close} aria-label="Close details" title="Close (Esc)" />
+      </div>
+      {course ? <CourseDetail course={course} /> : (
+        <div className="detail-body"><h2 className="mono">{courseId}</h2><p className="muted">This course is not in the published dataset.</p></div>
+      )}
+    </aside>
+  )
+}
+
+function CourseDetail({ course }: { course: Course }) {
+  const { index } = useData()
+  const profile = useApp((s) => s.profile)
+  const update = useApp((s) => s.update)
+  const [adding, setAdding] = useState(false)
+  const saved = isWishlisted(profile, course.id)
+  const attempts = attemptsFor(profile, course.id)
+  const offerings = index.offeringsByCourse.get(course.id) ?? []
+  const upcoming = offerings.filter((o) => o.status !== 'historical' && compareTerms(o.termId, profile.currentTerm) >= 0)
+  const past = offerings.filter((o) => o.status === 'historical' || compareTerms(o.termId, profile.currentTerm) < 0)
+  const mentionedBy = index.mentionedBy.get(course.id) ?? []
+  const related = [...course.crossListedIds, ...course.sequenceIds, ...(course.remoteVariantOf ? [course.remoteVariantOf] : [])]
+  const suggestedTerms = termRange(profile.entryTerm ?? '2022-FA', profile.currentTerm).reverse()
+
+  return (
+    <div className="detail-body">
+      <header className="detail-header">
+        <div className="detail-code"><DeptMark department={course.department} /><span className="mono">{course.id}</span></div>
+        <h2>{course.title ?? 'Not in the 2026-27 catalog'}</h2>
+        <p className="detail-meta">{unitsLabel(course.units)} units · {levelLabel(course.level)} · {course.department}</p>
+        <div className="detail-badges">
+          <HistoryBadge status={historyStatus(profile, course.id)} />
+          {course.catalogStatus === 'not-in-catalog' && <Badge tone="warn">Provisional: listed by a department or program but not in the catalog</Badge>}
+          {course.level === 'graduate' && <Badge tone="info" title="Meeting academic prerequisites does not mean an undergraduate may enroll">Graduate course</Badge>}
+          {course.tags.map((t) => <Badge key={t}>{t}</Badge>)}
+        </div>
+        <div className="detail-actions">
+          <Button variant={saved ? 'secondary' : 'primary'} icon={saved ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
+            onClick={() => update((p) => void toggleWishlist(p, course.id))} aria-pressed={saved}>
+            {saved ? 'On wishlist' : 'Save to wishlist'}
+          </Button>
+          <PreferenceSelect label="Interest in this course" value={profile.preferences.courses[course.id] ?? 'neutral'}
+            onChange={(level) => update((p) => setCoursePreference(p, course.id, level))} />
+          <Button icon={<Plus size={16} />} onClick={() => setAdding(true)}>Record attempt</Button>
+        </div>
+      </header>
+
+      {adding && (
+        <section className="detail-section is-boxed">
+          <AttemptForm courseLabel={course.id} suggestedTerms={suggestedTerms} submitLabel="Add to My Courses"
+            initial={{ courseId: course.id, termId: profile.currentTerm, status: 'in-progress', credit: 'ucsd' }}
+            onCancel={() => setAdding(false)}
+            onSubmit={(value) => { update((p) => void addAttempt(p, value)); setAdding(false) }} />
+        </section>
+      )}
+
+      {attempts.length > 0 && (
+        <section className="detail-section">
+          <h3>Your history</h3>
+          <ul className="plain-list">
+            {attempts.map((a) => (
+              <li key={a.id}>{STATUS_LABEL[a.status]}{a.termId ? `, ${termLabel(a.termId)}` : ''}{a.grade ? ` · ${a.grade}` : ''}{a.credit !== 'ucsd' ? ` · ${a.credit} credit` : ''}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {course.summary && (
+        <section className="detail-section">
+          <h3>Summary</h3>
+          <p>{course.summary} <span className="muted">(short summary written for CourseAtlas)</span></p>
+        </section>
+      )}
+
+      <section className="detail-section">
+        <div className="section-title-row"><h3>Prerequisites</h3><VerificationBadge course={course} /></div>
+        <PrereqTree expr={course.prerequisites} known={(id) => index.byId.has(id)} statusOf={(id) => historyStatus(profile, id)} />
+        <p className="hint">Eligibility for a chosen quarter, using your in-progress and planned courses, comes with the prerequisite engine (next milestone).</p>
+        {course.prerequisiteText && (
+          <details className="disclosure">
+            <summary>Catalog wording and parsing notes</summary>
+            <blockquote>{course.prerequisiteText}</blockquote>
+            {course.prerequisiteNotes.length > 0 && <ul className="notes">{course.prerequisiteNotes.map((n, i) => <li key={i}>{n}</li>)}</ul>}
+          </details>
+        )}
+      </section>
+
+      {(course.restrictionText.length > 0 || course.creditExclusionText.length > 0 || course.repeatableText.length > 0) && (
+        <section className="detail-section">
+          <h3>Enrollment and credit</h3>
+          <p className="hint">Restrictions are separate from academic prerequisites. Meeting prerequisites does not guarantee a seat or approval.</p>
+          <ul className="plain-list">
+            {[...course.restrictionText, ...course.creditExclusionText, ...course.repeatableText].map((t, i) => <li key={i}>{t}</li>)}
+          </ul>
+        </section>
+      )}
+
+      <section className="detail-section">
+        <h3>Offerings</h3>
+        {upcoming.length === 0 && <p className="muted">No upcoming offering is published in the collected department schedules. That does not mean the course won't be offered.</p>}
+        {upcoming.length > 0 && (
+          <table className="mini-table">
+            <thead><tr><th>Quarter</th><th>Status</th><th>Instructors</th></tr></thead>
+            <tbody>{upcoming.map((o, i) => (
+              <tr key={i}><td>{termLabel(o.termId)}</td><td>Tentative{o.topic ? ` · ${o.topic}` : ''}</td><td>{o.instructors?.join(', ') || <span className="muted">Not listed</span>}</td></tr>
+            ))}</tbody>
+          </table>
+        )}
+        {past.length > 0 && <p className="hint">Previously planned: {[...new Set(past.map((o) => termLabel(o.termId)))].join(', ')}</p>}
+      </section>
+
+      {(mentionedBy.length > 0 || related.length > 0) && (
+        <section className="detail-section">
+          <h3>Related courses</h3>
+          {related.length > 0 && <p><span className="muted">Cross-listed, sequence or remote version:</span> <CourseLinks ids={related} /></p>}
+          {mentionedBy.length > 0 && (
+            <p><span className="muted">Appears in the prerequisites of</span> <CourseLinks ids={mentionedBy} />
+              <span className="hint block">Sometimes only as one alternative. The unlock analysis will show what completing it actually makes available.</span></p>
+          )}
+        </section>
+      )}
+
+      <section className="detail-section">
+        <h3>Notes</h3>
+        <textarea className="textarea" rows={3} placeholder="Private notes, saved in this browser" defaultValue={profile.notes[course.id] ?? ''}
+          key={course.id} maxLength={4000} onBlur={(e) => update((p) => setNote(p, course.id, e.target.value))} aria-label={`Notes for ${course.id}`} />
+      </section>
+
+      <footer className="detail-sources">
+        {course.sources.map((s) => (
+          <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="source-link">
+            <ExternalLink size={13} /> UCSD catalog {s.catalogYear}{s.retrievedAt ? `, retrieved ${s.retrievedAt}` : ''}
+          </a>
+        ))}
+      </footer>
+    </div>
+  )
+}
+
+function CourseLinks({ ids }: { ids: string[] }) {
+  const { index } = useData()
+  return (
+    <span className="course-links">
+      {ids.map((id) => index.byId.has(id)
+        ? <button key={id} type="button" className="link-button mono" onClick={() => openCourse(id)}>{id}</button>
+        : <span key={id} className="mono muted">{id}</span>)}
+    </span>
+  )
+}
