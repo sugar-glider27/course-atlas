@@ -25,8 +25,10 @@ milestone's details are under §6 "M… status".
    uncertainty, wishlist courses, and a graduation quarter only when a plan covers every requirement and has no
    definite problems. Verified on a duplicated demo plan. *The printable requirement summary (Requirements →
    Print summary) exists, but its paper output has not been checked yet.*
-4. **More minors in your interest list.** Cognitive Science (2024-25), Business and Biology, encoded from
-   the catalog text exactly as the Finance minor was.
+4. **More minors in your interest list.** Owner's priority (2026-11-30): Finance (done), **Business
+   Analytics**, Biology, Cognitive Science. Each is encoded from the 2024-25 catalog text exactly as the
+   Finance minor was. First confirm that a Business Analytics minor exists in the 2024-25 catalog (the
+   earlier survey found the Rady Business minor, RSM-MN-002); if it doesn't, ask the owner which one to use.
 5. **Deployment (M8).** Needs the owner's authorization to create the public GitHub repository and push.
    Then add `.github/workflows/test.yml` and `deploy.yml` (GitHub Pages), verify the deployed `/app/`, the
    manifest, and Safari *Add to Dock* on the owner's Mac.
@@ -45,8 +47,8 @@ milestone's details are under §6 "M… status".
 - AM: any core course may also count toward a depth sequence (for example MATH 180A, MATH 170A). Confirmed for all core courses.
 - A minor may overlap with the majors by at most **two courses in total across both majors** (also the
   Registrar's reading). The policy has `scope: "all-majors"`.
-- `public/images/campus-atlas.webp` is an engraving-style illustration of Geisel Library of unknown origin.
-  It stays uncommitted unless the owner confirms it may be used.
+- `public/images/campus-atlas.webp` is not the owner's image (2026-11-30). It will not be used. The docs
+  page gets a new, original illustration made for this project instead.
 
 **No open rule questions remain** from this round.
 ---
@@ -339,7 +341,7 @@ Not done from the original M6 list:
 7. **Schedule.** Ten days for a large scope. Daily vertical slices and the cut order above.
 8. **Deployment verification** needs a public repository. Pushing must be authorized early (about Dec 1) to catch base-path problems. `gh` is not installed, so you'll create the repository or install `gh`.
 9. **Copyright.** No full descriptions are republished. Short hand-written summaries for reviewed courses, and links to the catalog for everything else.
-10. **The image asset** has unknown provenance and stays uncommitted until cleared.
+10. **The image asset** is not the owner's and won't be used; an original illustration replaces it.
 11. **Separate Safari and Dock storage, and Safari's eviction of unused storage** (§0b). A profile can seem to "disappear" when the user switches between the tab and the Dock app. Mitigated by explaining it in the app, prompting backups and requesting persistent storage.
 12. **Dock icon rendering** can only be checked on macOS Safari, not in CI. This is a manual check on the owner's Mac.
 13. **App-like polish versus schedule.** The shell, panel and board are where the UI time goes. The rule is one reusable component per concept, built once in M2, so later pages only compose it.
@@ -355,7 +357,7 @@ Not done from the original M6 list:
   - *Biology* (School of Biological Sciences): 28 units, at least 20 upper-division, C– or better in letter-graded courses. Prerequisite chains are long (BILD and CHEM), which is a good test for the planner.
   - *Cognitive Science*: already partly encoded.
   - Related options worth showing in the what-if list: Accounting (Rady), and Economics or Business Economics (ECON).
-  - **Encoding order:** Finance, then Cognitive Science, then Business, then Biology. Finance and Cognitive Science overlap most with the majors, and Biology has the most prerequisites. The validator gets one regression test per minor. Double-minor overlap (Finance + Business) stays `requires-review` until its rule is verified.
+  - **Encoding order (owner, 2026-11-30):** Finance, Business Analytics, Biology, Cognitive Science. *Earlier proposal, superseded:* Finance, then Cognitive Science, then Business, then Biology. Finance and Cognitive Science overlap most with the majors, and Biology has the most prerequisites. The validator gets one regression test per minor. Double-minor overlap (Finance + Business) stays `requires-review` until its rule is verified.
 - **D3 Catalog year (owner: entered Fall 2024 as a first-year student, Seventh College).** Findings:
   - UCSD has no single catalog-year rule. The catalog's "Changes in Requirements" policy says only that changes must not "substantially hinder" continuing students. Departments and colleges decide the details, so the binding year is whatever the student's degree audit shows for each program.
   - The requirements did change across years. Applied Math's programming and science options differ between 2025-26 and 2026-27 (for example, CSE 5A, the PHYS 2 options and MATH 174 left the list, and DSC 20 and MATH 170B were added). The Data Science unit totals are the same across 2024-25, 2025-26 and 2026-27, but some course lists need a line-by-line comparison.

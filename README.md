@@ -46,7 +46,7 @@ Open <http://127.0.0.1:5173/app/>. The documentation placeholder is at `/`. On f
 up your profile or choose **Explore the demo profile**.
 
 ```bash
-npm test            # 116 Vitest tests: engines, storage, data contract
+npm test            # 128 Vitest tests: engines, storage, data contract
 npm run test:py     # Python tests for the prerequisite parser
 npm run build       # strict typecheck and production build in dist/
 ```
