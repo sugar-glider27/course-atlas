@@ -31,6 +31,42 @@ breadth across the university. The engines stay generic, and the data and profil
 
 ---
 
+## 0b. Application experience and distribution (owner direction, 2026-11-29)
+
+CourseAtlas should feel like a **dedicated desktop productivity app**, not a website. It takes
+inspiration from Notion, Linear and modern macOS apps without copying them. There is **one codebase**
+with two ways to open it:
+
+| Access | Who | How |
+|---|---|---|
+| Public URL | Instructor and visitors | GitHub Pages `…/course-atlas/app/`. Works in any modern browser with no install. A "Try the demo profile" action is on first launch. |
+| Installed Mac app | Owner | Safari → File → **Add to Dock** (macOS Sonoma or later) on the same URL. It opens in its own window with no browser chrome and has its own Dock icon. |
+
+**App shell**
+- A persistent, **collapsible sidebar** (Home, Discover, Plan, Requirements, Explorer, My Courses, Wishlist, then Settings at the bottom). The collapsed state is remembered. Keyboard shortcuts: `⌘K` command/search palette, `⌘\` toggles the sidebar, `[` / `]` close and open panels.
+- A **spacious main workspace** plus a **contextual right-hand detail panel**. Opening a course from any page (planner, Discover, requirement, Explorer) slides in the same `CourseDetail` panel without leaving the page. Its URL is reflected in the hash (`#/plan?course=MATH%20173A`), so it survives reload and can be linked.
+- **Compact course cards** in one component with dense and regular variants, used everywhere.
+- **Planning board:** horizontally scrolling quarter columns (dnd-kit), an unscheduled tray, per-column unit totals and warning chips. Mobile and narrow widths fall back to a stacked list with "Move to…" menus.
+- **Light and dark modes**, following `prefers-color-scheme` with a manual override. Themes are built only from CSS custom properties, and both pass contrast checks.
+- **Automatic local saving** with a quiet "Saved" or "Not saved" indicator in the sidebar footer. If saving fails, a persistent banner appears, never a silent failure.
+- A **window-like feel** when installed: `display: standalone`, a title-bar-safe header (`env(titlebar-area-*)` where supported), no long hero layouts inside the app, and no web-page footer.
+
+**Installability (web app manifest, no Electron or Tauri)**
+- `app/manifest.webmanifest`: `name`, `short_name`, `start_url: "./"`, `scope: "./"`, `display: "standalone"`, and `theme_color`/`background_color` for each theme. All paths are relative, so the manifest works under `/course-atlas/app/` and on localhost.
+- Icons: one master SVG (`assets/icon/atlas.svg`). A script (`scripts/render_icons.mjs`) renders the PNGs with Playwright's bundled Chromium, which is already a dev dependency: 180 px `apple-touch-icon` (Safari and the Dock use this), 192 and 512 px manifest icons, a 512 px maskable icon and a favicon. For the Dock the icon is opaque and full-bleed, and macOS applies its own shape. This needs checking on a real Mac.
+- `<meta name="apple-mobile-web-app-title">`, `theme-color` with media queries for light and dark, and `color-scheme`.
+- **Offline support is optional (stretch goal).** A small hand-written service worker could cache the app shell and `data/v1/*.json` with versioned cache names. It's deferred, because a stale service worker is a classic source of "my update didn't show up" bugs. It would come only after deployment is stable.
+
+**Docs site and app in one Pages deployment**
+- `/course-atlas/` is the **documentation page**: description, motivation, features, a walkthrough with real screenshots, data sources and limitations, a repository link, and a prominent **Launch CourseAtlas** button.
+- `/course-atlas/app/` is the application. Vite builds both as a multi-page build from `index.html` (docs) and `app/index.html` (app). Keeping the app under `/app/` gives it a clean manifest scope, so the installed Dock app never wanders into the docs page.
+
+**Storage implications of the two access modes (Safari)**
+- A web app added to the Dock gets **its own website data, separate from Safari's**. A profile created in a Safari tab doesn't appear in the Dock app, and the other way round. The owner should use the Dock app as the primary copy and move data between the two with **Export/Import backup**. The app explains this in Settings and on first launch when running standalone (detected with `display-mode: standalone`).
+- Safari can evict script-writable storage for sites that haven't been visited for a while (WebKit's 7-day cap), and installed web apps are treated more favorably. Mitigations: call `navigator.storage.persist()` where available, give a gentle reminder to export a backup, and show the date of the last backup in Settings. Browser storage is never described as permanent.
+
+---
+
 ## 1. Current repository state (inspected 2026-11-29)
 
 The repository was **not empty**. An earlier agent session (a `refs/codex/turn-diffs` ref is present)
@@ -95,7 +131,8 @@ Browser: src/models (Zod schemas & types) → src/engine (pure functions) → sr
 
 - **Frontend only.** React 19 + TS strict + Vite. **Hash routing** through a ~60-line router of our own (or `react-router` `HashRouter` if nested routes grow). **dnd-kit** for the planner. **Zustand** for profile state, with persistence and undo through a small action log. CSS modules or plain well-organized CSS with custom properties, rather than Tailwind (fewer dependencies, easier theming and dark mode). Lucide icons.
 - **Engine isolation.** `src/engine/{terms,courses,prerequisites,requirements,allocation,recommendations,planning}`. These are pure functions on immutable snapshots and are unit-tested with synthetic fixtures. Derived results are memoized by snapshot identity. The allocation solver runs in a Web Worker only if profiling shows it is needed.
-- **Deployment.** GitHub Actions: `test.yml` (typecheck, Vitest, Python validators) and `deploy.yml` (build, then Pages artifact). The docs landing page lives at `/` and the app at `/app/` within the same Pages deployment. I'll set this up as soon as pushing is authorized, to verify the Pages paths early.
+- **Deployment.** GitHub Actions: `test.yml` (typecheck, Vitest, Python validators) and `deploy.yml` (build, then Pages artifact). It's a Vite multi-page build: the docs page at `/` and the installable app at `/app/` (§0b). I'll set this up as soon as pushing is authorized, to verify the Pages paths early.
+- **Adjustments to the existing scaffold (small, explained):** (1) move the app entry from `/index.html` to `/app/index.html` and make `/index.html` the docs page, with `vite.config.ts` gaining `build.rollupOptions.input`; (2) the existing `base: './'` and `public/atlas.svg` stay, and the SVG becomes the master icon; (3) the fonts (DM Sans, IBM Plex Mono) and dependencies stay; (4) `zustand`, `@dnd-kit/core` and `@dnd-kit/sortable` are added when their milestones start. Nothing working is rewritten. The scaffold is a placeholder page, so the move costs minutes.
 
 ### Proposed source layout
 
@@ -148,16 +185,17 @@ Attempts are history. Placements are plan-specific. Completing a planned course 
 | Dates | Milestone | Deliverables |
 |---|---|---|
 | **Nov 29–30** | M1 Data and foundation | Reconcile the prior work. `pyproject.toml`. Full-department catalog collector for MATH, DSC and CSE, plus the departments referenced by programs. Prereq parser and review queue (the existing 116 reviews merged, ambiguous ones flagged). Math, CSE and DSC offering collectors. Seventh GE list collector. `build_data.py` → `public/data/v1`. TS models and Zod loaders. Term ordering. Vitest setup. CI workflows written. |
-| **Dec 1** | M2 Profile and catalog | App shell and hash routes. Zustand store with persistence and migrations. Onboarding (skippable). My Courses (search, bulk paste, CSV import, statuses). Course Explorer with fast indexed search and filters. Course detail panel. Wishlist and preferences. JSON export/import with preview. |
+| **Dec 1** | M2 Profile and catalog | App shell (collapsible sidebar, workspace, detail panel, light and dark themes, save indicator), hash routes, manifest and rendered icons, multi-page docs/app build. Zustand store with persistence and migrations. Onboarding (skippable). My Courses (search, bulk paste, CSV import, statuses). Course Explorer with fast indexed search and filters. Course detail panel. Wishlist and preferences. JSON export/import with preview. |
 | **Dec 2–3** | M3 Prereqs and discovery | Prerequisite engine with explanations and tests. Eligibility filters. Discover page (Required / Want / Can take) with reasons. Unlocks after current quarter. Offering filters. |
 | **Dec 4** | M4 Planner | dnd-kit multi-term planner, move-to menu, unscheduled tray, unit totals, warnings, undo/redo, summer terms. |
 | **Dec 5–6** | M5–6 Requirements, multi-program, GE | ReqNode engine. AM and DS requirements migrated and re-reviewed. Allocation solver and overlap policies. Minor. Seventh GE tracking. GE discovery. Overlap view. Requirement → Explorer deep links. Exceptions. |
 | **Dec 7** | M7 (subset) | Alternative plans and comparison, what-if program, strategic prerequisites, limited-offering notes, plan CSV export, print stylesheet. |
-| **Dec 8** | M8 Polish and ship | Synthetic demo profile (loaded without overwriting the user's profile). Accessibility pass. Dark mode if consistent. Playwright end-to-end run of the acceptance scenario. README. Pages landing page with real screenshots. Deployment verified. |
+| **Dec 8** | M8 Polish and ship | Synthetic demo profile, kept in its own storage slot so it never overwrites the user's profile. The demo exercises every essential feature. Accessibility pass in both themes. Add to Dock checked on the owner's Mac. Playwright end-to-end run of the acceptance scenario. README. Pages landing page with real screenshots. Deployment verified. |
 | **Dec 9** | Submission | `submission.txt` with real URLs. Buffer for fixes. |
 
-**Cut order if time runs short:** graph visualization, then plan comparison, then what-if, then print view, then
-dark mode. Don't cut: correctness labels, the persistence and backup path, the requirement engine for AM and DS.
+**Cut order if time runs short:** offline service worker, then graph visualization, then plan comparison, then what-if,
+then print view. Dark mode is no longer on the cut list, because the owner asked for it. Its cost stays low because
+colors come only from theme tokens. Don't cut: correctness labels, the persistence and backup path, the requirement engine for AM and DS.
 
 ---
 
@@ -173,6 +211,9 @@ dark mode. Don't cut: correctness labels, the persistence and backup path, the r
 8. **Deployment verification** needs a public repository. Pushing must be authorized early (about Dec 1) to catch base-path problems. `gh` is not installed, so you'll create the repository or install `gh`.
 9. **Copyright.** No full descriptions are republished. Short hand-written summaries for reviewed courses, and links to the catalog for everything else.
 10. **The image asset** has unknown provenance and stays uncommitted until cleared.
+11. **Separate Safari and Dock storage, and Safari's eviction of unused storage** (§0b). A profile can seem to "disappear" when the user switches between the tab and the Dock app. Mitigated by explaining it in the app, prompting backups and requesting persistent storage.
+12. **Dock icon rendering** can only be checked on macOS Safari, not in CI. This is a manual check on the owner's Mac.
+13. **App-like polish versus schedule.** The shell, panel and board are where the UI time goes. The rule is one reusable component per concept, built once in M2, so later pages only compose it.
 
 ---
 
@@ -195,4 +236,5 @@ dark mode. Don't cut: correctness labels, the persistence and backup path, the r
 - **D4 Allocation behavior.** Automatic exact allocation with user pins, with cross-program cases the rules don't settle shown as `needs-review`. Is that acceptable?
 - **D5 Recommendations.** Rule-based, itemized reasons with fixed default weights, and user-adjustable weights as a stretch goal?
 - **D6 Push timing.** Authorize creating the public GitHub repository and the first push around Dec 1 for an early Pages check?
-- **D7 Visual direction.** Calm academic: light paper tones, navy, department accent colors, DM Sans and Plex Mono (from the prior scaffold). Or another direction?
+- **D7 Visual direction: resolved 2026-11-29.** A desktop productivity app (Notion, Linear and macOS as inspiration, no copying). Collapsible sidebar, detail panels, compact cards, a planning board, light and dark modes, an app icon and autosave (§0b). Calm palette: neutral surfaces, one accent, and department colors that are user-adjustable. DM Sans and Plex Mono for course codes and units.
+- **D8 Distribution: resolved 2026-11-29.** GitHub Pages only. The same build serves the public URL and Safari's Add to Dock through a web app manifest. No Electron, Tauri, backend or authentication. Offline support is optional.

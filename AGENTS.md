@@ -98,6 +98,19 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
 - `uv run scripts/validate_data.py` (or the current validators) must pass before committing data changes.
 - Do not claim a feature works until it is implemented and tested. Report failures honestly.
 
+## Application experience
+
+- CourseAtlas is a desktop-style productivity app: a collapsible sidebar, a main workspace and a contextual
+  course detail panel opened from anywhere. No marketing layouts or page footers inside `/app/`. The docs
+  page at `/` is the only "website".
+- One codebase serves both the public GitHub Pages URL and the Safari "Add to Dock" install. Keep
+  `app/manifest.webmanifest` and every asset path **relative**. Don't add Electron, Tauri, a backend,
+  accounts or analytics.
+- All colors come from theme tokens (CSS custom properties) defined for light and dark. Never hardcode
+  a color in a component. Check both themes before committing UI work.
+- Saving is automatic. The save state is always visible, and failures are loud.
+- Icons are generated from the master SVG by `scripts/render_icons.mjs`. Don't hand-edit the PNGs.
+
 ## Style
 
 - Prefer small modules and plain functions over frameworks and abstractions. Add a dependency only when
