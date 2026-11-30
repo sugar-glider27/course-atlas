@@ -4,12 +4,13 @@ import { addPlacement } from '../../src/engine/planning/plan'
 import { termSummaries, validatePlan } from '../../src/engine/planning/validate'
 import type { Course, Offering } from '../../src/models/catalog'
 import type { Profile } from '../../src/models/profile'
-import { all, c, catalogOf, course, student } from '../fixtures'
+import { all, any, c, catalogOf, course, student } from '../fixtures'
 
 const courses: Course[] = [
   course('A 1'), course('B 100', c('A 1')), course('C 100', all(c('B 100'), { type: 'permission', description: 'consent' })),
   course('D 80'), course('D 80R', { type: 'none' }, { remoteVariantOf: 'D 80' }), course('G 200', { type: 'none' }, { level: 'graduate' }),
   course('V 199', { type: 'none' }, { units: { min: 2, max: 4 } }),
+  course('E 100', any(c('B 100'), { type: 'permission', description: 'consent of instructor' })),
 ]
 const cat = catalogOf(courses)
 
@@ -32,6 +33,13 @@ describe('plan validation', () => {
   it('flags a course planned before its prerequisite as an error', () => {
     const issues = issuesFor(withPlan([['B 100', '2027-WI'], ['A 1', '2027-SP']]))
     expect(kinds(issues, 'error')).toEqual(['prerequisite-order:B 100'])
+  })
+
+  it('warns (not errors) when only another route such as consent would allow the order', () => {
+    const p = withPlan([['E 100', '2027-WI'], ['B 100', '2027-SP']], [['A 1', 'completed']])
+    const issues = issuesFor(p)
+    expect(kinds(issues, 'warning')).toContain('prerequisite-order:E 100')
+    expect(kinds(issues, 'error')).toEqual([])
   })
 
   it('accepts a prerequisite planned in an earlier quarter', () => {
@@ -73,6 +81,12 @@ describe('plan validation', () => {
     const issues = issuesFor(p)
     expect(kinds(issues, 'info')).toContain('graduate:G 200')
     expect(kinds(issues, 'warning')).toContain('after-graduation:G 200')
+  })
+
+  it('finds the last covered quarter chronologically, not alphabetically', () => {
+    // As strings, 2027-WI sorts after 2027-SP; chronologically Spring 2027 is the last covered quarter.
+    const issues = issuesFor(withPlan([['A 1', '2027-SP']]), [], ['2027-SP', '2027-WI', '2026-FA'])
+    expect(kinds(issues, 'info')).toEqual(['offering:A 1'])
   })
 
   it('ignores unscheduled courses', () => {

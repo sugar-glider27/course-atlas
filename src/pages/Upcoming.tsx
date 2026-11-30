@@ -1,12 +1,8 @@
-import { CalendarRange, ListChecks } from 'lucide-react'
+import { ListChecks } from 'lucide-react'
 import { href } from '../app/router'
 import { Empty, PageHeader } from '../components/common/ui'
 
 const COPY = {
-  plan: {
-    title: 'My Plan', icon: <CalendarRange size={28} />, milestone: 'the planner milestone',
-    body: 'A drag-and-drop board of future quarters with unit totals, prerequisite-order warnings and offering status, plus alternative plans.',
-  },
   requirements: {
     title: 'Requirements', icon: <ListChecks size={28} />, milestone: 'the requirement engine milestone',
     body: 'Applied Mathematics, Data Science, Seventh College and minor requirements evaluated against completed, in-progress and planned courses, including double-major overlap rules.',

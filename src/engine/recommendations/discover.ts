@@ -7,7 +7,7 @@
  */
 import type { Course, Offering } from '../../models/catalog'
 import type { PreferenceLevel, Profile } from '../../models/profile'
-import { compareTerms, termLabel } from '../../models/terms'
+import { compareTerms, sortTerms, termLabel } from '../../models/terms'
 import type { StudentContext } from '../prerequisites/context'
 import { evaluateCourseEligibility, type Eligibility, type EligibilityState } from '../prerequisites/evaluate'
 import type { StrategicSuggestion } from '../prerequisites/unlocks'
@@ -77,7 +77,8 @@ export function discover(input: DiscoverInput): Recommendation[] {
   const { profile, ctx, target } = input
   const plan = profile.plans.find((p) => p.id === profile.activePlanId)
   const wish = new Set(profile.wishlist.map((w) => w.courseId))
-  const latestDataTerm = input.offeringTerms.length ? input.offeringTerms[input.offeringTerms.length - 1] : target
+  const dataTerms = sortTerms(input.offeringTerms)
+  const latestDataTerm = dataTerms.length ? dataTerms[dataTerms.length - 1] : target
   const out: Recommendation[] = []
 
   for (const course of input.courses) {

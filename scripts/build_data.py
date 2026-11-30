@@ -216,7 +216,7 @@ def build() -> tuple[dict, dict, list[str]]:
     # 4. Metadata.
     def count(pred):
         return sum(1 for c in published if pred(c))
-    terms = sorted({o["termId"] for o in offerings["offerings"]})
+    terms = sorted({o["termId"] for o in offerings["offerings"]}, key=term_key)
     metadata = {
         "schemaVersion": 1, "builtAt": date.today().isoformat(), "catalogYear": catalog["catalogYear"],
         "coverage": {
@@ -249,6 +249,16 @@ def build() -> tuple[dict, dict, list[str]]:
         "metadata.json": metadata,
     }
     return files, report, errors
+
+
+SEASON_ORDER = {"FA": 0, "WI": 1, "SP": 2, "S1": 3, "S2": 4, "S3": 5}
+
+
+def term_key(term_id: str) -> tuple[int, int]:
+    """Chronological order for term IDs: never sort "2027-SP" and "2027-WI" as strings."""
+    year, season = term_id.split("-")
+    academic_year = int(year) if season == "FA" else int(year) - 1
+    return academic_year, SEASON_ORDER[season]
 
 
 def level(number: str) -> str:

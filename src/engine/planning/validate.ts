@@ -6,7 +6,7 @@
 import type { Course, Offering } from '../../models/catalog'
 import type { Plan, Profile } from '../../models/profile'
 import { nominalUnits } from '../../data/indexes'
-import { compareTerms, termLabel } from '../../models/terms'
+import { compareTerms, sortTerms, termLabel } from '../../models/terms'
 import type { StudentContext } from '../prerequisites/context'
 import { evaluateCourseEligibility, type EvalNode } from '../prerequisites/evaluate'
 import { isRepeatable } from './plan'
@@ -65,7 +65,8 @@ export function termSummaries(plan: Plan, byId: Map<string, Course>, preferredUn
 export function validatePlan(input: ValidationInput): PlanIssue[] {
   const { profile, plan, byId, offeringsByCourse, ctx } = input
   const issues: PlanIssue[] = []
-  const lastDataTerm = input.offeringTerms.length ? input.offeringTerms[input.offeringTerms.length - 1] : null
+  const dataTerms = sortTerms(input.offeringTerms)
+  const lastDataTerm = dataTerms.length ? dataTerms[dataTerms.length - 1] : null
   const history = new Map<string, Set<string>>()
   for (const a of profile.attempts) if (a.courseId) history.set(a.courseId, (history.get(a.courseId) ?? new Set()).add(a.status))
   const scheduled = plan.placements.filter((p) => p.termId)
@@ -115,7 +116,12 @@ export function validatePlan(input: ValidationInput): PlanIssue[] {
         issues.push({ ...at, severity: 'error', kind: 'prerequisite-missing', message: `${p.courseId} in ${termLabel(termId)}: prerequisites not met${ids.length ? ` (missing ${ids.slice(0, 4).join(', ')}${ids.length > 4 ? '…' : ''})` : ''}.` })
       }
     } else if (e.state === 'needs-verification') {
-      issues.push({ ...at, severity: 'warning', kind: 'prerequisite-uncertain', message: `${p.courseId} in ${termLabel(termId)}: eligibility depends on something that needs verification (permission, an exam, a grade or unclear catalog wording).` })
+      const tooLate = unmetCourseLeaves(e.tree).filter((n) => /^(Planned for|In progress in)/.test(n.note))
+      for (const n of tooLate) {
+        const id = n.expr.type === 'course' ? n.expr.courseId : ''
+        issues.push({ ...at, severity: 'warning', kind: 'prerequisite-order', message: `${p.courseId} is planned before its prerequisite ${id} (${n.note.charAt(0).toLowerCase()}${n.note.slice(1)}). Only another route, such as instructor consent, would allow this order.` })
+      }
+      if (!tooLate.length) issues.push({ ...at, severity: 'warning', kind: 'prerequisite-uncertain', message: `${p.courseId} in ${termLabel(termId)}: eligibility depends on something that needs verification (permission, an exam, a grade or unclear catalog wording).` })
     }
 
     // Offerings: a missing listing is uncertain, never an error.

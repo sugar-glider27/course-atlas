@@ -13,6 +13,7 @@ import { useDerived } from '../../state/derived'
 import { missingPath, unlocksOf, type MissingStep } from '../../engine/prerequisites/unlocks'
 import { EligibilityBadge, EligibilityExplanation, TermPicker } from './eligibility'
 import { addAttempt, attemptsFor, historyStatus, isWishlisted, setCoursePreference, setNote, toggleWishlist } from '../../state/profileActions'
+import { addPlacement, movePlacement, removePlacement } from '../../engine/planning/plan'
 import { useApp } from '../../state/store'
 import { Badge, Button, DeptMark } from '../common/ui'
 import { AttemptForm, STATUS_LABEL } from './AttemptForm'
@@ -86,6 +87,8 @@ function CourseDetail({ course }: { course: Course }) {
           <Button icon={<Plus size={16} />} onClick={() => setAdding(true)}>Record attempt</Button>
         </div>
       </header>
+
+      <AddToPlan course={course} />
 
       {adding && (
         <section className="detail-section is-boxed">
@@ -196,6 +199,47 @@ function CourseDetail({ course }: { course: Course }) {
         ))}
       </footer>
     </div>
+  )
+}
+
+function AddToPlan({ course }: { course: Course }) {
+  const profile = useApp((s) => s.profile)
+  const updatePlan = useApp((s) => s.updatePlan)
+  const { index } = useData()
+  const plan = profile.plans.find((p) => p.id === profile.activePlanId) ?? profile.plans[0]
+  const placed = plan.placements.filter((p) => p.courseId === course.id)
+  const [problem, setProblem] = useState<string | null>(null)
+  const status = historyStatus(profile, course.id)
+  const options = [...plan.terms.map((t) => ({ value: t, label: termLabel(t) })), { value: 'none', label: 'Unscheduled' }]
+  const edit = (label: string, recipe: (draft: typeof plan) => void) => updatePlan(label, (p) => { const d = p.plans.find((x) => x.id === plan.id); if (d) recipe(d) })
+  return (
+    <section className="detail-section is-boxed plan-box">
+      <div className="section-title-row"><h3>In “{plan.name}”</h3>{profile.plans.length > 1 && <span className="muted small">{profile.plans.length} plans</span>}</div>
+      {placed.length > 0 ? placed.map((p) => (
+        <div key={p.id} className="button-row">
+          <span>Planned for</span>
+          <select className="select inline-select" value={p.termId ?? 'none'} aria-label={`Quarter for ${course.id}`}
+            onChange={(e) => edit(`Move ${course.id}`, (d) => movePlacement(d, p.id, e.target.value === 'none' ? null : e.target.value))}>
+            {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+          <Button size="s" variant="ghost" onClick={() => edit(`Remove ${course.id}`, (d) => removePlacement(d, p.id))}>Remove</Button>
+        </div>
+      )) : (
+        <div className="button-row">
+          <select className="select inline-select" defaultValue={plan.terms[0] ?? 'none'} id={`plan-term-${course.id}`} aria-label={`Quarter to plan ${course.id}`}>
+            {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+          <Button size="s" variant="primary" icon={<Plus size={14} />} onClick={() => {
+            const value = (document.getElementById(`plan-term-${course.id}`) as HTMLSelectElement | null)?.value ?? 'none'
+            let reason: string | null = null
+            edit(`Add ${course.id}`, (d) => { const r = addPlacement(d, course.id, value === 'none' ? null : value, index.byId.get(course.id)); if (!r.ok) reason = r.reason })
+            setProblem(reason)
+          }}>Add to plan</Button>
+        </div>
+      )}
+      {status === 'completed' && <p className="hint">You've already completed this course.</p>}
+      {problem && <p className="small tone-text-danger" role="alert">{problem}</p>}
+    </section>
   )
 }
 

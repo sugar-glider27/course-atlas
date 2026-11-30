@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CatalogFile, GeFile, MetadataFile, OfferingsFile, ProgramsFile } from '../../src/models/catalog'
-import { isTermId } from '../../src/models/terms'
+import { isTermId, sortTerms } from '../../src/models/terms'
 import { dataUrl } from '../../src/data/load'
 
 const read = (name: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../../public/data/v1', name), 'utf8'))
@@ -42,6 +42,9 @@ describe('published dataset', () => {
   })
   it('parses the program rules and references only published courses', () => {
     for (const p of programs.programs) for (const r of p.requirements) for (const id of r.courseIds) expect(ids.has(id)).toBe(true)
+  })
+  it('lists offering terms in chronological order', () => {
+    expect(metadata.coverage.offeringTerms).toEqual(sortTerms(metadata.coverage.offeringTerms))
   })
   it('reports coverage consistently', () => {
     expect(metadata.coverage.courses).toBe(catalog.courses.length)
