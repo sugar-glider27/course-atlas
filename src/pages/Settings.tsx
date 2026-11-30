@@ -121,7 +121,7 @@ function AcademicProfile() {
             onChange={(e) => update((p) => { p.workload.preferredUnits = Math.max(0, Math.min(40, Number(e.target.value) || 0)) })} /></Field>
       </div>
       <h3>Declared programs</h3>
-      <p className="hint">Officially declared majors and minors. To explore a minor without declaring it, use a hypothetical program in a plan (coming with the planner).</p>
+      <p className="hint">Officially declared majors and minors. To explore a minor without declaring it, add it to a plan as a hypothetical program. The demo plan shows one; controls for adding your own are coming.</p>
       <ProgramPicker profile={profile} onChange={(programs) => update((d) => { d.programs = programs })} />
       <p className="hint">Requirements follow the catalog year your degree audit shows for each program. 2024-25 rules were checked against the catalog text; 2026-27 rules are marked for review.</p>
     </section>

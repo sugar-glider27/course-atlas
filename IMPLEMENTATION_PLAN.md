@@ -1,9 +1,46 @@
 # CourseAtlas — Implementation Plan
 
-Status: **proposal, awaiting owner review** · Written 2026-11-29 · Deadline 2026-12-09 (late: 12-10)
+Status: **milestones 1–6 implemented** · Written 2026-11-29, last updated 2026-11-29 · Deadline 2026-12-09 (late: 12-10)
 
 This plan covers architecture, data collection, milestones and risks. It supersedes `docs/roadmap.md` and
 builds on the work already in the repository (see §1). Open decisions are collected in §8.
+
+---
+
+## Where to resume (updated 2026-11-29, end of the first working session)
+
+**State.** Milestones 1–6 are implemented and committed locally on `master`. Nothing has been pushed;
+no remote exists yet. 116 Vitest tests and the Python tests pass, and `npm run build` succeeds. Each
+milestone's details are under §6 "M… status".
+
+**Next steps, in priority order:**
+1. **Owner validation.** Import the owner's real history locally (never commit it). Compare the
+   Requirements page with the official degree audit for AM, DS and Seventh. Answer the open questions
+   below, then mark confirmed rules `verified`.
+2. **Hypothetical-program UI (M7).** Add a "What if I add a minor/major?" control on My Plan that edits
+   `plan.hypotheticalPrograms`. The engine, the Requirements page and the overlap checks already support it.
+3. **Plan comparison and printable summary (M7).** Compare plans side by side (units by quarter, requirement
+   counts, problems, offering uncertainty). Print the requirement summary and unresolved issues.
+4. **More minors in your interest list.** Cognitive Science (2024-25), Business and Biology, encoded from
+   the catalog text exactly as the Finance minor was.
+5. **Deployment (M8).** Needs the owner's authorization to create the public GitHub repository and push.
+   Then add `.github/workflows/test.yml` and `deploy.yml` (GitHub Pages), verify the deployed `/app/`, the
+   manifest, and Safari *Add to Dock* on the owner's Mac.
+6. **Documentation page and submission (M8).** Replace the placeholder `index.html` with the project page
+   (overview, motivation, walkthrough, real screenshots, data sources, links). Then write `submission.txt`
+   with the real URLs.
+7. **Quality pass (M8).** A Playwright end-to-end run of the acceptance scenario (PROJECT_SPEC §38), keyboard
+   dragging, the mobile layout, print output, an accessibility review in both themes, and screenshots.
+
+**Open questions for the owner:**
+- Which catalog year does the official audit use for AM and for DS (the app assumes 2024-25)?
+- Data Science 2024-25: does MATH 31BH replace only MATH 20C, or all of MATH 20A-B-C? How do the
+  parentheses group in the Social Sciences domain sequence?
+- Applied Math: may a course used for a core requirement (for example MATH 180A) also count toward a depth
+  sequence? The app currently says no.
+- Minor overlap with two majors: is the two-course limit per major or across both? Sources differ, so the
+  app flags these cases for review.
+- Is the untracked `public/images/campus-atlas.webp` (unknown provenance) wanted? It is not committed.
 
 ---
 
@@ -67,7 +104,9 @@ with two ways to open it:
 
 ---
 
-## 1. Current repository state (inspected 2026-11-29)
+## 1. Repository state at project start (historical snapshot, 2026-11-29)
+
+*This describes what an earlier session had left before this plan was written. For the current state, see "Where to resume" above.*
 
 The repository was **not empty**. An earlier agent session (a `refs/codex/turn-diffs` ref is present)
 made three commits on `master` between 16:26 and 16:32 today, authored as the configured Git user. It also
@@ -264,6 +303,23 @@ Open:
 - **Cross-program overlap limits:** the double major's 40 unique upper-division units, and major/minor sharing of at most two courses (8 units). These arrive in M6, with the overlap view and minors.
 - **Needs confirmation:** the two ambiguous Data Science phrases, and whether a course used for an AM core requirement may also count toward a depth sequence.
 - **Owner check:** compare the 2024-25 encoding against your real degree audit.
+
+### M6 status (2026-11-29)
+
+Done:
+- **Finance minor (2024-25):** encoded with sources.
+- **Overlap policies:** `data/programs/policies.json` covers double-major unique units, the major–minor sharing limit, three-way use flagged for review, and incompatible pairs applied only for the catalog years that state them.
+- **Overlap analysis:** runs after allocation. A shortfall is "not yet met" until both majors are fully covered, and a "conflict" after. The Requirements page shows it with sources.
+- **Discover:** a program filter, including a Seventh GE focus that shows every offering status, with a note about missing offering data.
+- **Exceptions UI:** waivers, substitutions, equivalencies, petitions and requirement waivers. Approved ones count; hoped-for ones never do.
+- **Demo:** explores a hypothetical Finance minor.
+
+Checked in the browser: the overlap view on the demo, the GE focus, and recording an approved COGS 1 → COGS 9 substitution, which completes the Data Science requirement.
+
+Not done from the original M6 list:
+- the minors beyond Finance;
+- a UI for adding hypothetical programs;
+- joint cross-program allocation (overlap is checked and explained, not optimized).
 
 ## 7. Technical risks
 

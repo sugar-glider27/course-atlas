@@ -72,9 +72,9 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
 
 ## Application architecture (TypeScript)
 
-- React + TypeScript (strict) + Vite. Static hosting on GitHub Pages: `base: './'`, hash routing, and
-  data fetched with paths relative to `import.meta.env.BASE_URL`. No backend, accounts, paid APIs, AI APIs
-  or analytics.
+- React + TypeScript (strict) + Vite. Static hosting on GitHub Pages: `base: './'`, a multi-page build
+  (docs at `/index.html`, the app at `/app/index.html`), hash routing, and data fetched from `../data/v1/`
+  resolved against the page URL (`src/data/load.ts`). No backend, accounts, paid APIs, AI APIs or analytics.
 - `src/engine/**` contains pure, framework-free functions (prerequisites, requirements, allocation,
   recommendations, planning). Engine code must not import React, browser storage or `fetch`. Engine
   results always include an explanation, not just a Boolean.
@@ -86,7 +86,9 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
 - Treat imported files as untrusted. Validate them with Zod, preview them before applying, back up
   before replacing, never render imported strings as HTML, and guard CSV export against formula
   injection (`=`, `+`, `-`, `@`, tab, CR).
-- Terms are ordered by `(year, season index)`, never by string comparison.
+- Terms are ordered by `(academic year, season index)`, never by string comparison. This applies in
+  Python too (`term_key` in `scripts/build_data.py`): sorting "2027-SP" and "2027-WI" as strings is a real bug
+  this project already hit once.
 - Keep academic attempt status, planning status, enrollment status and preference as separate fields.
 
 ## Testing
@@ -95,7 +97,9 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
   `npm run build` must pass before every commit.
 - Write engine tests with the code. Use synthetic fixtures for logic tests. Use separate,
   hand-checked tests that pin real UCSD examples (with source URLs in comments).
-- `uv run scripts/validate_data.py` (or the current validators) must pass before committing data changes.
+- `npm run data:build` (which runs `scripts/build_data.py` validation and `scripts/program_validate.py`) and
+  `npm run test:py` must pass before committing data changes. `build_data.py` refuses to publish when
+  validation fails.
 - Do not claim a feature works until it is implemented and tested. Report failures honestly.
 
 ## Application experience
@@ -104,7 +108,7 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
   course detail panel opened from anywhere. No marketing layouts or page footers inside `/app/`. The docs
   page at `/` is the only "website".
 - One codebase serves both the public GitHub Pages URL and the Safari "Add to Dock" install. Keep
-  `app/manifest.webmanifest` and every asset path **relative**. Don't add Electron, Tauri, a backend,
+  `public/app/manifest.webmanifest` and every asset path **relative**. Don't add Electron, Tauri, a backend,
   accounts or analytics.
 - All colors come from theme tokens (CSS custom properties) defined for light and dark. Never hardcode
   a color in a component. Check both themes before committing UI work.
@@ -118,3 +122,66 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
 - UI is calm, academic and consistent. Reuse components (course card, eligibility badge, offering badge,
   requirement group, source link). Never communicate status by color alone. Keep controls accessible by
   keyboard with visible focus.
+
+## Repository map
+
+```text
+PROJECT_SPEC.md            product specification (owner's words; do not edit without asking)
+IMPLEMENTATION_PLAN.md     architecture, decisions, milestone status, and where to resume
+index.html                 documentation page (placeholder until milestone 8)
+app/index.html             the application page (theme resolved before first paint)
+src/
+  app/                     shell, sidebar, hash router
+  pages/                   Home, Discover, Planner (My Plan), Requirements, Explorer, MyCourses,
+                           Wishlist, Settings, DataCoverage (About the data), Onboarding
+  components/              common UI primitives, course cards and panels, planner, requirements
+  engine/                  pure logic, no React:
+    prerequisites/         context, evaluate (eligibility), unlocks
+    requirements/          courseSet, evaluate (allocation, horizons), hits, overlap
+    recommendations/       discover (Required / Want / Can take with reasons)
+    planning/              plan operations, validation, CSV export
+    units.ts               unit totals
+  models/                  Zod schemas: catalog, programs (v2), profile, terms, course IDs
+  state/                   zustand store (autosave, undo), derived results, demo profile
+  storage/                 localStorage persistence, backups, history CSV
+  data/                    data loading and indexes
+scripts/                   Python pipeline (fetch, collect, parse prerequisites, build) and icon rendering
+data/                      sources.json, generated data, reviewed overrides, programs, policies, reports
+public/data/v1/            published dataset read by the app (built, committed)
+tests/                     Vitest (engine, storage, state, data contract) and Python unittest
+```
+
+## Commands
+
+```text
+npm run dev            dev server (use 127.0.0.1:5173; open /app/)
+npm test               Vitest
+npm run test:py        Python tests (prerequisite parser)
+npm run build          strict typecheck + production build
+npm run data:fetch     download official pages into data/raw (polite, cached, gitignored)
+npm run data:collect   catalog, offerings and GE lists → data/**/generated
+npm run data:build     merge, validate and publish public/data/v1 (+ data/reports/review-queue.json)
+node scripts/render_icons.mjs   regenerate app icons from assets/icon/atlas.svg
+```
+
+## Adding or correcting academic rules
+
+- Programs live in `data/programs/<catalog-year>/<program-id>.json` (schema version 2, see
+  `src/models/programs.ts`). Every requirement keeps the source wording in `text`, cites `sourceIds`, and
+  is marked `"verification": "needs-review"` when the source is ambiguous. Explain the reading in `notes`.
+- Rule types: `choose` (N courses from a set), `units` (units from a set), `sequences` (choose k options,
+  optional `distinctAreas`, `shared` options that do not consume courses), `aggregate` (running totals that
+  count courses used elsewhere), `manual` (checked by the student). Course sets support explicit IDs,
+  department number ranges, exclusions, level filters and Seventh GE sections.
+- Cross-program rules live in `data/programs/policies.json` with sources. Never invent a limit.
+- Add a regression test for any rule whose reading is subtle. Rebuild with `npm run data:build`.
+- Prerequisite corrections go in `data/catalog/overrides/reviews.json`, keyed to the catalog entry's
+  fingerprint, so a catalog change makes the review visibly stale.
+
+## Verifying in the browser
+
+- Use the preview configuration in `.claude/launch.json` (127.0.0.1, not localhost).
+- The demo profile lives in its own storage slot. To see changes to `src/state/demoProfile.ts`, remove
+  `courseatlas:v1:profile:demo` from localStorage (or use Settings → Reset the demo).
+- Check light and dark themes, and read result text carefully: several real bugs in this project were
+  found only by reading what the app said, not by tests.

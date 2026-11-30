@@ -1,0 +1,116 @@
+# CourseAtlas
+
+**Personal academic discovery and planning for UC San Diego.** CourseAtlas understands your course
+history, your majors and minors, and your college's general education, then helps you find, compare and
+plan the courses you could take, with an explanation for every result.
+
+> *Don't just tell students what they need to take to graduate. Help them discover everything they could
+> learn before they graduate.*
+
+CourseAtlas is an **unofficial** planning aid. Your official degree audit and your advisors are the
+authority. Verify important decisions with them.
+
+Status: in active development for a DSC 190 final project (due December 9, 2026). It is not deployed
+yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestone status and next steps.
+
+---
+
+## What it does today
+
+| Area | What works |
+|---|---|
+| **Course Explorer** | Search all 1,418 published courses (every MATH, DSC and CSE course, plus courses that GE lists, programs, offerings and prerequisites refer to). URL-based filters cover department, level, units, quarter listing, availability, your history, wishlist, interest, eligibility, prerequisite data quality and a specific requirement. |
+| **Course details** | A side panel opens from anywhere. It shows eligibility for a chosen quarter (completed, in progress, planned, missing and uncertain parts, plus the full condition tree), the remaining prerequisite path, what completing the course would actually unlock, restrictions and credit rules, tentative offerings with instructors, related courses, notes, source links and plan controls. |
+| **Discover** | For any quarter, three overlapping lists: **Required** (courses that could satisfy outstanding requirements, mandatory ones marked), **Want to take** (wishlist, interests, strategic prerequisites) and **Can take** (eligible now, expected after this quarter, or by your plan). Each course lists the reasons it appears. A program filter focuses on Seventh College GE. |
+| **My Plan** | A drag-and-drop board of quarters, summer sessions and an unscheduled tray, with a "Move to" menu as an alternative to dragging. Problems are split into definite errors, items to check and notes. It also shows unit totals against your preferred load, undo/redo, several plans (switch, rename, duplicate), CSV export with formula-injection protection, and print styles. |
+| **Requirements** | Applied Mathematics, Data Science, the Finance minor, Seventh College and campus requirements, each evaluated three ways: completed only, plus this quarter, plus your plan. Courses are allocated exactly so each counts once within a program. Each requirement shows its allocated courses, what remains, the catalog wording and sources, and a **Find courses** link. Overlap checks cover double-major unique units, minor sharing, three-way use and incompatible combinations. |
+| **My Courses** | History by quarter: quick add, pasted lists, CSV import with a per-row preview, custom, transfer and exam credit, honest unit totals, and approved or hoped-for **exceptions** (waivers, substitutions, equivalencies, petitions). |
+| **Wishlist & interests** | Saved courses and interest levels for topics and departments. These shape ranking; they never hide required courses. |
+| **Profile & Settings** | College, admission, quarters, programs with their **catalog year**, workload preference, light, dark or system theme, versioned JSON **backup export and previewed import**, automatic backups and a guarded reset. |
+| **Demo profile** | A fictional Applied Math + Data Science student in Seventh College, kept separate from your own profile. It includes in-progress courses, a plan with a prerequisite-order warning, a hypothetical Finance minor that overlaps with both majors, a P grade where a letter grade is required, and a hoped-for petition. |
+
+Every result explains itself. Unknown prerequisites are never treated as satisfied, unknown offerings are
+never treated as unavailable, and rules the app cannot check are shown as manual checks, not as complete.
+
+## Running it locally
+
+Requirements: Node 20+ (developed on Node 26) and npm. Python 3.12+ and [uv](https://docs.astral.sh/uv/)
+are needed only to rebuild the data.
+
+```bash
+npm install
+npm run dev
+```
+
+Open <http://127.0.0.1:5173/app/>. The documentation placeholder is at `/`. On first launch you can set
+up your profile or choose **Explore the demo profile**.
+
+```bash
+npm test            # 116 Vitest tests: engines, storage, data contract
+npm run test:py     # Python tests for the prerequisite parser
+npm run build       # strict typecheck and production build in dist/
+```
+
+## Your data stays in your browser
+
+- No account, no server, no analytics. Your profile is stored in this browser's `localStorage` under
+  `courseatlas:v1:*` keys and saved automatically.
+- Storage is per browser and per device. Clearing website data removes it. Use **Profile & Settings →
+  Export backup** to keep a copy, and **Import backup** to restore or move it. Imports are validated and
+  previewed, and the current profile is backed up before it's replaced.
+- If you install the app with Safari's *Add to Dock*, the installed app has its own storage, separate
+  from Safari tabs. Move data between them with a backup.
+- Never commit your real profile or backups to this repository.
+
+## Where the data comes from
+
+All public data comes from official UC San Diego pages, collected offline by the scripts in `scripts/`,
+validated, and published as static JSON in `public/data/v1/`. The app never contacts university sites.
+
+| Data | Source | Notes |
+|---|---|---|
+| Courses, units, prerequisite text | 2026-27 catalog of record (84 department pages) | Prerequisites are parsed into logic automatically; ambiguous wording is marked *needs review*. Descriptions are linked, not copied. |
+| Offerings | Mathematics planned offerings, CSE tentative schedule, DSC course offerings | Tentative listings for Fall 2025 – Spring 2027. Other departments have no offering data, so their status is *unknown*. |
+| GE lists | Seventh College first-year degree requirements | Approved lists from the college's current website. |
+| Program rules | 2024-25 catalog of record (Applied Math, Data Science, Finance minor, Seventh, campus) and 2026-27 (earlier pass, all marked for review) | Encoded by hand with the catalog wording, sources and review flags. |
+| Overlap rules | Registrar, catalog degree requirements, Seventh College catalog | See `data/programs/policies.json`. |
+
+**About the data** in the app shows current coverage, verification counts and sources.
+
+To refresh the data:
+
+```bash
+npm run data:fetch     # polite, cached download of the official pages (gitignored)
+npm run data:collect   # extract catalog, offerings and GE lists
+npm run data:build     # merge reviews, validate, publish; refuses to publish invalid data
+```
+
+## Supported programs
+
+| Program | Catalog years | Coverage |
+|---|---|---|
+| Applied Mathematics BS (MA27) | 2024-25 (reviewed), 2026-27 (needs review) | All course requirements; GPA, residency and outside-course petitions are manual checks |
+| Data Science BS (DS25) | 2024-25 (reviewed, two ambiguous phrases flagged), 2026-27 (needs review) | All course requirements; elective petitions are manual |
+| Finance minor (Rady) | 2024-25 | Core and electives; the lower-division unit limit is manual |
+| Cognitive Science minor, Computer Science minor | 2026-27 (needs review) | Partial |
+| Seventh College GE (first-year) | 2024-25 | Synthesis, five Alternatives areas, High-Impact; some prose rules are manual |
+| Campus requirements | 2024-25 | Unit totals and climate change education; writing, AHI, DEI, residency and GPA are manual |
+
+To add or correct a program, see "Adding or correcting academic rules" in [AGENTS.md](AGENTS.md).
+
+## Known limitations
+
+- Not deployed yet. GitHub Pages deployment and the documentation page with screenshots are still to come.
+- The allocation search considers one program at a time. Overlap rules are checked afterwards and
+  explained; courses are not automatically re-allocated across programs.
+- About 530 courses have prerequisite logic that needs review. These results carry an asterisk and a note.
+- Hypothetical programs can be evaluated, but there is no button yet to add one to a plan. Only the demo has one.
+- Plan comparison, a printable requirement summary, an interactive prerequisite graph and automatic
+  schedule generation are not built.
+- Offering data exists only for MATH, DSC and CSE.
+
+## Project documents
+
+- [PROJECT_SPEC.md](PROJECT_SPEC.md): the full product specification
+- [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md): architecture, decisions, milestone status, what's next
+- [AGENTS.md](AGENTS.md): rules and conventions for contributors and AI agents
