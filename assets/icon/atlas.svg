@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Master app icon: full-bleed square. The OS or the render script applies corner rounding. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f7562"/>
+      <stop offset="1" stop-color="#14503f"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" fill="url(#bg)"/>
+  <g id="glyph" fill="none" stroke="#f3ffeb" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m8 33 12-20 5 8 4-6 12 18H8Z"/>
+    <path d="m16.5 19 4 3 3-3M13 33l12-12 7 12"/>
+  </g>
+</svg>
