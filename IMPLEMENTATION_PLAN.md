@@ -20,9 +20,11 @@ milestone's details are under §6 "M… status".
 2. ~~Hypothetical-program UI (M7)~~ **Done:** "What if" on My Plan adds or removes hypothetical programs for that
    plan (with undo). Requirements and the overlap checks pick them up. Verified: exploring the CS minor flags
    the Data Science incompatibility.
-3. **Plan comparison (M7).** Compare plans side by side (units by quarter, requirement counts, problems,
-   offering uncertainty). *A printable requirement summary is done (Requirements → Print summary), but its
-   paper output has not been checked yet. Print the page once and adjust `@media print` in app.css.*
+3. ~~Plan comparison (M7)~~ **Done:** My Plan → Compare plans shows every plan side by side: requirement coverage
+   per program (including hypothetical ones), units by quarter against the preferred load, problems, offering
+   uncertainty, wishlist courses, and a graduation quarter only when a plan covers every requirement and has no
+   definite problems. Verified on a duplicated demo plan. *The printable requirement summary (Requirements →
+   Print summary) exists, but its paper output has not been checked yet.*
 4. **More minors in your interest list.** Cognitive Science (2024-25), Business and Biology, encoded from
    the catalog text exactly as the Finance minor was.
 5. **Deployment (M8).** Needs the owner's authorization to create the public GitHub repository and push.

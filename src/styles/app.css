@@ -527,3 +527,16 @@ div.history-main { cursor: default; }
   .credit-chip { border-color: #999; }
   a.source-link::after { content: " (" attr(href) ")"; font-size: 10px; }
 }
+
+/* ---------- Plan comparison (M7) ---------- */
+.compare { display: flex; flex-direction: column; gap: 10px; }
+.compare-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--surface); }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compare-table th, .compare-table td { padding: 10px 14px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; min-width: 200px; }
+.compare-table thead th { border-top: 0; background: var(--surface-2); }
+.compare-table tbody th { font-weight: 600; color: var(--text-2); min-width: 170px; width: 200px; }
+.compare-table .is-active { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); }
+.compare-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+.compare-terms { display: flex; flex-wrap: wrap; gap: 4px; }
+.term-units { padding: 1px 6px; border-radius: 4px; background: var(--surface-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.term-units.is-over { background: var(--warn-soft); color: var(--warn); }

@@ -7,12 +7,13 @@ import {
   type DragEndEvent, type DragStartEvent,
 } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
-import { AlertTriangle, CalendarPlus, CircleAlert, Copy, Download, Info, Pencil, Plus, Redo2, Trash2, Undo2 } from 'lucide-react'
+import { AlertTriangle, CalendarPlus, Columns3, CircleAlert, Copy, Download, Info, Pencil, Plus, Redo2, Trash2, Undo2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { openCourse } from '../app/router'
+import { openCourse, setQuery, useRoute } from '../app/router'
 import { Badge, Button, Empty, Modal, PageHeader } from '../components/common/ui'
 import { PlanCard } from '../components/planner/PlanCard'
 import { WhatIfPrograms } from '../components/planner/WhatIfPrograms'
+import { ComparePlans } from '../components/planner/ComparePlans'
 import { AddToQuarter, QuarterColumn } from '../components/planner/QuarterColumn'
 import { useData } from '../data/DataContext'
 import { planToCsv } from '../engine/planning/exportCsv'
@@ -42,6 +43,7 @@ export function Planner() {
   const [message, setMessage] = useState<string | null>(null)
   const [dialog, setDialog] = useState<null | 'rename' | 'new'>(null)
   const preferred = plan.preferredUnits ?? profile.workload.preferredUnits
+  const comparing = useRoute().query.get('compare') === '1'
 
   const issues = useMemo(() => validatePlan({
     profile, plan, byId: index.byId, offeringsByCourse: index.offeringsByCourse, ctx: derived.ctx, offeringTerms: metadata.coverage.offeringTerms,
@@ -136,6 +138,8 @@ export function Planner() {
           <Button size="m" variant="ghost" icon={<Plus size={15} />} aria-label="New empty plan" title="New empty plan" onClick={() => setDialog('new')} />
           {profile.plans.length > 1 && <Button size="m" variant="ghost" icon={<Trash2 size={15} />} aria-label="Delete plan" title="Delete plan"
             onClick={() => { if (window.confirm(`Delete “${plan.name}”? You can undo this during this session.`)) updatePlan('Delete plan', (p) => { p.plans = p.plans.filter((x) => x.id !== plan.id); p.activePlanId = p.plans[0].id }) }} />}
+          <Button size="m" variant={comparing ? 'primary' : 'secondary'} icon={<Columns3 size={15} />} aria-pressed={comparing}
+            onClick={() => setQuery({ compare: comparing ? null : '1' })}>{comparing ? 'Back to board' : 'Compare plans'}</Button>
           <span className="toolbar-sep" />
           <Button size="m" variant="ghost" icon={<Undo2 size={15} />} disabled={!history.past.length} onClick={undo} aria-label="Undo" title={history.past.length ? `Undo ${history.past[history.past.length - 1].label} (⌘Z)` : 'Nothing to undo'} />
           <Button size="m" variant="ghost" icon={<Redo2 size={15} />} disabled={!history.future.length} onClick={redo} aria-label="Redo" title={history.future.length ? `Redo ${history.future[0].label} (⇧⌘Z)` : 'Nothing to redo'} />
@@ -143,6 +147,7 @@ export function Planner() {
             planToCsv({ plan, profile, byId: index.byId, offeringsByCourse: index.offeringsByCourse, issues, requirementHits: hits }), 'text/csv')}>Export CSV</Button>
         </>} />
 
+      {comparing ? <ComparePlans /> : <>
       <WhatIfPrograms plan={plan} />
 
       {message && <div className="callout" role="status">{message} <button type="button" className="link-button" onClick={() => setMessage(null)}>Dismiss</button></div>}
@@ -218,6 +223,8 @@ export function Planner() {
           </DndContext>
         </>
       )}
+
+      </>}
 
       <PlanNameDialog open={dialog !== null} initial={dialog === 'rename' ? plan.name : `Plan ${String.fromCharCode(65 + profile.plans.length)}`}
         title={dialog === 'rename' ? 'Rename plan' : 'New empty plan'} onClose={() => setDialog(null)}
