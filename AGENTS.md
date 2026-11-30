@@ -172,7 +172,8 @@ node scripts/render_icons.mjs   regenerate app icons from assets/icon/atlas.svg
 - Rule types: `choose` (N courses from a set), `units` (units from a set), `sequences` (choose k options,
   optional `distinctAreas`, `shared` options that do not consume courses), `aggregate` (running totals that
   count courses used elsewhere), `manual` (checked by the student). Course sets support explicit IDs,
-  department number ranges, exclusions, level filters and Seventh GE sections.
+  department number ranges, exclusions, level filters, Seventh GE sections and `limits` (at most N courses
+  from a sub-list may count, e.g. one special-studies course).
 - Cross-program rules live in `data/programs/policies.json` with sources. Never invent a limit.
 - Add a regression test for any rule whose reading is subtle. Rebuild with `npm run data:build`.
 - Prerequisite corrections go in `data/catalog/overrides/reviews.json`, keyed to the catalog entry's

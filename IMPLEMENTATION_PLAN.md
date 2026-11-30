@@ -29,9 +29,10 @@ milestone's details are under §6 "M… status".
    Analytics**, Biology, Cognitive Science. The owner asked for Biology first: **done 2026-11-30**
    (`data/programs/2024-25/biology-minor.json`, tests in `tests/data/rules-2024-25.test.ts`). Its
    upper-division rule is `needs-review`: SBS subject codes are read as BIBC/BICD/BIEB/BIMM/BIPN/BISP,
-   cross-listings count, and the "one of BISP 193/195/196/197/199" allowance is not counted automatically
-   because rules can't yet cap how many courses come from a sub-list (a possible engine feature; ask the
-   owner first, since it changes allocation). Department ranges now publish their courses (build_data.py). Each is encoded from the 2024-25 catalog text exactly as the
+   cross-listings count. The owner approved a generic course-set `limits` feature (2026-11-30): at most
+   N courses from a sub-list count (choose, units and aggregate rules), and the result explains any course
+   left out. The minor uses it for "one of BISP 193/195/196/197/199". Department ranges now publish their
+   courses (build_data.py). Each is encoded from the 2024-25 catalog text exactly as the
    Finance minor was. First confirm that a Business Analytics minor exists in the 2024-25 catalog (the
    earlier survey found the Rady Business minor, RSM-MN-002); if it doesn't, ask the owner which one to use.
 5. **Deployment (M8).** Needs the owner's authorization to create the public GitHub repository and push.
