@@ -14,6 +14,9 @@ export type SaveState =
   | { status: 'error'; message: string }
   | { status: 'blocked'; message: string }
 
+interface PlanSnapshot { plans: Profile['plans']; activePlanId: string; label: string }
+const MAX_UNDO = 50
+
 interface AppState {
   kind: ProfileKind
   profile: Profile
@@ -22,6 +25,11 @@ interface AppState {
   save: SaveState
   /** Apply a change to a draft copy of the profile, then autosave. */
   update: (recipe: (draft: Profile) => void) => void
+  /** Like update, for plan edits: records an undo step (per session, not saved). */
+  updatePlan: (label: string, recipe: (draft: Profile) => void) => void
+  undo: () => void
+  redo: () => void
+  planHistory: { past: PlanSnapshot[]; future: PlanSnapshot[] }
   switchTo: (kind: ProfileKind) => void
   /** Replace the active profile (import, reset). Stores a backup of the current one first. */
   replace: (profile: Profile, reason: string) => void
@@ -82,8 +90,40 @@ export const useApp = create<AppState>((set, get) => {
     set({ save: { status: 'pending' } })
     timer = setTimeout(persist, SAVE_DELAY)
   }
+  const snapshot = (label: string): PlanSnapshot => ({ plans: structuredClone(get().profile.plans), activePlanId: get().profile.activePlanId, label })
+  const restore = (snap: PlanSnapshot) => {
+    const draft = structuredClone(get().profile)
+    draft.plans = structuredClone(snap.plans)
+    draft.activePlanId = snap.activePlanId
+    draft.updatedAt = new Date().toISOString()
+    set({ profile: draft })
+    schedule()
+  }
   return {
     ...initial(),
+    planHistory: { past: [], future: [] },
+    updatePlan: (label, recipe) => {
+      const before = snapshot(label)
+      get().update(recipe)
+      const { past } = get().planHistory
+      set({ planHistory: { past: [...past, before].slice(-MAX_UNDO), future: [] } })
+    },
+    undo: () => {
+      const { past, future } = get().planHistory
+      const last = past[past.length - 1]
+      if (!last) return
+      const current = snapshot(last.label)
+      restore(last)
+      set({ planHistory: { past: past.slice(0, -1), future: [current, ...future] } })
+    },
+    redo: () => {
+      const { past, future } = get().planHistory
+      const next = future[0]
+      if (!next) return
+      const current = snapshot(next.label)
+      restore(next)
+      set({ planHistory: { past: [...past, current], future: future.slice(1) } })
+    },
     update: (recipe) => {
       const draft = structuredClone(get().profile)
       recipe(draft)
@@ -96,7 +136,7 @@ export const useApp = create<AppState>((set, get) => {
       get().flush()
       storage.setActiveKind(kind)
       const loaded = storage.load(kind, kind === 'demo' ? createDemoProfile : () => emptyProfile('personal'))
-      set({ kind, profile: loaded.profile, fresh: loaded.fresh, issue: loaded.issue ?? null,
+      set({ kind, profile: loaded.profile, fresh: loaded.fresh, issue: loaded.issue ?? null, planHistory: { past: [], future: [] },
         save: loaded.issue?.blockSave ? { status: 'blocked', message: loaded.issue.message } : { status: 'saved', at: loaded.profile.updatedAt } })
       if (loaded.fresh && !loaded.issue?.blockSave) schedule()
     },
@@ -104,7 +144,7 @@ export const useApp = create<AppState>((set, get) => {
       const { profile: current, fresh, save } = get()
       if (save.status === 'blocked') return
       if (!fresh) storage.backup(current, reason)
-      set({ profile: { ...profile, kind: get().kind, updatedAt: new Date().toISOString() } })
+      set({ profile: { ...profile, kind: get().kind, updatedAt: new Date().toISOString() }, planHistory: { past: [], future: [] } })
       schedule()
     },
     backups: () => storage.backups(),
