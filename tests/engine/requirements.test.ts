@@ -21,6 +21,43 @@ function evalAt(p: ProgramV2, profile: Profile, horizon: Horizon = 'completed', 
 const done = (...list: string[]) => student(list.map((id) => [id, 'completed', 'A']))
 
 describe('requirement evaluation', () => {
+  describe('sub-list limits ("at most one of these may count")', () => {
+    const special = ['D 197', 'M 195']
+    const limited = (rule: 'choose' | 'units' | 'aggregate') => {
+      const from = { courses: ['D 100', 'D 120', ...special], limits: [{ courses: special, max: 1 }] }
+      return rule === 'choose' ? { type: 'choose' as const, count: 3, from }
+        : rule === 'units' ? { type: 'units' as const, units: 12, from }
+        : { type: 'aggregate' as const, count: 3, from }
+    }
+
+    it('counts only one course from the sub-list in a choose rule and explains why', () => {
+      const r = evalAt(program([req('x', limited('choose'))]), done('D 100', 'D 197', 'M 195'))
+      expect(r.x).toMatchObject({ state: 'partial', have: 2 })
+      expect(r.x.notes.join(' ')).toMatch(/does not count here: at most 1 of D 197, M 195 may count/)
+      expect(evalAt(program([req('x', limited('choose'))]), done('D 100', 'D 120', 'D 197', 'M 195')).x.state).toBe('complete')
+    })
+
+    it('applies the limit to units and aggregate rules', () => {
+      expect(evalAt(program([req('x', limited('units'))]), done('D 100', 'D 197', 'M 195')).x).toMatchObject({ state: 'partial', have: 8 })
+      const agg = evalAt(program([req('x', limited('aggregate'))]), done('D 100', 'D 197', 'M 195')).x
+      expect(agg).toMatchObject({ state: 'partial', have: 2 })
+      expect(agg.notes).toHaveLength(1)
+    })
+
+    it('lets the search give the limited slot to whichever course leaves the most requirements complete', () => {
+      // M 195 is needed elsewhere, so D 197 should be the one special course counted here.
+      const p = program([req('only', choose(1, ['M 195'])), req('x', { type: 'choose', count: 2, from: { courses: ['D 100', ...special], limits: [{ courses: special, max: 1 }] } })])
+      const r = evalAt(p, done('D 100', 'D 197', 'M 195'))
+      expect(r.only.state).toBe('complete')
+      expect(r.x.state).toBe('complete')
+      expect(r.x.allocated.map((c) => c.courseId).sort()).toEqual(['D 100', 'D 197'])
+    })
+
+    it('adds nothing when no limit is reached', () => {
+      expect(evalAt(program([req('x', limited('choose'))]), done('D 100', 'D 120', 'D 197')).x).toMatchObject({ state: 'complete', notes: [] })
+    })
+  })
+
   it('evaluates required courses and choose-N with partial progress', () => {
     const r = evalAt(program([req('core', choose(1, ['M 109'])), req('two', choose(2, ['D 100', 'D 120', 'D 130']))]), done('M 109', 'D 120'))
     expect(r.core.state).toBe('complete')

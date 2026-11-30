@@ -16,9 +16,9 @@ const byId = new Map(CatalogFile.parse(read('catalog.json')).courses.map((c) => 
 const programs = ProgramsFileV2.parse(read('programs.json'))
 const program = (id: string) => programs.programs.find((p) => p.id === id && p.catalogYear === '2024-25')!
 
-function evaluate(id: string, history: [string, Attempt['credit']?][]) {
+function evaluate(id: string, history: [string, Attempt['credit']?, number?][]) {
   const p = emptyProfile('personal', new Date('2026-11-30T12:00:00'))
-  p.attempts = history.map(([courseId, credit = 'ucsd'], i) => ({ id: `a${i}`, courseId, termId: null, status: 'completed', grade: 'A', credit }))
+  p.attempts = history.map(([courseId, credit = 'ucsd', units], i) => ({ id: `a${i}`, courseId, termId: null, status: 'completed', grade: 'A', credit, ...(units ? { units } : {}) }))
   const r = evaluateProgram(program(id), p, p.plans[0], byId, 'completed')
   return Object.fromEntries(r.requirements.map((x) => [x.requirement.id, x]))
 }
@@ -76,14 +76,14 @@ describe('2024-25 Biological Sciences minor', () => {
     expect(evaluate('biology-minor', [...four, ['BIMM 101']])['upper'].state).toBe('complete')
   })
 
-  it('does not count BISP special studies automatically, but an approved petition can count one', () => {
-    const history = [['BIMM 100'], ['BICD 100'], ['BIBC 100'], ['BIPN 100'], ['BISP 199']] as [string][]
-    expect(evaluate('biology-minor', history)['upper'].state).not.toBe('complete')
-    const p = emptyProfile('personal', new Date('2026-11-30T12:00:00'))
-    p.attempts = history.map(([courseId], i) => ({ id: `a${i}`, courseId, termId: null, status: 'completed', grade: 'A', credit: 'ucsd', units: 4 }))
-    p.exceptions = [{ id: 'e1', kind: 'elective-petition', status: 'approved', courseId: 'BISP 199', requirementId: 'biology-minor/upper', description: 'One BISP 199 allowed by the catalog', recordedAt: '2026-11-30' }]
-    const r = evaluateProgram(program('biology-minor'), p, p.plans[0], byId, 'completed')
-    expect(r.requirements.find((x) => x.requirement.id === 'upper')!.state).toBe('complete')
+  it('counts at most one of BISP 193, 195, 196, 197 or 199', () => {
+    const four = [['BIMM 100'], ['BICD 100'], ['BIBC 100'], ['BIPN 100']] as [string][]
+    // BISP 199 is variable-unit (2-4); without recorded units only the minimum counts.
+    expect(evaluate('biology-minor', [...four, ['BISP 199']])['upper']).toMatchObject({ state: 'partial', have: 18 })
+    expect(evaluate('biology-minor', [...four, ['BISP 199', 'ucsd', 4]])['upper'].state).toBe('complete')
+    const twoSpecial = evaluate('biology-minor', [['BIMM 100'], ['BICD 100'], ['BIBC 100'], ['BISP 197', 'ucsd', 4], ['BISP 199', 'ucsd', 4]])['upper']
+    expect(twoSpecial.state).not.toBe('complete')
+    expect(twoSpecial.notes.join(' ')).toMatch(/at most 1 of BISP 193/)
   })
 })
 

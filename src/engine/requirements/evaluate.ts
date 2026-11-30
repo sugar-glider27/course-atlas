@@ -56,6 +56,8 @@ export interface RequirementResult {
   remaining: string
   /** Reasons the result depends on something unverified (missing grade, unclear rule). */
   uncertain: string[]
+  /** Explanations that are not uncertainty, e.g. a course left out because a sub-list limit is full. */
+  notes: string[]
 }
 
 export interface ProgramResult {
@@ -246,21 +248,58 @@ function sequenceAssignments(rule: Extract<Requirement['rule'], { type: 'sequenc
   return out.sort((a, b) => Number(b.complete) - Number(a.complete) || b.progress - a.progress || a.basisPenalty - b.basisPenalty).slice(0, MAX_ASSIGNMENTS)
 }
 
-function chooseAssignments(count: number, pool: Credit[]): Assignment[] {
+/* ------------------------------------------------------------------ sub-list limits */
+
+type Limits = NonNullable<CourseSet['limits']>
+const inLimit = (c: Credit, l: Limits[number]) => l.courses.some((id) => c.aliases.includes(id))
+
+/** True when no sub-list limit is exceeded by these credits. */
+function fitsLimits(picked: Credit[], limits: Limits): boolean {
+  return limits.every((l) => picked.filter((c) => inLimit(c, l)).length <= l.max)
+}
+
+/** Keep credits in order, skipping any that would exceed a sub-list limit. */
+function trimToLimits(ordered: Credit[], limits: Limits): Credit[] {
+  const kept: Credit[] = []
+  for (const c of ordered) if (fitsLimits([...kept, c], limits)) kept.push(c)
+  return kept
+}
+
+/** Explain eligible credits left out because a limit is already full with the credits that count here. */
+function limitNotes(used: Credit[], eligible: Credit[], limits: Limits): string[] {
+  const notes: string[] = []
+  for (const l of limits) {
+    const inside = used.filter((c) => inLimit(c, l))
+    if (inside.length < l.max) continue
+    const left = eligible.filter((c) => inLimit(c, l) && !used.includes(c)).map((c) => c.courseId)
+    if (left.length) notes.push(`${[...new Set(left)].join(', ')} ${left.length === 1 ? 'does' : 'do'} not count here: at most ${l.max} of ${l.courses.join(', ')} may count, and ${inside.map((c) => c.courseId).join(', ')} already ${inside.length === 1 ? 'does' : 'do'}.`)
+  }
+  return notes
+}
+
+function chooseAssignments(count: number, pool: Credit[], limits: Limits = []): Assignment[] {
   const sorted = pool.slice().sort(byBasis)
-  const combos = sorted.length > count ? combinations(sorted, count, 200) : [sorted]
+  let combos: Credit[][]
+  if (!limits.length) combos = sorted.length > count ? combinations(sorted, count, 200) : [sorted]
+  else {
+    // The greedy pick always respects the limits; enumerated combinations add alternatives for the search.
+    const greedy = trimToLimits(sorted, limits).slice(0, count)
+    const others = sorted.length > count ? combinations(sorted, count, 200).filter((c) => fitsLimits(c, limits)) : []
+    combos = [greedy, ...others.filter((c) => c.some((x) => !greedy.includes(x)))]
+  }
   return combos.map((combo) => ({
     consumed: combo.map((c) => c.key), sharedKeys: [], complete: combo.length >= count, progress: Math.min(1, combo.length / count),
     options: [], details: [], basisPenalty: penalty(combo),
   }))
 }
 
-function unitsAssignment(units: number, pool: Credit[]): Assignment {
+function unitsAssignment(units: number, pool: Credit[], limits: Limits = []): Assignment {
   const sorted = pool.slice().sort((a, b) => BASIS_RANK[a.basis] - BASIS_RANK[b.basis] || b.units - a.units || a.courseId.localeCompare(b.courseId))
   const picked: Credit[] = []
   let total = 0
   for (const c of sorted) {
     if (total >= units) break
+    if (limits.length && !fitsLimits([...picked, c], limits)) continue
     picked.push(c)
     total += c.units
   }
@@ -332,8 +371,8 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     const pool = all.filter((c) => !used.has(c.key))
     const rule = req.rule
     let list: Assignment[]
-    if (rule.type === 'choose') list = chooseAssignments(rule.count, pool)
-    else if (rule.type === 'units') list = [unitsAssignment(rule.units, pool)]
+    if (rule.type === 'choose') list = chooseAssignments(rule.count, pool, rule.from.limits)
+    else if (rule.type === 'units') list = [unitsAssignment(rule.units, pool, rule.from.limits)]
     else if (rule.type === 'sequences') list = sequenceAssignments(rule, pool, all)
     else return [EMPTY]
     // A course pinned to this requirement must be used here when an assignment can include it.
@@ -341,7 +380,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     if (forced.length) {
       const withPins = list.filter((a) => forced.every((k) => a.consumed.includes(k) || a.sharedKeys.includes(k)))
       if (withPins.length) return withPins
-      if (rule.type === 'choose') return chooseAssignments(rule.count, [...pool.filter((c) => forced.includes(c.key)), ...pool.filter((c) => !forced.includes(c.key))]).slice(0, 1)
+      if (rule.type === 'choose') return chooseAssignments(rule.count, [...pool.filter((c) => forced.includes(c.key)), ...pool.filter((c) => !forced.includes(c.key))], rule.from.limits).slice(0, 1)
     }
     return list
   }
@@ -377,7 +416,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
   const byKey = new Map(credits.map((c) => [c.key, c]))
 
   const results: RequirementResult[] = program.requirements.map((req) => {
-    const base = { requirement: req, allocated: [] as Credit[], counted: [] as Credit[], options: [] as string[], uncertain: uncertainByReq.get(req.id) ?? [] }
+    const base = { requirement: req, allocated: [] as Credit[], counted: [] as Credit[], options: [] as string[], uncertain: uncertainByReq.get(req.id) ?? [], notes: [] as string[] }
     if (!appliesTo(req, profile)) return { ...base, state: 'not-applicable', have: 0, need: 0, measure: null, remaining: `Applies to ${req.admission} students only.` }
     if (waived.has(`${program.id}/${req.id}`)) return { ...base, state: 'exception', have: 0, need: 0, measure: null, remaining: 'Satisfied by an approved exception.' }
     const rule = req.rule
@@ -385,14 +424,19 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     if (rule.type === 'aggregate') {
       const match = matcher(rule.from, byId)
       const seen = new Set<string>()
+      const kept: Credit[] = []
+      const skipped: Credit[] = []
       const counted = credits.filter((c) => {
         if (rule.from.any && !rule.from.level) return !seen.has(c.key) && seen.add(c.key)
         if (c.custom) return false
         if (!c.aliases.some((id) => match(id)) || seen.has(c.courseId)) return false
         if (gradeFit(c, req, program).fit === 'fails') return false
+        if (rule.from.limits && !fitsLimits([...kept, c], rule.from.limits)) { skipped.push(c); return false }
         seen.add(c.courseId)
+        kept.push(c)
         return true
       })
+      const notes = rule.from.limits ? limitNotes(counted, [...counted, ...skipped], rule.from.limits) : []
       const count = counted.length
       const units = counted.reduce((s, c) => s + c.units, 0)
       const needCount = rule.count ?? 0
@@ -404,7 +448,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
       if (rule.from.level === 'upper' && credits.some((c) => c.custom)) unc.push('Transfer or exam credit without a known level is not counted as upper-division.')
       const remainingParts = [needCount > count ? `${needCount - count} more course${needCount - count === 1 ? '' : 's'}` : '', needUnits > units ? `${needUnits - units} more units` : ''].filter(Boolean)
       return {
-        ...base, uncertain: unc, counted, state: done ? 'complete' : count || units ? 'partial' : 'none',
+        ...base, uncertain: unc, notes, counted, state: done ? 'complete' : count || units ? 'partial' : 'none',
         have: rule.units ? units : count, need: rule.units ?? needCount, measure: rule.units ? 'units' : 'courses',
         remaining: done ? 'Complete.' : `${remainingParts.join(' and ')} (${describeSet(rule.from)}).`,
       }
@@ -413,6 +457,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     const allocated = a.consumed.map((k) => byKey.get(k)!).filter(Boolean)
     const counted = a.sharedKeys.map((k) => byKey.get(k)!).filter(Boolean)
     const state: ReqState = a.complete ? 'complete' : a.progress > 0 ? 'partial' : 'none'
+    if ((rule.type === 'choose' || rule.type === 'units') && rule.from.limits) base.notes = limitNotes(allocated, eligible.get(req.id) ?? [], rule.from.limits)
     if (rule.type === 'choose') {
       const left = rule.count - allocated.length
       return { ...base, allocated, counted, state, have: allocated.length, need: rule.count, measure: 'courses',

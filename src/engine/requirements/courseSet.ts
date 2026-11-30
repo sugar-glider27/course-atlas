@@ -29,6 +29,7 @@ export function describeSet(set: CourseSet): string {
   else if (set.courses?.length) parts.push(set.courses.length > 6 ? `${set.courses.length} listed courses` : set.courses.join(', '))
   for (const r of set.ranges ?? []) parts.push(r.dept === '*' ? `any course numbered ${r.min}–${r.max}` : `${r.dept} ${r.min}–${r.max}`)
   if (set.exclude?.length) parts.push(`except ${set.exclude.join(', ')}`)
+  for (const l of set.limits ?? []) parts.push(`at most ${l.max} of ${l.courses.join(', ')}`)
   if (set.any) parts.push(set.level === 'upper' ? 'any upper-division course' : 'any course')
   return parts.join('; ')
 }

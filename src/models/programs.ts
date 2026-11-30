@@ -10,6 +10,8 @@ export const CourseSet = z.object({
   geSection: z.string().optional(),
   includeRemote: z.boolean().optional(),
   bundlesNeedReview: z.array(z.string()).optional(),
+  /** At most `max` courses from each sub-list may count (e.g. "one of BISP 193, 195, 196, 197 or 199"). */
+  limits: z.array(z.object({ courses: z.array(z.string()).min(1), max: z.number().int().nonnegative() })).optional(),
 })
 export type CourseSet = z.infer<typeof CourseSet>
 

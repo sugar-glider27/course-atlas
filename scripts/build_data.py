@@ -196,6 +196,13 @@ def load_programs(ge: dict, everything: dict) -> tuple[list[dict], set[str], lis
                     cs["courses"] = sorted(set(cs.get("courses", []) + ids))
                     cs["bundlesNeedReview"] = [c["listedAs"] for c in section["courses"] if c.get("bundleWith")]
                 referenced.update(cs.get("courses", []))
+                for lim in cs.get("limits", []):
+                    if not (isinstance(lim.get("max"), int) and lim["max"] >= 0 and isinstance(lim.get("courses"), list) and lim["courses"]):
+                        errors.append(f"{where}: bad limit {lim}")
+                        continue
+                    if lim["max"] >= len(lim["courses"]):
+                        errors.append(f"{where}: limit allows all {len(lim['courses'])} listed courses, so it limits nothing")
+                    # Limits only narrow a set, so their courses are not published on their own account.
                 for rg in cs.get("ranges", []):
                     if not (isinstance(rg.get("min"), int) and isinstance(rg.get("max"), int) and rg["min"] <= rg["max"]):
                         errors.append(f"{where}: bad range {rg}")

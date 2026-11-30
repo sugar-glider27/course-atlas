@@ -46,7 +46,7 @@ Open <http://127.0.0.1:5173/app/>. The documentation placeholder is at `/`. On f
 up your profile or choose **Explore the demo profile**.
 
 ```bash
-npm test            # 131 Vitest tests: engines, storage, data contract
+npm test            # 135 Vitest tests: engines, storage, data contract
 npm run test:py     # Python tests for the prerequisite parser
 npm run build       # strict typecheck and production build in dist/
 ```
@@ -92,7 +92,7 @@ npm run data:build     # merge reviews, validate, publish; refuses to publish in
 | Applied Mathematics BS (MA27) | 2024-25 (reviewed), 2026-27 (needs review) | All course requirements; GPA, residency and outside-course petitions are manual checks |
 | Data Science BS (DS25) | 2024-25 (reviewed; ambiguous phrases resolved with the owner), 2026-27 (needs review) | All course requirements; elective petitions are manual |
 | Finance minor (Rady) | 2024-25 | Core and electives; the lower-division unit limit is manual |
-| Biological Sciences minor | 2024-25 | BILD 3 with BILD 1 or 10, and 20 upper-division units from the School of Biological Sciences (needs review). The one allowed BISP special-studies course is counted only through a recorded petition; GPA and transfer limits are manual |
+| Biological Sciences minor | 2024-25 | BILD 3 with BILD 1 or 10, and 20 upper-division units from the School of Biological Sciences (needs review), counting at most one BISP 193/195/196/197/199 course. GPA and transfer limits are manual |
 | Cognitive Science minor, Computer Science minor | 2026-27 (needs review) | Partial |
 | Seventh College GE (first-year) | 2024-25 | Synthesis, five Alternatives areas, High-Impact; some prose rules are manual |
 | Campus requirements | 2024-25 | Unit totals and climate change education; writing, AHI, DEI, residency and GPA are manual |

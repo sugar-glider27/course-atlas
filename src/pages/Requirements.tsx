@@ -99,7 +99,7 @@ function RequirementRow({ rv, view }: { rv: RequirementView; view: ProgramView }
     : rv.state === 'in-progress' ? 'Complete once this quarter’s courses are finished.'
     : rv.state === 'planned' ? 'Complete according to your plan.'
     : planned.remaining
-  const uncertain = [...new Set([...completed.uncertain, ...planned.uncertain])]
+  const uncertain = [...new Set([...completed.uncertain, ...planned.uncertain, ...planned.notes])]
   const sources = (r.sourceIds ?? view.program.defaults?.sourceIds ?? []).map((id) => view.program.sources[id]).filter(Boolean)
   const findable = r.rule.type !== 'manual' && !(r.rule.type === 'aggregate' && r.rule.from.any)
   return (
