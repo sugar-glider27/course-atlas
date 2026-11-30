@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/programs/programs.json"
-COURSE_FACTS = ROOT / "data/catalog/generated/facts.json"
+COURSE_FACTS = ROOT / "data/catalog/generated/catalog-2026-27.json"
 COURSE = re.compile(r"[A-Z]{2,8} [1-9]\d{0,2}[A-Z]{0,3}")
 RULE_TYPES = {"count", "units", "alternatives", "manual"}
 
