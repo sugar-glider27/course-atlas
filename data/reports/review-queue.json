@@ -1109,6 +1109,34 @@
    ]
   },
   {
+   "id": "ECON 100B",
+   "text": "ECON 100A.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 100C",
+   "text": "ECON 100B.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 110A",
+   "text": "ECON 1 and ECON 3 and MATH 10C or MATH 20C or MATH 31BH.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
+   "id": "ECON 110B",
+   "text": "ECON 1 and ECON 3 and MATH 10C or MATH 20C or MATH 31BH.",
+   "notes": [
+    "prerequisite tree from a manual review"
+   ]
+  },
+  {
    "id": "ECON 120A",
    "text": "ECON 1; and MATH 10C or 20C or 31BH.",
    "notes": [
@@ -1882,7 +1910,9 @@
    "BIEB 121",
    "BIEB 143",
    "HDS 181",
-   "MGT 153"
+   "MGT 151R",
+   "MGT 153",
+   "MGT 160"
   ],
   "BILD 1A": [
    "BIEB 166"
@@ -2028,9 +2058,6 @@
   ],
   "ECE 45": [
    "ECE 118"
-  ],
-  "ECON 173A": [
-   "ECON 173B"
   ],
   "EDS 30": [
    "MATH 121A"

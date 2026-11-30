@@ -87,6 +87,48 @@ describe('2024-25 Biological Sciences minor', () => {
   })
 })
 
+// Source: catalog.ucsd.edu/archive/2024-25/curric/ECON-ug.html ("Minors (Economics, Business Economics, and Management Science)").
+describe('2024-25 Business Economics minor', () => {
+  it('accepts MGT 45, or ECON 4 or MGT 4 together with MGT 5, for accounting', () => {
+    expect(evaluate('business-economics-minor', [['MGT 45']])['accounting'].state).toBe('complete')
+    expect(evaluate('business-economics-minor', [['ECON 4'], ['MGT 5']])['accounting'].state).toBe('complete')
+    expect(evaluate('business-economics-minor', [['MGT 4']])['accounting'].state).not.toBe('complete')
+  })
+
+  it('counts only one of the lower-division Rady options (MGT 16, MGT 71)', () => {
+    const both = evaluate('business-economics-minor', [['MGT 16'], ['MGT 71'], ['MGT 180']])['rady']
+    expect(both.state).not.toBe('complete')
+    expect(both.notes.join(' ')).toMatch(/at most 1 of MGT 16, MGT 71/)
+    // MGT 100 and 180 could also fill the "one more upper-division MGT or ECON" slot, so a fourth course lets both complete.
+    const one = evaluate('business-economics-minor', [['MGT 16'], ['MGT 100'], ['MGT 180'], ['MGT 164']])
+    expect(one['rady'].state).toBe('complete')
+    expect(one['either-upper'].state).toBe('complete')
+  })
+
+  it('needs two upper-division ECON courses and one more upper-division MGT or ECON course, each counted once', () => {
+    const r = evaluate('business-economics-minor', [['ECON 120A'], ['ECON 173A'], ['MGT 100'], ['MGT 160'], ['MGT 164'], ['MGT 180']])
+    expect(r['econ-upper'].state).toBe('complete')
+    expect(r['rady'].state).toBe('complete')
+    expect(r['either-upper'].state).toBe('complete')
+    expect(evaluate('business-economics-minor', [['ECON 120A'], ['ECON 173A']])['either-upper'].state).not.toBe('complete')
+  })
+
+  it('accepts a P grade, as the catalog allows P/NP for minor courses', () => {
+    const p = emptyProfile('personal', new Date('2026-11-30T12:00:00'))
+    p.attempts = [{ id: 'a0', courseId: 'ECON 1', termId: null, status: 'completed', grade: 'P', credit: 'ucsd' }, { id: 'a1', courseId: 'ECON 3', termId: null, status: 'completed', grade: 'B', credit: 'ucsd' }]
+    const r = evaluateProgram(program('business-economics-minor'), p, p.plans[0], byId, 'completed')
+    expect(r.requirements.find((x) => x.requirement.id === 'lower')!.state).toBe('complete')
+  })
+})
+
+describe('2024-25 Economics minor', () => {
+  it('lets ECON 100A replace ECON 2 without counting it again among the five upper-division courses', () => {
+    const r = evaluate('economics-minor', [['ECON 1'], ['ECON 100A'], ['ECON 3'], ['ECON 120A'], ['ECON 120B'], ['ECON 120C'], ['ECON 173A']])
+    expect(r['micro'].state).toBe('complete')
+    expect(r['upper']).toMatchObject({ state: 'partial', have: 4, need: 5 })
+  })
+})
+
 describe('overlap policy', () => {
   it('limits minor overlap to two courses in total across both majors', () => {
     expect(programs.policies.majorMinor).toMatchObject({ maxSharedUpperCourses: 2, maxSharedUpperUnits: 8, scope: 'all-majors' })

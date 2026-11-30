@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "id": "business-economics-minor",
+  "name": "Business Economics",
+  "type": "minor",
+  "catalogYear": "2024-25",
+  "coverage": "partial",
+  "summary": "The 2024-25 business economics minor (nine courses): ECON 1 and 3, accounting, three Rady courses, two upper-division economics courses and one more upper-division Rady or economics course.",
+  "sources": {
+    "catalog": { "title": "Economics, 2024-25 Catalog of Record: Minors (Economics, Business Economics, and Management Science)", "url": "https://catalog.ucsd.edu/archive/2024-25/curric/ECON-ug.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-30" }
+  },
+  "defaults": { "minimumGrade": "C-", "letterGrade": false, "sourceIds": ["catalog"] },
+  "notes": [
+    "Grades of P/NP are acceptable. A course taken for a letter grade needs a C– or better.",
+    "At most two upper-division courses (8 units) may also count toward a major; CourseAtlas checks this in the overlap section."
+  ],
+  "requirements": [
+    { "id": "lower", "group": "Lower division", "label": "ECON 1 and ECON 3", "text": "Three Required Lower-Division Courses: ECON 1. Principles of Microeconomics; ECON 3. Principles of Macroeconomics",
+      "rule": { "type": "choose", "count": 2, "from": { "courses": ["ECON 1", "ECON 3"] } }, "verification": "verified" },
+    { "id": "accounting", "group": "Lower division", "label": "Accounting", "text": "MGT 45. Principles of Accounting (or both ECON 4/ MGT 4 and MGT 5)",
+      "rule": { "type": "sequences", "choose": 1, "options": [
+        { "label": "MGT 45", "parts": [{ "all": ["MGT 45"] }] },
+        { "label": "ECON 4 or MGT 4, with MGT 5", "parts": [{ "count": 1, "from": ["ECON 4", "MGT 4"] }, { "all": ["MGT 5"] }] }
+      ] },
+      "verification": "verified",
+      "notes": ["ECON 4 and MGT 4 are the same course (cross-listed)."] },
+    { "id": "rady", "group": "Rady School", "label": "Three Rady courses, at least two upper division", "text": "Three Rady School of Management classes from the following list (at least two must be upper division): MGT 16. Personal Ethics at Work*; MGT 71. Operations Management*; MGT 100. Customer Analytics; MGT 160. Experiments in Firms; MGT 162/162R. Negotiations; MGT 164. Business and Organizational Leadership; MGT 180. Business Finance. *Students may select only one lower-division option.",
+      "rule": { "type": "choose", "count": 3, "from": {
+        "courses": ["MGT 16", "MGT 71", "MGT 100", "MGT 160", "MGT 162", "MGT 162R", "MGT 164", "MGT 180"],
+        "limits": [{ "courses": ["MGT 16", "MGT 71"], "max": 1 }]
+      } },
+      "verification": "verified",
+      "notes": ["\"At least two upper division\" and \"only one lower-division option\" say the same thing here: at most one of MGT 16 and MGT 71 counts.", "MGT 180R is not on this list. Confirm with the Economics department before counting it."] },
+    { "id": "econ-upper", "group": "Upper division", "label": "Two upper-division economics courses", "text": "Two upper-division economics courses (eight units), which are otherwise not restricted (ECON 100–199).",
+      "rule": { "type": "choose", "count": 2, "from": { "ranges": [{ "dept": "ECON", "min": 100, "max": 199 }], "level": "upper" } },
+      "verification": "needs-review",
+      "notes": ["\"Otherwise not restricted\" is read as any upper-division ECON course numbered 100–199. Confirm whether courses such as ECON 195–199 are accepted."] },
+    { "id": "either-upper", "group": "Upper division", "label": "One more upper-division Rady or economics course", "text": "One upper-division course from either Rady School of Management or economics (four units), which are otherwise not restricted (MGT 100–199 or Econ 100–199).",
+      "rule": { "type": "choose", "count": 1, "from": { "ranges": [{ "dept": "MGT", "min": 100, "max": 199 }, { "dept": "ECON", "min": 100, "max": 199 }], "level": "upper" } },
+      "verification": "needs-review",
+      "notes": ["Read as any upper-division MGT or ECON course numbered 100–199 that isn't already counted above."] }
+  ]
+}
