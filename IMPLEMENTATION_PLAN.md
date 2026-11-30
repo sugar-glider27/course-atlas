@@ -42,14 +42,13 @@ milestone's details are under §6 "M… status".
   accepts mixed regular and honors paths. The owner has transfer (pre-college) credit for MATH 20A-B, which is
   recorded in My Courses as transfer credit for those courses.
 - DS Social Sciences domain = (POLI 5, POLI 5D or ECON 5) **and** POLI 30 (POLI 30D also accepted, as the catalog lists it).
-- AM: a core course may also count toward a depth sequence (for example MATH 180A). Applied to all core courses.
+- AM: any core course may also count toward a depth sequence (for example MATH 180A, MATH 170A). Confirmed for all core courses.
 - A minor may overlap with the majors by at most **two courses in total across both majors** (also the
   Registrar's reading). The policy has `scope: "all-majors"`.
 - `public/images/campus-atlas.webp` is an engraving-style illustration of Geisel Library of unknown origin.
   It stays uncommitted unless the owner confirms it may be used.
 
-**Still open:** whether other AM core courses besides MATH 180A (for example MATH 170A) may double-count
-toward a sequence. The app assumes yes, as for MATH 180A.
+**No open rule questions remain** from this round.
 ---
 
 ## 0. Guiding strategy: personal first, generic engine

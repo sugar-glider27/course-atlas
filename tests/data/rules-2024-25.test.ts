@@ -30,6 +30,13 @@ describe('2024-25 Applied Mathematics (owner-confirmed readings)', () => {
     expect(r['upper-sequences']).toMatchObject({ state: 'complete', options: ['Optimization', 'Probability'] })
   })
 
+  it('lets every core course count toward a sequence too, e.g. MATH 170A for Linear Algebra and Numerical Methods', () => {
+    const r = evaluate('applied-math', [['MATH 170A'], ['MATH 170B'], ['MATH 170C'], ['MATH 180A'], ['MATH 180B'], ['MATH 180C']])
+    expect(r['upper-linear'].state).toBe('complete')
+    expect(r['upper-probability'].state).toBe('complete')
+    expect(r['upper-sequences']).toMatchObject({ state: 'complete', options: ['Numerical Methods', 'Probability'] })
+  })
+
   it('accepts honors MATH 31BH and 31CH for MATH 20C and 20E, with transfer credit for MATH 20A-B', () => {
     const r = evaluate('applied-math', [['MATH 18'], ['MATH 20A', 'transfer'], ['MATH 20B', 'transfer'], ['MATH 31BH'], ['MATH 20D'], ['MATH 31CH']])
     expect(r['lower-calculus'].state).toBe('complete')

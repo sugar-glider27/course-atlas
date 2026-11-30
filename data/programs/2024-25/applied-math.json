@@ -363,7 +363,7 @@
         ]
       },
       "notes": [
-        "A course used for a core requirement may also count toward a depth sequence. For example, MATH 180A counts both for Probability or Statistical Methods and for the Probability sequence MATH 180A-B-C. The project owner confirmed this on 2026-11-30 for MATH 180A, and the same rule is applied to the other core courses (for example MATH 170A).",
+        "A course used for a core requirement may also count toward a depth sequence: for example MATH 180A for both Probability or Statistical Methods and the Probability sequence, or MATH 170A for both Linear Algebra and Numerical Methods. The project owner confirmed this for all core courses on 2026-11-30.",
         "Two different sequences still cannot share a course."
       ],
       "verification": "verified"
