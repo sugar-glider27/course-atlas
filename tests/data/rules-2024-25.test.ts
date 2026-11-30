@@ -61,6 +61,32 @@ describe('2024-25 Data Science (owner-confirmed readings)', () => {
   })
 })
 
+// Source: catalog.ucsd.edu/archive/2024-25/curric/BIOL-ug.html ("Minor in Biological Sciences").
+describe('2024-25 Biological Sciences minor', () => {
+  it('reads the lower division as BILD 3 with BILD 1 or BILD 10', () => {
+    expect(evaluate('biology-minor', [['BILD 1'], ['BILD 3']])['lower'].state).toBe('complete')
+    expect(evaluate('biology-minor', [['BILD 10'], ['BILD 3']])['lower'].state).toBe('complete')
+    expect(evaluate('biology-minor', [['BILD 1'], ['BILD 10']])['lower'].state).not.toBe('complete')
+    expect(evaluate('biology-minor', [])['lower'].remaining).toBe('Complete BILD 3 with BILD 1 or BILD 10.')
+  })
+
+  it('needs 20 upper-division units from the School of Biological Sciences', () => {
+    const four = [['BIMM 100'], ['BICD 100'], ['BIBC 100'], ['BIPN 100']] as [string][]
+    expect(evaluate('biology-minor', four)['upper'].state).not.toBe('complete')
+    expect(evaluate('biology-minor', [...four, ['BIMM 101']])['upper'].state).toBe('complete')
+  })
+
+  it('does not count BISP special studies automatically, but an approved petition can count one', () => {
+    const history = [['BIMM 100'], ['BICD 100'], ['BIBC 100'], ['BIPN 100'], ['BISP 199']] as [string][]
+    expect(evaluate('biology-minor', history)['upper'].state).not.toBe('complete')
+    const p = emptyProfile('personal', new Date('2026-11-30T12:00:00'))
+    p.attempts = history.map(([courseId], i) => ({ id: `a${i}`, courseId, termId: null, status: 'completed', grade: 'A', credit: 'ucsd', units: 4 }))
+    p.exceptions = [{ id: 'e1', kind: 'elective-petition', status: 'approved', courseId: 'BISP 199', requirementId: 'biology-minor/upper', description: 'One BISP 199 allowed by the catalog', recordedAt: '2026-11-30' }]
+    const r = evaluateProgram(program('biology-minor'), p, p.plans[0], byId, 'completed')
+    expect(r.requirements.find((x) => x.requirement.id === 'upper')!.state).toBe('complete')
+  })
+})
+
 describe('overlap policy', () => {
   it('limits minor overlap to two courses in total across both majors', () => {
     expect(programs.policies.majorMinor).toMatchObject({ maxSharedUpperCourses: 2, maxSharedUpperUnits: 8, scope: 'all-majors' })

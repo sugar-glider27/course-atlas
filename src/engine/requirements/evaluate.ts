@@ -428,7 +428,9 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     const open = rule.choose - started.length
     const others = rule.options.filter((o) => !started.some((d) => d.label === o.label)).map((o) => o.label)
     const parts = started.filter((d) => d.missing.length).map((d) => `${d.label} still needs ${d.missing.join(' and ')}`)
-    if (open > 0) parts.push(`${started.length ? `plus ${open === 1 ? 'one more' : open + ' more'}` : `choose ${open === 1 ? 'one' : open}`} of: ${others.join('; ')}`)
+    // When every remaining option is needed there is no choice to offer ("choose one of: X" with one X).
+    if (open > 0 && open >= others.length) parts.push(`${started.length ? 'plus ' : 'complete '}${others.join(' and ')}`)
+    else if (open > 0) parts.push(`${started.length ? `plus ${open === 1 ? 'one more' : open + ' more'}` : `choose ${open === 1 ? 'one' : open}`} of: ${others.join('; ')}`)
     return {
       ...base, allocated, counted, options: started.map((d) => d.label), state, have: Math.round(a.progress * rule.choose * 100) / 100, need: rule.choose, measure: 'options',
       remaining: a.complete ? 'Complete.' : `${parts.join('; ')}.`.replace(/^./, (ch) => ch.toUpperCase()),

@@ -19,11 +19,11 @@ yet. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestone status a
 
 | Area | What works |
 |---|---|
-| **Course Explorer** | Search all 1,418 published courses (every MATH, DSC and CSE course, plus courses that GE lists, programs, offerings and prerequisites refer to). URL-based filters cover department, level, units, quarter listing, availability, your history, wishlist, interest, eligibility, prerequisite data quality and a specific requirement. |
+| **Course Explorer** | Search all 1,551 published courses (every MATH, DSC and CSE course, plus courses that GE lists, programs, offerings and prerequisites refer to, including every upper-division course a program's department range allows). URL-based filters cover department, level, units, quarter listing, availability, your history, wishlist, interest, eligibility, prerequisite data quality and a specific requirement. |
 | **Course details** | A side panel opens from anywhere. It shows eligibility for a chosen quarter (completed, in progress, planned, missing and uncertain parts, plus the full condition tree), the remaining prerequisite path, what completing the course would actually unlock, restrictions and credit rules, tentative offerings with instructors, related courses, notes, source links and plan controls. |
 | **Discover** | For any quarter, three overlapping lists: **Required** (courses that could satisfy outstanding requirements, mandatory ones marked), **Want to take** (wishlist, interests, strategic prerequisites) and **Can take** (eligible now, expected after this quarter, or by your plan). Each course lists the reasons it appears. A program filter focuses on Seventh College GE. |
 | **My Plan** | **What if** exploration of majors and minors per plan (labeled hypothetical). A drag-and-drop board of quarters, summer sessions and an unscheduled tray, with a "Move to" menu as an alternative to dragging. Problems are split into definite errors, items to check and notes. It also shows unit totals against your preferred load, undo/redo, several plans (switch, rename, duplicate) with a side-by-side **comparison**, CSV export with formula-injection protection, and print styles. |
-| **Requirements** | Applied Mathematics, Data Science, the Finance minor, Seventh College and campus requirements, each evaluated three ways: completed only, plus this quarter, plus your plan. Courses are allocated exactly so each counts once within a program. Each requirement shows its allocated courses, what remains, the catalog wording and sources, and a **Find courses** link. Overlap checks cover double-major unique units, minor sharing, three-way use and incompatible combinations. |
+| **Requirements** | Applied Mathematics, Data Science, the Finance and Biological Sciences minors, Seventh College and campus requirements, each evaluated three ways: completed only, plus this quarter, plus your plan. Courses are allocated exactly so each counts once within a program. Each requirement shows its allocated courses, what remains, the catalog wording and sources, and a **Find courses** link. Overlap checks cover double-major unique units, minor sharing, three-way use and incompatible combinations. |
 | **My Courses** | History by quarter: quick add, pasted lists, CSV import with a per-row preview, custom, transfer and exam credit, honest unit totals, and approved or hoped-for **exceptions** (waivers, substitutions, equivalencies, petitions). |
 | **Wishlist & interests** | Saved courses and interest levels for topics and departments. These shape ranking; they never hide required courses. |
 | **Profile & Settings** | College, admission, quarters, programs with their **catalog year**, workload preference, light, dark or system theme, versioned JSON **backup export and previewed import**, automatic backups and a guarded reset. |
@@ -46,7 +46,7 @@ Open <http://127.0.0.1:5173/app/>. The documentation placeholder is at `/`. On f
 up your profile or choose **Explore the demo profile**.
 
 ```bash
-npm test            # 128 Vitest tests: engines, storage, data contract
+npm test            # 131 Vitest tests: engines, storage, data contract
 npm run test:py     # Python tests for the prerequisite parser
 npm run build       # strict typecheck and production build in dist/
 ```
@@ -72,7 +72,7 @@ validated, and published as static JSON in `public/data/v1/`. The app never cont
 | Courses, units, prerequisite text | 2026-27 catalog of record (84 department pages) | Prerequisites are parsed into logic automatically; ambiguous wording is marked *needs review*. Descriptions are linked, not copied. |
 | Offerings | Mathematics planned offerings, CSE tentative schedule, DSC course offerings | Tentative listings for Fall 2025 – Spring 2027. Other departments have no offering data, so their status is *unknown*. |
 | GE lists | Seventh College first-year degree requirements | Approved lists from the college's current website. |
-| Program rules | 2024-25 catalog of record (Applied Math, Data Science, Finance minor, Seventh, campus) and 2026-27 (earlier pass, all marked for review) | Encoded by hand with the catalog wording, sources and review flags. |
+| Program rules | 2024-25 catalog of record (Applied Math, Data Science, Finance and Biological Sciences minors, Seventh, campus) and 2026-27 (earlier pass, all marked for review) | Encoded by hand with the catalog wording, sources and review flags. |
 | Overlap rules | Registrar, catalog degree requirements, Seventh College catalog | See `data/programs/policies.json`. |
 
 **About the data** in the app shows current coverage, verification counts and sources.
@@ -92,6 +92,7 @@ npm run data:build     # merge reviews, validate, publish; refuses to publish in
 | Applied Mathematics BS (MA27) | 2024-25 (reviewed), 2026-27 (needs review) | All course requirements; GPA, residency and outside-course petitions are manual checks |
 | Data Science BS (DS25) | 2024-25 (reviewed; ambiguous phrases resolved with the owner), 2026-27 (needs review) | All course requirements; elective petitions are manual |
 | Finance minor (Rady) | 2024-25 | Core and electives; the lower-division unit limit is manual |
+| Biological Sciences minor | 2024-25 | BILD 3 with BILD 1 or 10, and 20 upper-division units from the School of Biological Sciences (needs review). The one allowed BISP special-studies course is counted only through a recorded petition; GPA and transfer limits are manual |
 | Cognitive Science minor, Computer Science minor | 2026-27 (needs review) | Partial |
 | Seventh College GE (first-year) | 2024-25 | Synthesis, five Alternatives areas, High-Impact; some prose rules are manual |
 | Campus requirements | 2024-25 | Unit totals and climate change education; writing, AHI, DEI, residency and GPA are manual |

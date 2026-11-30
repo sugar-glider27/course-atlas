@@ -174,7 +174,7 @@ function OverlapSection() {
       {report.upperByProgram.length > 1 && (
         <div className="overlap-grid">
           {report.upperByProgram.map((p) => (
-            <div key={p.programId} className="overlap-card"><strong>{p.name}</strong><span className="muted small">{p.courses.length} upper-division courses · {p.units} units</span></div>
+            <div key={p.programId} className="overlap-card"><strong>{p.name}</strong><span className="muted small">{p.courses.length} upper-division course{p.courses.length === 1 ? '' : 's'} · {p.units} units</span></div>
           ))}
         </div>
       )}

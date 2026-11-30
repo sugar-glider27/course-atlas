@@ -1875,22 +1875,23 @@
   "BENG 110": [
    "MAE 150"
   ],
-  "BENG 120": [
-   "BIMM 100"
-  ],
-  "BIBC 100": [
-   "CHEM 114C"
-  ],
-  "BIBC 103": [
-   "BIMM 100"
+  "BENG 184": [
+   "BIMM 185"
   ],
   "BIEB 100": [
+   "BIEB 121",
    "BIEB 143",
    "HDS 181",
    "MGT 153"
   ],
-  "BIPN 100R": [
-   "BIPN 102"
+  "BILD 1A": [
+   "BIEB 166"
+  ],
+  "BILD 2A": [
+   "BIEB 166"
+  ],
+  "BIMM 184": [
+   "BIMM 185"
   ],
   "CAT 1": [
    "CAT 2",
@@ -1910,11 +1911,13 @@
    "CENG 113",
    "NANO 110"
   ],
-  "CHEM 114A": [
-   "CHEM 109",
-   "CHEM 114C"
+  "CHEM 140A": [
+   "BIBC 100",
+   "BIBC 102"
   ],
   "CHEM 140B": [
+   "BIBC 100",
+   "BIBC 102",
    "CHEM 143C",
    "CHEM 145"
   ],
@@ -1935,12 +1938,15 @@
   ],
   "CHEM 40AH": [
    "BIMM 100",
+   "BIMM 100R",
    "CHEM 43A",
    "CHEM 43AM",
    "CHEM 151"
   ],
   "CHEM 40BH": [
    "BIMM 100",
+   "BIMM 100R",
+   "CHEM 114B",
    "CHEM 143C",
    "CHEM 145"
   ],

@@ -199,6 +199,12 @@ def load_programs(ge: dict, everything: dict) -> tuple[list[dict], set[str], lis
                 for rg in cs.get("ranges", []):
                     if not (isinstance(rg.get("min"), int) and isinstance(rg.get("max"), int) and rg["min"] <= rg["max"]):
                         errors.append(f"{where}: bad range {rg}")
+                        continue
+                    # Publish the courses a department range matches, so the app can find and evaluate them.
+                    # A wildcard range ("*", e.g. any 195-199 course) would publish hundreds of courses, so it doesn't.
+                    if rg.get("dept") != "*":
+                        referenced.update(cid for cid, c in everything.items() if c["department"] == rg["dept"]
+                                          and (m := re.match(r"\d+", cid.split()[1])) and rg["min"] <= int(m[0]) <= rg["max"])
             if rule["type"] == "choose" and rule.get("from", {}).get("courses") and rule["count"] > len(rule["from"]["courses"]) and not rule["from"].get("ranges"):
                 errors.append(f"{where}: asks for more courses than it lists")
     return programs, referenced, errors

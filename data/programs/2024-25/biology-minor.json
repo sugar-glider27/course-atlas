@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "id": "biology-minor",
+  "name": "Biological Sciences",
+  "type": "minor",
+  "catalogYear": "2024-25",
+  "coverage": "partial",
+  "summary": "The 2024-25 minor in Biological Sciences: BILD 3 with BILD 1 or BILD 10, then at least 20 upper-division units from the School of Biological Sciences (28 units in all). The upper-division GPA, the one special-studies course, transfer coursework and the no-biology-major rule are manual checks.",
+  "sources": {
+    "catalog": { "title": "School of Biological Sciences, 2024-25 Catalog of Record: Minor in Biological Sciences", "url": "https://catalog.ucsd.edu/archive/2024-25/curric/BIOL-ug.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-29" }
+  },
+  "defaults": { "minimumGrade": "C-", "letterGrade": true, "sourceIds": ["catalog"] },
+  "notes": [
+    "At least 28 units, of which at least 20 must be upper division. With BILD 3 and BILD 1 or 10 (4 units each), the 20 upper-division units complete the 28.",
+    "All courses need a letter grade of C– or better. AP credit and the BISP special-studies courses are the exceptions to the letter-grade rule.",
+    "At most two upper-division courses (8 units) may also count toward a major; CourseAtlas checks this in the overlap section."
+  ],
+  "requirements": [
+    { "id": "lower", "group": "Lower division", "label": "BILD 3 with BILD 1 or BILD 10", "text": "Lower-Division Requirements: BILD 1 and 3 or BILD 10 and 3",
+      "rule": { "type": "sequences", "choose": 1, "options": [
+        { "label": "BILD 3 with BILD 1 or BILD 10", "parts": [{ "all": ["BILD 3"] }, { "count": 1, "from": ["BILD 1", "BILD 10"] }] }
+      ] },
+      "verification": "verified",
+      "notes": ["Read as (BILD 1 and BILD 3) or (BILD 10 and BILD 3): both readings share BILD 3, so the wording is not ambiguous."] },
+    { "id": "upper", "group": "Upper division", "label": "20 upper-division biology units", "text": "Upper-Division Requirements: Any upper-division biology courses offered by the School of Biological Sciences at UC San Diego. … Students may use one of the following courses toward the minor: BISP 193, 195, 196, 197, or 199.",
+      "rule": { "type": "units", "units": 20, "from": {
+        "ranges": [
+          { "dept": "BIBC", "min": 100, "max": 199 }, { "dept": "BICD", "min": 100, "max": 199 },
+          { "dept": "BIEB", "min": 100, "max": 199 }, { "dept": "BIMM", "min": 100, "max": 199 },
+          { "dept": "BIPN", "min": 100, "max": 199 }, { "dept": "BISP", "min": 100, "max": 199 }
+        ],
+        "level": "upper",
+        "exclude": ["BISP 193", "BISP 195", "BISP 195P", "BISP 196", "BISP 197", "BISP 199"]
+      } },
+      "verification": "needs-review",
+      "notes": [
+        "\"Biology courses offered by the School of Biological Sciences\" is read as the school's undergraduate subject codes BIBC, BICD, BIEB, BIMM, BIPN and BISP. BIOM (School of Medicine) is not included.",
+        "Courses cross-listed with these, such as CSE 181 and BENG 181 (= BIMM 181), are counted as the biology course. Confirm with the School of Biological Sciences before relying on one.",
+        "One of BISP 193, 195, 196, 197 or 199 may count, but CourseAtlas cannot yet limit a requirement to one course from a list. To stay on the safe side these courses are not counted automatically. If you use one, record it under My Courses → Exceptions as an approved elective petition for this requirement (the catalog allows one). These courses may be taken Pass/No Pass, which CourseAtlas would still flag as missing a letter grade.",
+        "BISP 195P (the current catalog's number) is treated as BISP 195."
+      ] },
+    { "id": "review", "group": "Review", "label": "GPA, special studies, transfer and major limits", "text": "The minimum GPA requirement for the biology minor is 2.0 in the upper-division courses. Students may use one of the following courses toward the minor: BISP 193, 195, 196, 197, or 199. Students may apply one (1) upper-division transferable biology course from another institution, after obtaining approval from the UC San Diego School of Biological Sciences. Students may not minor and major in the School of Biological Sciences.",
+      "rule": { "type": "manual", "instructions": "Check a 2.0 GPA in the minor's upper-division courses, use at most one BISP 193/195/196/197/199 course and at most one approved transfer course, and make sure you are not also majoring in the School of Biological Sciences." } }
+  ]
+}
