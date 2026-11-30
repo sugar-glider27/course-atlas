@@ -90,7 +90,7 @@ npm run data:build     # merge reviews, validate, publish; refuses to publish in
 | Program | Catalog years | Coverage |
 |---|---|---|
 | Applied Mathematics BS (MA27) | 2024-25 (reviewed), 2026-27 (needs review) | All course requirements; GPA, residency and outside-course petitions are manual checks |
-| Data Science BS (DS25) | 2024-25 (reviewed, two ambiguous phrases flagged), 2026-27 (needs review) | All course requirements; elective petitions are manual |
+| Data Science BS (DS25) | 2024-25 (reviewed; ambiguous phrases resolved with the owner), 2026-27 (needs review) | All course requirements; elective petitions are manual |
 | Finance minor (Rady) | 2024-25 | Core and electives; the lower-division unit limit is manual |
 | Cognitive Science minor, Computer Science minor | 2026-27 (needs review) | Partial |
 | Seventh College GE (first-year) | 2024-25 | Synthesis, five Alternatives areas, High-Impact; some prose rules are manual |

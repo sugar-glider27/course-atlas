@@ -76,8 +76,12 @@ export const OverlapPolicies = z.object({
   schemaVersion: z.literal(1),
   sources: z.record(z.string(), z.object({ title: z.string(), url: z.string(), sourceType: z.string() }).passthrough()),
   doubleMajor: z.object({ uniqueUpperUnits: z.number(), text: z.string(), sourceIds: PolicySources }),
-  majorMinor: z.object({ maxSharedUpperCourses: z.number(), maxSharedUpperUnits: z.number(), text: z.string(), sourceIds: PolicySources }),
-  minorWithTwoMajors: z.object({ status: z.literal('requires-review'), text: z.string(), sourceIds: PolicySources }),
+  majorMinor: z.object({
+    maxSharedUpperCourses: z.number(), maxSharedUpperUnits: z.number(),
+    /** "all-majors": one limit across every major the student has; "per-major": a separate limit for each. */
+    scope: z.enum(['all-majors', 'per-major']),
+    text: z.string(), sourceIds: PolicySources, notes: z.string().optional(),
+  }),
   incompatible: z.array(z.object({ programs: z.tuple([z.string(), z.string()]), catalogYears: z.array(z.string()), text: z.string(), sourceIds: PolicySources })),
 })
 export type OverlapPolicies = z.infer<typeof OverlapPolicies>

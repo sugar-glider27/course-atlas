@@ -10,8 +10,7 @@ const cat = catalogOf(ids.map((id) => course(id)))
 const policies: OverlapPolicies = {
   schemaVersion: 1, sources: {},
   doubleMajor: { uniqueUpperUnits: 16, text: '', sourceIds: ['s'] },
-  majorMinor: { maxSharedUpperCourses: 2, maxSharedUpperUnits: 8, text: '', sourceIds: ['s'] },
-  minorWithTwoMajors: { status: 'requires-review', text: 'Review.', sourceIds: ['s'] },
+  majorMinor: { maxSharedUpperCourses: 2, maxSharedUpperUnits: 8, scope: 'per-major', text: '', sourceIds: ['s'] },
   incompatible: [{ programs: ['a', 'minor'], catalogYears: ['2026-27'], text: 'Not allowed.', sourceIds: ['s'] }],
 }
 const prog = (id: string, type: ProgramV2['type'], courses: string[], year = '2024-25'): ProgramV2 => ({
@@ -44,8 +43,22 @@ describe('overlap rules', () => {
     expect(r.checks.find((c) => c.id === 'unique-a-b')?.status).toBe('violation') // M 101–103: 12 units < 16
     expect(r.checks.find((c) => c.id === 'minor-minor-a')).toMatchObject({ status: 'violation', courses: ['M 101', 'M 102', 'M 103'] })
     expect(status(r, 'minor-minor-b')).toBe('ok')
-    expect(status(r, 'minor-two-majors-minor')).toBe('review')
   })
+  it('applies one minor limit across both majors when the policy says so', () => {
+    const a = prog('a', 'major', ['M 101', 'M 109'])
+    const b = prog('b', 'major', ['M 102', 'M 109'])
+    const minor = prog('minor', 'minor', ['M 101', 'M 102', 'M 110'])
+    const total = { ...policies, majorMinor: { ...policies.majorMinor, scope: 'all-majors' as const } }
+    // One shared course with each major: fine per major, but two in total is still within the limit of two.
+    const ok = analyzeOverlap([view(a), view(b), view(minor)], total, cat.byId, 'planned')
+    expect(ok.checks.find((c) => c.id === 'minor-minor-a-b')).toMatchObject({ status: 'ok', courses: ['M 101', 'M 102'] })
+    // A third shared course (with either major) exceeds the total limit even though each major alone shares at most two.
+    const wider = prog('minor', 'minor', ['M 101', 'M 102', 'M 109'])
+    const over = analyzeOverlap([view(a), view(b), view(wider)], total, cat.byId, 'planned')
+    expect(over.checks.find((c) => c.id === 'minor-minor-a-b')).toMatchObject({ status: 'violation', courses: ['M 101', 'M 102', 'M 109'] })
+    expect(status(analyzeOverlap([view(a), view(b), view(wider)], policies, cat.byId, 'planned'), 'minor-minor-a')).toBe('ok')
+  })
+
   it('applies incompatible combinations only for the catalog years that state them', () => {
     const a = prog('a', 'major', ['M 101'])
     expect(status(analyzeOverlap([view(a), view(prog('minor', 'minor', ['M 110'], '2026-27'))], policies, cat.byId, 'planned'), 'incompatible-a-minor')).toBe('violation')

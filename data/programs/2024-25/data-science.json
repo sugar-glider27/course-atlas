@@ -7,71 +7,526 @@
   "code": "DS25",
   "catalogYear": "2024-25",
   "coverage": "partial",
-  "summary": "All course requirements of the 2024-25 Data Science BS are encoded. The subject-domain elective petition is a manual check. Two phrases in the catalog are ambiguous and flagged for review.",
+  "summary": "All course requirements of the 2024-25 Data Science BS are encoded. The subject-domain elective petition is a manual check. The two ambiguous catalog phrases were resolved with the project owner.",
   "sources": {
-    "catalog": { "title": "Data Science, 2024-25 Catalog of Record", "url": "https://catalog.ucsd.edu/archive/2024-25/curric/DSC-ug.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-29" }
+    "catalog": {
+      "title": "Data Science, 2024-25 Catalog of Record",
+      "url": "https://catalog.ucsd.edu/archive/2024-25/curric/DSC-ug.html",
+      "sourceType": "catalog",
+      "catalogYear": "2024-25",
+      "retrievedAt": "2026-11-29"
+    }
   },
-  "defaults": { "minimumGrade": "C-", "letterGrade": true, "sourceIds": ["catalog"] },
+  "defaults": {
+    "minimumGrade": "C-",
+    "letterGrade": true,
+    "sourceIds": [
+      "catalog"
+    ]
+  },
   "notes": [
     "The major consists of 112 units: 52 lower-division and 60 upper-division.",
     "Lower-division courses must be taken for a letter grade with a C– or better. Upper-division courses need a letter grade unless offered P/NP only, and a C– or better.",
     "Remote “R” versions of DSC courses are accepted here as the same course. Confirm with HDSI if unsure."
   ],
   "requirements": [
-    { "id": "ld-cogs9", "group": "Lower division: data science", "label": "COGS 9", "text": "COGS 9", "rule": { "type": "choose", "count": 1, "from": { "courses": ["COGS 9"] } } },
-    { "id": "ld-dsc10", "group": "Lower division: data science", "label": "DSC 10", "text": "DSC 10", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 10", "DSC 10R"] } } },
-    { "id": "ld-dsc20", "group": "Lower division: data science", "label": "DSC 20", "text": "DSC 20", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 20", "DSC 20R"] } } },
-    { "id": "ld-dsc30", "group": "Lower division: data science", "label": "DSC 30", "text": "DSC 30", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 30", "DSC 30R"] } } },
-    { "id": "ld-dsc40a", "group": "Lower division: data science", "label": "DSC 40A", "text": "DSC 40A-B", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 40A", "DSC 40AR"] } } },
-    { "id": "ld-dsc40b", "group": "Lower division: data science", "label": "DSC 40B", "text": "DSC 40A-B", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 40B", "DSC 40BR"] } } },
-    { "id": "ld-dsc80", "group": "Lower division: data science", "label": "DSC 80", "text": "DSC 80", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 80", "DSC 80R"] } } },
-    { "id": "ld-linear", "group": "Lower division: mathematics", "label": "Linear algebra", "text": "MATH 18 or MATH 31AH", "rule": { "type": "choose", "count": 1, "from": { "courses": ["MATH 18", "MATH 31AH"] } } },
-    { "id": "ld-calc-a", "group": "Lower division: mathematics", "label": "Calculus I", "text": "MATH 20A-B-C or MATH 31BH", "rule": { "type": "choose", "count": 1, "from": { "courses": ["MATH 20A"] } } },
-    { "id": "ld-calc-b", "group": "Lower division: mathematics", "label": "Calculus II", "text": "MATH 20A-B-C or MATH 31BH", "rule": { "type": "choose", "count": 1, "from": { "courses": ["MATH 20B"] } } },
     {
-      "id": "ld-calc-c", "group": "Lower division: mathematics", "label": "Multivariable calculus", "text": "MATH 20A-B-C or MATH 31BH",
-      "rule": { "type": "choose", "count": 1, "from": { "courses": ["MATH 20C", "MATH 31BH"] } },
-      "notes": ["The catalog does not say whether MATH 31BH replaces only MATH 20C or all of MATH 20A-B-C. Here it replaces MATH 20C (sixteen units total). Confirm with HDSI."],
-      "verification": "needs-review"
+      "id": "ld-cogs9",
+      "group": "Lower division: data science",
+      "label": "COGS 9",
+      "text": "COGS 9",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "COGS 9"
+          ]
+        }
+      }
     },
     {
-      "id": "ld-domain", "group": "Lower division: subject domain", "label": "Two-course subject domain sequence",
+      "id": "ld-dsc10",
+      "group": "Lower division: data science",
+      "label": "DSC 10",
+      "text": "DSC 10",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 10",
+            "DSC 10R"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-dsc20",
+      "group": "Lower division: data science",
+      "label": "DSC 20",
+      "text": "DSC 20",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 20",
+            "DSC 20R"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-dsc30",
+      "group": "Lower division: data science",
+      "label": "DSC 30",
+      "text": "DSC 30",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 30",
+            "DSC 30R"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-dsc40a",
+      "group": "Lower division: data science",
+      "label": "DSC 40A",
+      "text": "DSC 40A-B",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 40A",
+            "DSC 40AR"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-dsc40b",
+      "group": "Lower division: data science",
+      "label": "DSC 40B",
+      "text": "DSC 40A-B",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 40B",
+            "DSC 40BR"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-dsc80",
+      "group": "Lower division: data science",
+      "label": "DSC 80",
+      "text": "DSC 80",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 80",
+            "DSC 80R"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-linear",
+      "group": "Lower division: mathematics",
+      "label": "Linear algebra",
+      "text": "MATH 18 or MATH 31AH",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "MATH 18",
+            "MATH 31AH"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-calc-a",
+      "group": "Lower division: mathematics",
+      "label": "Calculus I",
+      "text": "MATH 20A-B-C or MATH 31BH",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "MATH 20A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-calc-b",
+      "group": "Lower division: mathematics",
+      "label": "Calculus II",
+      "text": "MATH 20A-B-C or MATH 31BH",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "MATH 20B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ld-calc-c",
+      "group": "Lower division: mathematics",
+      "label": "Multivariable calculus",
+      "text": "MATH 20A-B-C or MATH 31BH",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "MATH 20C",
+            "MATH 31BH"
+          ]
+        }
+      },
+      "notes": [
+        "MATH 31BH is accepted in place of MATH 20C (the Mathematics catalog says MATH 31BH covers the material of MATH 20C). The project owner confirmed this reading on 2026-11-30."
+      ],
+      "verification": "verified"
+    },
+    {
+      "id": "ld-domain",
+      "group": "Lower division: subject domain",
+      "label": "Two-course subject domain sequence",
       "text": "Business Analytics and Econometrics: ECON 1 and ECON 3; Machine Learning and Artificial Intelligence: COGS 14A-B; Science: BILD 1 and BILD 3; Social Sciences: (POLI 5 or POLI 5D and POLI 30 or POLI 30D or ECON 5) or (SOCI 60 and USP 4)",
-      "rule": { "type": "sequences", "choose": 1, "options": [
-        { "label": "Business Analytics and Econometrics", "parts": [{ "all": ["ECON 1", "ECON 3"] }] },
-        { "label": "Machine Learning and Artificial Intelligence", "parts": [{ "all": ["COGS 14A", "COGS 14B"] }] },
-        { "label": "Science", "parts": [{ "all": ["BILD 1", "BILD 3"] }] },
-        { "label": "Social Sciences: POLI", "parts": [{ "count": 1, "from": ["POLI 5", "POLI 5D"] }, { "count": 1, "from": ["POLI 30", "POLI 30D", "ECON 5"] }] },
-        { "label": "Social Sciences: SOCI and USP", "parts": [{ "all": ["SOCI 60", "USP 4"] }] }
-      ] },
-      "notes": ["The Social Sciences option is read as (POLI 5 or 5D) and (POLI 30, 30D or ECON 5). The catalog sentence has no parentheses inside, so confirm with HDSI."],
-      "verification": "needs-review"
+      "rule": {
+        "type": "sequences",
+        "choose": 1,
+        "options": [
+          {
+            "label": "Business Analytics and Econometrics",
+            "parts": [
+              {
+                "all": [
+                  "ECON 1",
+                  "ECON 3"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Machine Learning and Artificial Intelligence",
+            "parts": [
+              {
+                "all": [
+                  "COGS 14A",
+                  "COGS 14B"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Science",
+            "parts": [
+              {
+                "all": [
+                  "BILD 1",
+                  "BILD 3"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Social Sciences: (POLI 5, POLI 5D or ECON 5) and POLI 30",
+            "parts": [
+              {
+                "count": 1,
+                "from": [
+                  "POLI 5",
+                  "POLI 5D",
+                  "ECON 5"
+                ]
+              },
+              {
+                "count": 1,
+                "from": [
+                  "POLI 30",
+                  "POLI 30D"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Social Sciences: SOCI and USP",
+            "parts": [
+              {
+                "all": [
+                  "SOCI 60",
+                  "USP 4"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "The Social Sciences option is read as one of POLI 5, POLI 5D or ECON 5, together with POLI 30 (or its D version, which the catalog also lists). The catalog sentence has no inner parentheses; the project owner confirmed this grouping on 2026-11-30."
+      ],
+      "verification": "verified"
     },
-    { "id": "ud-statistics", "group": "Upper-division core", "label": "Statistics", "text": "ECON 120A or MATH 183 or MATH 181A", "rule": { "type": "choose", "count": 1, "from": { "courses": ["ECON 120A", "MATH 183", "MATH 181A"] } } },
-    { "id": "ud-189", "group": "Upper-division core", "label": "Exploratory data analysis and inference", "text": "MATH 189", "rule": { "type": "choose", "count": 1, "from": { "courses": ["MATH 189"] } } },
-    { "id": "ud-100", "group": "Upper-division core", "label": "Data management", "text": "DSC 100", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 100"] } } },
-    { "id": "ud-102", "group": "Upper-division core", "label": "Systems for scalable analytics", "text": "DSC 102", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 102"] } } },
-    { "id": "ud-106", "group": "Upper-division core", "label": "Data visualization", "text": "DSC 106", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 106"] } } },
-    { "id": "ud-ml1", "group": "Upper-division core", "label": "Probabilistic modeling", "text": "DSC 140A or CSE 150A", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 140A", "CSE 150A"] } } },
-    { "id": "ud-ml2", "group": "Upper-division core", "label": "Machine learning", "text": "CSE 151A or DSC 140B", "rule": { "type": "choose", "count": 1, "from": { "courses": ["CSE 151A", "DSC 140B"] } } },
-    { "id": "ud-mining", "group": "Upper-division core", "label": "Data mining", "text": "DSC 148 or CSE 158", "rule": { "type": "choose", "count": 1, "from": { "courses": ["DSC 148", "CSE 158"] } } },
-    { "id": "ud-capstone", "group": "Senior project", "label": "Senior project", "text": "Senior Project (eight units): DSC 180A-B", "rule": { "type": "choose", "count": 2, "from": { "courses": ["DSC 180A", "DSC 180B"] } } },
     {
-      "id": "ud-electives", "group": "Electives", "label": "Twenty units of electives",
+      "id": "ud-statistics",
+      "group": "Upper-division core",
+      "label": "Statistics",
+      "text": "ECON 120A or MATH 183 or MATH 181A",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "ECON 120A",
+            "MATH 183",
+            "MATH 181A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-189",
+      "group": "Upper-division core",
+      "label": "Exploratory data analysis and inference",
+      "text": "MATH 189",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "MATH 189"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-100",
+      "group": "Upper-division core",
+      "label": "Data management",
+      "text": "DSC 100",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 100"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-102",
+      "group": "Upper-division core",
+      "label": "Systems for scalable analytics",
+      "text": "DSC 102",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 102"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-106",
+      "group": "Upper-division core",
+      "label": "Data visualization",
+      "text": "DSC 106",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 106"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-ml1",
+      "group": "Upper-division core",
+      "label": "Probabilistic modeling",
+      "text": "DSC 140A or CSE 150A",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 140A",
+            "CSE 150A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-ml2",
+      "group": "Upper-division core",
+      "label": "Machine learning",
+      "text": "CSE 151A or DSC 140B",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "CSE 151A",
+            "DSC 140B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-mining",
+      "group": "Upper-division core",
+      "label": "Data mining",
+      "text": "DSC 148 or CSE 158",
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "DSC 148",
+            "CSE 158"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-capstone",
+      "group": "Senior project",
+      "label": "Senior project",
+      "text": "Senior Project (eight units): DSC 180A-B",
+      "rule": {
+        "type": "choose",
+        "count": 2,
+        "from": {
+          "courses": [
+            "DSC 180A",
+            "DSC 180B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ud-electives",
+      "group": "Electives",
+      "label": "Twenty units of electives",
       "text": "Electives (twenty units): Any upper-division data science course not used to fulfill other requirements with the exception of DSC 197, 198, and 199. Any of the following: BICD 100 and BIEB 174; COGS 108, 109, 118C-D, 120, 121, 180, 181, and 189; COMM 106I, CSE 106, 151B, 152A, 152B, 156, 166, 170, and 180; ECON 120B-C; ESYS 103; LIGN 167; MAE 124; MATH 152, 173A-B, 180A-B-C, 181A-B-C-D-E-F, and 194; MGT 103 and 153; PHIL 174; POLI 117, 170A, 171, 172, and 173; PSYC 106; SIO 109 and 132; SOCI 102, 103M, 108, 109, 109M, 136, 165, and 171; USP 122, 125, 138, 153, 172, 175, and 180. Students may petition to satisfy up to eight elective units using upper-division courses in their subject domain.",
-      "rule": { "type": "units", "units": 20, "from": {
-        "ranges": [{ "dept": "DSC", "min": 100, "max": 199 }],
-        "courses": ["BICD 100", "BIEB 174", "COGS 108", "COGS 109", "COGS 118C", "COGS 118D", "COGS 120", "COGS 121", "COGS 180", "COGS 181", "COGS 189",
-          "COMM 106I", "CSE 106", "CSE 151B", "CSE 152A", "CSE 152B", "CSE 156", "CSE 166", "CSE 170", "CSE 180", "ECON 120B", "ECON 120C", "ESYS 103", "LIGN 167", "MAE 124",
-          "MATH 152", "MATH 173A", "MATH 173B", "MATH 180A", "MATH 180B", "MATH 180C", "MATH 181A", "MATH 181B", "MATH 181C", "MATH 181D", "MATH 181E", "MATH 181F", "MATH 194",
-          "MGT 103", "MGT 153", "PHIL 174", "POLI 117", "POLI 170A", "POLI 171", "POLI 172", "POLI 173", "PSYC 106", "SIO 109", "SIO 132",
-          "SOCI 102", "SOCI 103M", "SOCI 108", "SOCI 109", "SOCI 109M", "SOCI 136", "SOCI 165", "SOCI 171", "USP 122", "USP 125", "USP 138", "USP 153", "USP 172", "USP 175", "USP 180"],
-        "exclude": ["DSC 197", "DSC 198", "DSC 199"] } }
+      "rule": {
+        "type": "units",
+        "units": 20,
+        "from": {
+          "ranges": [
+            {
+              "dept": "DSC",
+              "min": 100,
+              "max": 199
+            }
+          ],
+          "courses": [
+            "BICD 100",
+            "BIEB 174",
+            "COGS 108",
+            "COGS 109",
+            "COGS 118C",
+            "COGS 118D",
+            "COGS 120",
+            "COGS 121",
+            "COGS 180",
+            "COGS 181",
+            "COGS 189",
+            "COMM 106I",
+            "CSE 106",
+            "CSE 151B",
+            "CSE 152A",
+            "CSE 152B",
+            "CSE 156",
+            "CSE 166",
+            "CSE 170",
+            "CSE 180",
+            "ECON 120B",
+            "ECON 120C",
+            "ESYS 103",
+            "LIGN 167",
+            "MAE 124",
+            "MATH 152",
+            "MATH 173A",
+            "MATH 173B",
+            "MATH 180A",
+            "MATH 180B",
+            "MATH 180C",
+            "MATH 181A",
+            "MATH 181B",
+            "MATH 181C",
+            "MATH 181D",
+            "MATH 181E",
+            "MATH 181F",
+            "MATH 194",
+            "MGT 103",
+            "MGT 153",
+            "PHIL 174",
+            "POLI 117",
+            "POLI 170A",
+            "POLI 171",
+            "POLI 172",
+            "POLI 173",
+            "PSYC 106",
+            "SIO 109",
+            "SIO 132",
+            "SOCI 102",
+            "SOCI 103M",
+            "SOCI 108",
+            "SOCI 109",
+            "SOCI 109M",
+            "SOCI 136",
+            "SOCI 165",
+            "SOCI 171",
+            "USP 122",
+            "USP 125",
+            "USP 138",
+            "USP 153",
+            "USP 172",
+            "USP 175",
+            "USP 180"
+          ],
+          "exclude": [
+            "DSC 197",
+            "DSC 198",
+            "DSC 199"
+          ]
+        }
+      }
     },
     {
-      "id": "review", "group": "Department review", "label": "Petitions and grading",
+      "id": "review",
+      "group": "Department review",
+      "label": "Petitions and grading",
       "text": "Students may petition to satisfy up to eight elective units using upper-division courses not on the list but in their subject domain. All courses must be taken for a letter grade unless offered P/NP only; a minimum grade of C– is required.",
-      "rule": { "type": "manual", "instructions": "Record approved elective petitions as exceptions. Check grading options in your degree audit." }
+      "rule": {
+        "type": "manual",
+        "instructions": "Record approved elective petitions as exceptions. Check grading options in your degree audit."
+      }
     }
   ]
 }

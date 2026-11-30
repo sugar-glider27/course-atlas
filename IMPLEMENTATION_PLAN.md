@@ -36,16 +36,20 @@ milestone's details are under §6 "M… status".
 7. **Quality pass (M8).** A Playwright end-to-end run of the acceptance scenario (PROJECT_SPEC §38), keyboard
    dragging, the mobile layout, print output, an accessibility review in both themes, and screenshots.
 
-**Open questions for the owner:**
-- Which catalog year does the official audit use for AM and for DS (the app assumes 2024-25)?
-- Data Science 2024-25: does MATH 31BH replace only MATH 20C, or all of MATH 20A-B-C? How do the
-  parentheses group in the Social Sciences domain sequence?
-- Applied Math: may a course used for a core requirement (for example MATH 180A) also count toward a depth
-  sequence? The app currently says no.
-- Minor overlap with two majors: is the two-course limit per major or across both? Sources differ, so the
-  app flags these cases for review.
-- Is the untracked `public/images/campus-atlas.webp` (unknown provenance) wanted? It is not committed.
+**Owner answers (2026-11-30), now encoded and pinned by tests in `tests/data/rules-2024-25.test.ts`:**
+- The audit uses the **2024-25** catalog for both majors (the app's default).
+- MATH 31BH = MATH 20C and MATH 31CH = MATH 20E (also stated in the Mathematics catalog). AM's lower division
+  accepts mixed regular and honors paths. The owner has transfer (pre-college) credit for MATH 20A-B, which is
+  recorded in My Courses as transfer credit for those courses.
+- DS Social Sciences domain = (POLI 5, POLI 5D or ECON 5) **and** POLI 30 (POLI 30D also accepted, as the catalog lists it).
+- AM: a core course may also count toward a depth sequence (for example MATH 180A). Applied to all core courses.
+- A minor may overlap with the majors by at most **two courses in total across both majors** (also the
+  Registrar's reading). The policy has `scope: "all-majors"`.
+- `public/images/campus-atlas.webp` is an engraving-style illustration of Geisel Library of unknown origin.
+  It stays uncommitted unless the owner confirms it may be used.
 
+**Still open:** whether other AM core courses besides MATH 180A (for example MATH 170A) may double-count
+toward a sequence. The app assumes yes, as for MATH 180A.
 ---
 
 ## 0. Guiding strategy: personal first, generic engine

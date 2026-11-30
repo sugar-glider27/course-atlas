@@ -9,9 +9,21 @@
   "coverage": "partial",
   "summary": "All course requirements of the 2024-25 Applied Mathematics BS are encoded. The outside-department petition, residency limit and upper-division GPA are listed as manual checks.",
   "sources": {
-    "catalog": { "title": "Mathematics, 2024-25 Catalog of Record: Major in Applied Mathematics (MA27)", "url": "https://catalog.ucsd.edu/archive/2024-25/curric/MATH-ug.html", "sourceType": "catalog", "catalogYear": "2024-25", "retrievedAt": "2026-11-29" }
+    "catalog": {
+      "title": "Mathematics, 2024-25 Catalog of Record: Major in Applied Mathematics (MA27)",
+      "url": "https://catalog.ucsd.edu/archive/2024-25/curric/MATH-ug.html",
+      "sourceType": "catalog",
+      "catalogYear": "2024-25",
+      "retrievedAt": "2026-11-29"
+    }
   },
-  "defaults": { "minimumGrade": "C-", "letterGrade": true, "sourceIds": ["catalog"] },
+  "defaults": {
+    "minimumGrade": "C-",
+    "letterGrade": true,
+    "sourceIds": [
+      "catalog"
+    ]
+  },
   "notes": [
     "All courses used for a mathematics major need a letter grade and a grade of C– or better.",
     "A minimum 2.0 GPA in the upper-division courses used for the major is required.",
@@ -19,74 +31,375 @@
   ],
   "requirements": [
     {
-      "id": "lower-calculus", "group": "Lower division", "label": "Calculus and linear algebra",
+      "id": "lower-calculus",
+      "group": "Lower division",
+      "label": "Calculus and linear algebra",
       "text": "One of the following sequences: Linear Algebra and Calculus: MATH 18 and 20A-B-C-D-E; Honors Calculus: MATH 31AH-BH-CH, MATH 20D",
-      "rule": { "type": "sequences", "choose": 1, "options": [
-        { "label": "Linear Algebra and Calculus", "parts": [{ "all": ["MATH 18", "MATH 20A", "MATH 20B", "MATH 20C", "MATH 20D", "MATH 20E"] }] },
-        { "label": "Honors Calculus", "parts": [{ "all": ["MATH 31AH", "MATH 31BH", "MATH 31CH", "MATH 20D"] }] }
-      ] }
+      "rule": {
+        "type": "sequences",
+        "choose": 1,
+        "options": [
+          {
+            "label": "Linear Algebra and Calculus (honors MATH 31AH, 31BH, 31CH accepted for MATH 18, 20C, 20E)",
+            "parts": [
+              {
+                "count": 1,
+                "from": [
+                  "MATH 18",
+                  "MATH 31AH"
+                ]
+              },
+              {
+                "all": [
+                  "MATH 20A",
+                  "MATH 20B"
+                ]
+              },
+              {
+                "count": 1,
+                "from": [
+                  "MATH 20C",
+                  "MATH 31BH"
+                ]
+              },
+              {
+                "all": [
+                  "MATH 20D"
+                ]
+              },
+              {
+                "count": 1,
+                "from": [
+                  "MATH 20E",
+                  "MATH 31CH"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Honors Calculus",
+            "parts": [
+              {
+                "all": [
+                  "MATH 31AH",
+                  "MATH 31BH",
+                  "MATH 31CH",
+                  "MATH 20D"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "The 2024-25 Mathematics catalog says MATH 31AH-BH-CH “cover the material in MATH 18, 20C, and 20E respectively”, so each honors course is accepted in place of its regular counterpart. The project owner confirmed this reading on 2026-11-30.",
+        "Transfer or pre-college credit for MATH 20A or 20B counts when it is recorded as transfer credit for that course in My Courses."
+      ]
     },
     {
-      "id": "lower-programming", "group": "Lower division", "label": "Programming",
+      "id": "lower-programming",
+      "group": "Lower division",
+      "label": "Programming",
       "text": "Programming (one of the following): CSE 8A-B; CSE 11; ECE 15",
-      "rule": { "type": "sequences", "choose": 1, "options": [
-        { "label": "CSE 8A-B", "parts": [{ "all": ["CSE 8A", "CSE 8B"] }] },
-        { "label": "CSE 11", "parts": [{ "all": ["CSE 11"] }] },
-        { "label": "ECE 15", "parts": [{ "all": ["ECE 15"] }] }
-      ] },
-      "notes": ["CSE 8B is listed in the 2024-25 catalog but is not in the 2026-27 catalog of record."]
+      "rule": {
+        "type": "sequences",
+        "choose": 1,
+        "options": [
+          {
+            "label": "CSE 8A-B",
+            "parts": [
+              {
+                "all": [
+                  "CSE 8A",
+                  "CSE 8B"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "CSE 11",
+            "parts": [
+              {
+                "all": [
+                  "CSE 11"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "ECE 15",
+            "parts": [
+              {
+                "all": [
+                  "ECE 15"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": [
+        "CSE 8B is listed in the 2024-25 catalog but is not in the 2026-27 catalog of record."
+      ]
     },
     {
-      "id": "upper-reasoning", "group": "Upper-division core", "label": "Mathematical Reasoning",
+      "id": "upper-reasoning",
+      "group": "Upper-division core",
+      "label": "Mathematical Reasoning",
       "text": "Mathematical Reasoning: MATH 109 (Note: Students completing MATH 31AH-BH-CH may substitute a four-unit upper-division mathematics elective for MATH 109.)",
-      "rule": { "type": "sequences", "choose": 1, "options": [
-        { "label": "MATH 109", "parts": [{ "all": ["MATH 109"] }] },
-        { "label": "Completed MATH 31AH-BH-CH (an extra upper-division elective replaces MATH 109)", "shared": true, "parts": [{ "all": ["MATH 31AH", "MATH 31BH", "MATH 31CH"] }] }
-      ] }
+      "rule": {
+        "type": "sequences",
+        "choose": 1,
+        "options": [
+          {
+            "label": "MATH 109",
+            "parts": [
+              {
+                "all": [
+                  "MATH 109"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Completed MATH 31AH-BH-CH (an extra upper-division elective replaces MATH 109)",
+            "shared": true,
+            "parts": [
+              {
+                "all": [
+                  "MATH 31AH",
+                  "MATH 31BH",
+                  "MATH 31CH"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "upper-linear", "group": "Upper-division core", "label": "Linear Algebra",
+      "id": "upper-linear",
+      "group": "Upper-division core",
+      "label": "Linear Algebra",
       "text": "Linear Algebra: MATH 102 or MATH 170A",
-      "rule": { "type": "choose", "count": 1, "from": { "courses": ["MATH 102", "MATH 170A"] } }
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "MATH 102",
+            "MATH 170A"
+          ]
+        }
+      }
     },
     {
-      "id": "upper-analysis", "group": "Upper-division core", "label": "Analysis",
+      "id": "upper-analysis",
+      "group": "Upper-division core",
+      "label": "Analysis",
       "text": "Analysis: MATH 140A-B or MATH 142A-B",
-      "rule": { "type": "sequences", "choose": 1, "options": [
-        { "label": "MATH 140A-B", "parts": [{ "all": ["MATH 140A", "MATH 140B"] }] },
-        { "label": "MATH 142A-B", "parts": [{ "all": ["MATH 142A", "MATH 142B"] }] }
-      ] }
+      "rule": {
+        "type": "sequences",
+        "choose": 1,
+        "options": [
+          {
+            "label": "MATH 140A-B",
+            "parts": [
+              {
+                "all": [
+                  "MATH 140A",
+                  "MATH 140B"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "MATH 142A-B",
+            "parts": [
+              {
+                "all": [
+                  "MATH 142A",
+                  "MATH 142B"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
-      "id": "upper-probability", "group": "Upper-division core", "label": "Probability or Statistical Methods",
+      "id": "upper-probability",
+      "group": "Upper-division core",
+      "label": "Probability or Statistical Methods",
       "text": "Probability or Statistical Methods: MATH 180A or MATH 183 (duplication of credit exists between MATH 180A/183 and ECON 120A)",
-      "rule": { "type": "choose", "count": 1, "from": { "courses": ["MATH 180A", "MATH 183"] } }
+      "rule": {
+        "type": "choose",
+        "count": 1,
+        "from": {
+          "courses": [
+            "MATH 180A",
+            "MATH 183"
+          ]
+        }
+      }
     },
     {
-      "id": "upper-sequences", "group": "Depth sequences", "label": "Two of the following sequences",
+      "id": "upper-sequences",
+      "group": "Depth sequences",
+      "label": "Two of the following sequences",
       "text": "Two of the following sequences: Combinatorics: MATH 154 or 158, and MATH 184 or 188; Differential Equations: MATH 110 and MATH 130; Numerical Methods: any three from MATH 170A-B-C, 175, 179; Optimization: MATH 171A-B; Probability: MATH 180A-B-C; Statistics: MATH 181A-B, or any two from MATH 181D, 181F, 185, or 189",
-      "rule": { "type": "sequences", "choose": 2, "distinctAreas": true, "options": [
-        { "area": "combinatorics", "label": "Combinatorics", "parts": [{ "count": 1, "from": ["MATH 154", "MATH 158"] }, { "count": 1, "from": ["MATH 184", "MATH 188"] }] },
-        { "area": "differential-equations", "label": "Differential Equations", "parts": [{ "all": ["MATH 110", "MATH 130"] }] },
-        { "area": "numerical", "label": "Numerical Methods", "parts": [{ "count": 3, "from": ["MATH 170A", "MATH 170B", "MATH 170C", "MATH 175", "MATH 179"] }] },
-        { "area": "optimization", "label": "Optimization", "parts": [{ "all": ["MATH 171A", "MATH 171B"] }] },
-        { "area": "probability", "label": "Probability", "parts": [{ "all": ["MATH 180A", "MATH 180B", "MATH 180C"] }] },
-        { "area": "statistics", "label": "Statistics: MATH 181A-B", "parts": [{ "all": ["MATH 181A", "MATH 181B"] }] },
-        { "area": "statistics", "label": "Statistics: two of MATH 181D, 181F, 185, 189", "parts": [{ "count": 2, "from": ["MATH 181D", "MATH 181F", "MATH 185", "MATH 189"] }] }
-      ] },
-      "notes": ["A course used in a core requirement (for example MATH 180A or MATH 170A) is counted only once within the major here. Ask the department whether it may also count toward a sequence."],
-      "verification": "needs-review"
+      "rule": {
+        "type": "sequences",
+        "choose": 2,
+        "distinctAreas": true,
+        "options": [
+          {
+            "area": "combinatorics",
+            "label": "Combinatorics",
+            "parts": [
+              {
+                "count": 1,
+                "from": [
+                  "MATH 154",
+                  "MATH 158"
+                ]
+              },
+              {
+                "count": 1,
+                "from": [
+                  "MATH 184",
+                  "MATH 188"
+                ]
+              }
+            ],
+            "shared": true
+          },
+          {
+            "area": "differential-equations",
+            "label": "Differential Equations",
+            "parts": [
+              {
+                "all": [
+                  "MATH 110",
+                  "MATH 130"
+                ]
+              }
+            ],
+            "shared": true
+          },
+          {
+            "area": "numerical",
+            "label": "Numerical Methods",
+            "parts": [
+              {
+                "count": 3,
+                "from": [
+                  "MATH 170A",
+                  "MATH 170B",
+                  "MATH 170C",
+                  "MATH 175",
+                  "MATH 179"
+                ]
+              }
+            ],
+            "shared": true
+          },
+          {
+            "area": "optimization",
+            "label": "Optimization",
+            "parts": [
+              {
+                "all": [
+                  "MATH 171A",
+                  "MATH 171B"
+                ]
+              }
+            ],
+            "shared": true
+          },
+          {
+            "area": "probability",
+            "label": "Probability",
+            "parts": [
+              {
+                "all": [
+                  "MATH 180A",
+                  "MATH 180B",
+                  "MATH 180C"
+                ]
+              }
+            ],
+            "shared": true
+          },
+          {
+            "area": "statistics",
+            "label": "Statistics: MATH 181A-B",
+            "parts": [
+              {
+                "all": [
+                  "MATH 181A",
+                  "MATH 181B"
+                ]
+              }
+            ],
+            "shared": true
+          },
+          {
+            "area": "statistics",
+            "label": "Statistics: two of MATH 181D, 181F, 185, 189",
+            "parts": [
+              {
+                "count": 2,
+                "from": [
+                  "MATH 181D",
+                  "MATH 181F",
+                  "MATH 185",
+                  "MATH 189"
+                ]
+              }
+            ],
+            "shared": true
+          }
+        ]
+      },
+      "notes": [
+        "A course used for a core requirement may also count toward a depth sequence. For example, MATH 180A counts both for Probability or Statistical Methods and for the Probability sequence MATH 180A-B-C. The project owner confirmed this on 2026-11-30 for MATH 180A, and the same rule is applied to the other core courses (for example MATH 170A).",
+        "Two different sequences still cannot share a course."
+      ],
+      "verification": "verified"
     },
     {
-      "id": "upper-total", "group": "Upper-division total", "label": "Thirteen upper-division courses (52 units)",
+      "id": "upper-total",
+      "group": "Upper-division total",
+      "label": "Thirteen upper-division courses (52 units)",
       "text": "Upper-division electives to complete at least thirteen four-unit courses (totaling fifty-two units), chosen from any mathematics course numbered between 100 and 194 (including those taken from the requirements listed above), except: up to three upper-division courses may be taken from outside the department in an approved applied mathematical area by petition; MAE 107, ECON 120A-B-C, and MATH 195-199 cannot be counted.",
-      "rule": { "type": "aggregate", "count": 13, "units": 52, "from": { "ranges": [{ "dept": "MATH", "min": 100, "max": 194 }] } },
-      "notes": ["Counts every MATH 100–194 course, including those used above. Outside courses approved by petition must be added as approved exceptions."]
+      "rule": {
+        "type": "aggregate",
+        "count": 13,
+        "units": 52,
+        "from": {
+          "ranges": [
+            {
+              "dept": "MATH",
+              "min": 100,
+              "max": 194
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Counts every MATH 100–194 course, including those used above. Outside courses approved by petition must be added as approved exceptions."
+      ]
     },
     {
-      "id": "review", "group": "Department review", "label": "Grades, GPA and residency",
+      "id": "review",
+      "group": "Department review",
+      "label": "Grades, GPA and residency",
       "text": "Minimum 2.0 GPA in upper-division major courses; C– or better and a letter grade in every major course; no more than three upper-division courses taken outside UC San Diego.",
-      "rule": { "type": "manual", "instructions": "Check your upper-division major GPA and outside-course count in your degree audit." }
+      "rule": {
+        "type": "manual",
+        "instructions": "Check your upper-division major GPA and outside-course count in your degree audit."
+      }
     }
   ]
 }

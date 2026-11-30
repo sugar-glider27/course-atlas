@@ -20,8 +20,8 @@ export function ComparePlans() {
   }), [profile, index, programs, metadata])
   const programKeys = [...new Map(metrics.flatMap((m) => m.programs.map((p) => [`${p.programId}|${p.catalogYear}`, p] as const))).values()]
 
-  const row = (label: ReactNode, cell: (m: PlanMetrics) => ReactNode, hint?: string) => (
-    <tr>
+  const row = (label: ReactNode, cell: (m: PlanMetrics) => ReactNode, hint?: string, key?: string) => (
+    <tr key={key}>
       <th scope="row">{label}{hint && <span className="hint block">{hint}</span>}</th>
       {metrics.map((m) => <td key={m.planId} className={m.planId === profile.activePlanId ? 'is-active' : undefined}>{cell(m)}</td>)}
     </tr>
@@ -64,6 +64,7 @@ export function ComparePlans() {
                   </span>
                 )
               },
+              undefined, `${pk.programId}|${pk.catalogYear}`,
             ))}
             {row('Planned units', (m) => <><strong>{m.totalUnits}{m.partialUnits ? '+' : ''}</strong> in {m.terms.length} quarters</>)}
             {row('Units by quarter', (m) => (

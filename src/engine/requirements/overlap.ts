@@ -2,8 +2,8 @@
  * Overlap rules between programs, checked on top of each program's own allocation.
  *
  * - Double major: each major needs at least N upper-division units not used by the other major.
- * - Major and minor: a minor may share at most K upper-division courses (U units) with a major.
- * - A course used by a minor and by both majors is flagged for review (sources differ).
+ * - Major and minor: a minor may share at most K upper-division courses (U units) with the majors,
+ *   either in total across all majors or per major, as the policy's scope says.
  * - Incompatible combinations are flagged; a rule documented only for another catalog year is
  *   flagged for review rather than applied silently.
  * College and university requirements may overlap freely (stated by the sources) and are only reported.
@@ -79,29 +79,21 @@ export function analyzeOverlap(selected: Selected[], policies: OverlapPolicies, 
     }
   }
 
+  const mm = policies.majorMinor
   for (const m of minors) {
     const minorUpper = upper(used.get(m.view.program.id)!)
-    for (const a of majors) {
-      const shared = minorUpper.filter((id) => used.get(a.view.program.id)!.includes(id))
-      const over = shared.length > policies.majorMinor.maxSharedUpperCourses || units(shared) > policies.majorMinor.maxSharedUpperUnits
+    // With scope "all-majors", one limit covers every major together; otherwise each major separately.
+    const groups = mm.scope === 'all-majors' ? (majors.length ? [majors] : []) : majors.map((a) => [a])
+    for (const group of groups) {
+      const shared = minorUpper.filter((id) => group.some((a) => used.get(a.view.program.id)!.includes(id)))
+      const over = shared.length > mm.maxSharedUpperCourses || units(shared) > mm.maxSharedUpperUnits
+      const names = group.map(label).join(' and ')
       checks.push({
-        id: `minor-${m.view.program.id}-${a.view.program.id}`, status: over ? 'violation' : 'ok',
-        title: `${label(m)} shares with ${label(a)}`,
-        message: `${shared.length} upper-division course${shared.length === 1 ? '' : 's'} (${units(shared)} units) ${when}; the limit is ${policies.majorMinor.maxSharedUpperCourses} courses (${policies.majorMinor.maxSharedUpperUnits} units).${over ? ' Choose different courses for the minor or the major.' : ''}`,
-        courses: shared, sourceIds: policies.majorMinor.sourceIds,
+        id: `minor-${m.view.program.id}-${group.map((a) => a.view.program.id).join('-')}`, status: over ? 'violation' : 'ok',
+        title: `${label(m)} shares with ${names}`,
+        message: `${shared.length} upper-division course${shared.length === 1 ? '' : 's'} (${units(shared)} units) ${when}; the limit is ${mm.maxSharedUpperCourses} courses (${mm.maxSharedUpperUnits} units)${group.length > 1 ? ' in total across both majors' : ''}.${over ? ' Choose different courses for the minor or the majors.' : ''}`,
+        courses: shared, sourceIds: mm.sourceIds,
       })
-    }
-    if (majors.length >= 2) {
-      const inAll = minorUpper.filter((id) => majors.every((a) => used.get(a.view.program.id)!.includes(id)))
-      const acrossBoth = minorUpper.filter((id) => majors.some((a) => used.get(a.view.program.id)!.includes(id)))
-      const overUnion = acrossBoth.length > policies.majorMinor.maxSharedUpperCourses
-      if (inAll.length || overUnion) {
-        checks.push({
-          id: `minor-two-majors-${m.view.program.id}`, status: 'review', title: `${label(m)} with two majors`,
-          message: `${inAll.length ? `${inAll.join(', ')} count${inAll.length === 1 ? 's' : ''} toward the minor and both majors. ` : ''}${overUnion ? `Across both majors the minor shares ${acrossBoth.length} upper-division courses. ` : ''}${policies.minorWithTwoMajors.text}`,
-          courses: [...new Set([...inAll, ...acrossBoth])], sourceIds: policies.minorWithTwoMajors.sourceIds,
-        })
-      }
     }
   }
 
