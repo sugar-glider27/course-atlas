@@ -9,8 +9,9 @@ builds on the work already in the repository (see §1). Open decisions are colle
 
 ## Where to resume (updated 2026-11-29, end of the first working session)
 
-**State.** Milestones 1–6 are implemented and committed locally on `master`. Nothing has been pushed;
-no remote exists yet. 116 Vitest tests and the Python tests pass, and `npm run build` succeeds. Each
+**State.** Milestones 1–6 are implemented. The branch is `main`, and the owner authorized the first push on
+2026-11-30 to `origin` (https://github.com/sugar-glider27/course-atlas). Ask before each later push.
+135 Vitest tests and the Python tests pass, and `npm run build` succeeds. Each
 milestone's details are under §6 "M… status".
 
 **Next steps, in priority order:**
@@ -35,8 +36,7 @@ milestone's details are under §6 "M… status".
    courses (build_data.py). Each is encoded from the 2024-25 catalog text exactly as the
    Finance minor was. First confirm that a Business Analytics minor exists in the 2024-25 catalog (the
    earlier survey found the Rady Business minor, RSM-MN-002); if it doesn't, ask the owner which one to use.
-5. **Deployment (M8).** Needs the owner's authorization to create the public GitHub repository and push.
-   Then add `.github/workflows/test.yml` and `deploy.yml` (GitHub Pages), verify the deployed `/app/`, the
+5. **Deployment (M8).** The repository exists and `main` is pushed. Next: add `.github/workflows/test.yml` and `deploy.yml` (GitHub Pages), verify the deployed `/app/`, the
    manifest, and Safari *Add to Dock* on the owner's Mac.
 6. **Documentation page and submission (M8).** Replace the placeholder `index.html` with the project page
    (overview, motivation, walkthrough, real screenshots, data sources, links). Then write `submission.txt`
