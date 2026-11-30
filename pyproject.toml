@@ -1,0 +1,9 @@
+[project]
+name = "course-atlas-data"
+version = "0.1.0"
+description = "Offline collection, normalization and validation of public UC San Diego data for CourseAtlas"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false

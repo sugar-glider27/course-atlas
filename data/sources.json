@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "notes": "Official public UC San Diego pages used by the offline pipeline. Catalog course pages are discovered from the catalog's course index (catalog-index).",
+  "catalogYear": "2026-27",
+  "sources": {
+    "catalog-index": {"url": "https://catalog.ucsd.edu/archive/2026-27/front/courses.html", "sourceType": "catalog"},
+    "curric-2024-25-MATH": {"url": "https://catalog.ucsd.edu/archive/2024-25/curric/MATH-ug.html", "sourceType": "catalog", "catalogYear": "2024-25"},
+    "curric-2024-25-DSC": {"url": "https://catalog.ucsd.edu/archive/2024-25/curric/DSC-ug.html", "sourceType": "catalog", "catalogYear": "2024-25"},
+    "curric-2024-25-COGS": {"url": "https://catalog.ucsd.edu/archive/2024-25/curric/COGS-ug.html", "sourceType": "catalog", "catalogYear": "2024-25"},
+    "curric-2024-25-MGT": {"url": "https://catalog.ucsd.edu/archive/2024-25/curric/MGT-ug.html", "sourceType": "catalog", "catalogYear": "2024-25"},
+    "curric-2024-25-BIOL": {"url": "https://catalog.ucsd.edu/archive/2024-25/curric/BIOL-ug.html", "sourceType": "catalog", "catalogYear": "2024-25"},
+    "curric-2024-25-SEVENTH": {"url": "https://catalog.ucsd.edu/archive/2024-25/undergraduate/colleges/seventh-college/index.html", "sourceType": "catalog", "catalogYear": "2024-25"},
+    "curric-2026-27-MATH": {"url": "https://catalog.ucsd.edu/archive/2026-27/curric/MATH-ug.html", "sourceType": "catalog", "catalogYear": "2026-27"},
+    "curric-2026-27-DSC": {"url": "https://catalog.ucsd.edu/archive/2026-27/curric/DSC-ug.html", "sourceType": "catalog", "catalogYear": "2026-27"},
+    "offerings-math-2025-26": {"url": "https://math.ucsd.edu/students/planned-course-offerings?year=2025-2026", "sourceType": "department-offerings"},
+    "offerings-math-2026-27": {"url": "https://math.ucsd.edu/students/planned-course-offerings?year=2026-2027", "sourceType": "department-offerings"},
+    "offerings-math-2027-28": {"url": "https://math.ucsd.edu/students/planned-course-offerings?year=2027-2028", "sourceType": "department-offerings"},
+    "offerings-cse-page": {"url": "https://cse.ucsd.edu/undergraduate/tentative-course-offerings", "sourceType": "department-offerings"},
+    "offerings-dsc": {"url": "https://datascience.ucsd.edu/current-students/course-offerings/", "sourceType": "department-offerings"},
+    "ge-seventh-first-year": {"url": "https://seventh.ucsd.edu/academics/degree-requirements/degree-requirements-first.html", "sourceType": "college"}
+  }
+}
