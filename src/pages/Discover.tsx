@@ -89,7 +89,7 @@ export function Discover() {
         <div className="callout">
           {noPrograms
             ? <>Choose your majors and minors in <a href={href('/settings')}>Profile & Settings</a> to see requirement options.</>
-            : <>Preliminary: a course appears if it is listed in a requirement group of your programs that doesn't look complete yet. Each requirement is checked separately, so the double-major and overlap rules aren't applied yet. Rules are partial, from the 2026-27 catalog. Your own catalog year may differ.</>}
+            : <>Courses that could satisfy a requirement that is not yet {mode === 'plan' ? 'covered by your plan' : 'complete'}, using the catalog year chosen for each program. Overlap limits between programs are not applied yet. See <a href={href('/requirements')}>Requirements</a> for how your courses are allocated.</>}
         </div>
       )}
 

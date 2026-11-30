@@ -4,7 +4,8 @@
  * repository prefix alike.
  */
 import type { z } from 'zod'
-import { CatalogFile, GeFile, MetadataFile, OfferingsFile, ProgramsFile } from '../models/catalog'
+import { CatalogFile, GeFile, MetadataFile, OfferingsFile } from '../models/catalog'
+import { ProgramsFileV2 } from '../models/programs'
 
 export function dataUrl(name: string, base: string = window.location.href): string {
   return new URL(`../data/v1/${name}`, base).toString()
@@ -24,7 +25,7 @@ export async function loadPublicData() {
     fetchJson('offerings.json', OfferingsFile),
     fetchJson('ge.json', GeFile),
     fetchJson('metadata.json', MetadataFile),
-    fetchJson('programs.json', ProgramsFile),
+    fetchJson('programs.json', ProgramsFileV2),
   ])
   return { catalog, offerings, ge, metadata, programs }
 }

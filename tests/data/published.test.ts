@@ -2,7 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { CatalogFile, GeFile, MetadataFile, OfferingsFile, ProgramsFile } from '../../src/models/catalog'
+import { CatalogFile, GeFile, MetadataFile, OfferingsFile } from '../../src/models/catalog'
+import { ProgramsFileV2 } from '../../src/models/programs'
 import { isTermId, sortTerms } from '../../src/models/terms'
 import { dataUrl } from '../../src/data/load'
 
@@ -13,7 +14,7 @@ describe('published dataset', () => {
   const offerings = OfferingsFile.parse(read('offerings.json'))
   const ge = GeFile.parse(read('ge.json'))
   const metadata = MetadataFile.parse(read('metadata.json'))
-  const programs = ProgramsFile.parse(read('programs.json'))
+  const programs = ProgramsFileV2.parse(read('programs.json'))
   const ids = new Set(catalog.courses.map((c) => c.id))
 
   it('has unique course IDs and the core departments', () => {
@@ -41,7 +42,11 @@ describe('published dataset', () => {
     for (const s of ge.sections) for (const g of s.courses) expect(ids.has(g.id)).toBe(true)
   })
   it('parses the program rules and references only published courses', () => {
-    for (const p of programs.programs) for (const r of p.requirements) for (const id of r.courseIds) expect(ids.has(id)).toBe(true)
+    const refs = (r: (typeof programs.programs)[number]['requirements'][number]) => r.rule.type === 'sequences'
+      ? r.rule.options.flatMap((o) => o.parts.flatMap((p) => ('all' in p ? p.all : p.from)))
+      : 'from' in r.rule ? r.rule.from.courses ?? [] : []
+    for (const p of programs.programs) for (const r of p.requirements) for (const id of refs(r)) expect(ids.has(id), `${p.id} ${r.id} ${id}`).toBe(true)
+    expect(programs.programs.some((p) => p.id === 'applied-math' && p.catalogYear === '2024-25')).toBe(true)
   })
   it('lists offering terms in chronological order', () => {
     expect(metadata.coverage.offeringTerms).toEqual(sortTerms(metadata.coverage.offeringTerms))

@@ -1,20 +1,24 @@
 import { describe, expect, it } from 'vitest'
 import { buildContext } from '../../src/engine/prerequisites/context'
 import { discover, interestFor, type DiscoverInput } from '../../src/engine/recommendations/discover'
-import { outstandingHits } from '../../src/engine/requirements/preliminary'
-import type { Course, Offering, Program } from '../../src/models/catalog'
+import { outstandingHits, type CoverageMode } from '../../src/engine/requirements/hits'
+import { evaluateProgramView } from '../../src/engine/requirements/evaluate'
+import type { Course, Offering } from '../../src/models/catalog'
+import type { ProgramV2 } from '../../src/models/programs'
 import type { Profile } from '../../src/models/profile'
 import { all, c, catalogOf, course, student } from '../fixtures'
 
 // Synthetic demonstration rules, not UCSD requirements.
-const program: Program = {
-  id: 'demo-major', name: 'Demo Major', type: 'major', catalogYear: '2026-27', coverage: 'partial', summary: '', sourceIds: [],
+const program: ProgramV2 = {
+  schemaVersion: 2, id: 'demo-major', name: 'Demo Major', type: 'major', catalogYear: '2026-27', coverage: 'partial', summary: '', sources: {},
   requirements: [
-    { id: 'core', label: 'Core course', group: 'Core', courseIds: ['M 100'], sourceIds: [], count: 1 },
-    { id: 'elective', label: 'One elective', group: 'Electives', courseIds: ['M 110', 'M 120', 'M 130'], sourceIds: [], count: 1 },
-    { id: 'review', label: 'Advisor review', group: 'Review', courseIds: [], sourceIds: [], manual: 'Check with an advisor' },
+    { id: 'core', label: 'Core course', group: 'Core', text: 'M 100', rule: { type: 'choose', count: 1, from: { courses: ['M 100'] } } },
+    { id: 'elective', label: 'One elective', group: 'Electives', text: 'one of M 110, 120, 130', rule: { type: 'choose', count: 1, from: { courses: ['M 110', 'M 120', 'M 130'] } } },
+    { id: 'review', label: 'Advisor review', group: 'Review', text: 'Check with an advisor', rule: { type: 'manual', instructions: 'Check with an advisor' } },
   ],
 }
+const hitsFor = (profile: Profile, mode: CoverageMode) =>
+  outstandingHits([{ view: evaluateProgramView(program, profile, profile.plans[0], cat.byId), hypothetical: false }], courses, cat.byId, mode)
 const courses: Course[] = [
   course('M 1'), course('M 100', c('M 1')), course('M 110', c('M 1'), { topics: ['probability'] }),
   course('M 120', c('M 1'), { topics: ['music'] }), course('M 130', all(c('M 1'), c('M 2'))), course('M 2'),
@@ -29,7 +33,7 @@ function run(profile: Profile, extra: Partial<DiscoverInput> = {}) {
   const ctx = buildContext(profile, profile.plans[0], cat.byId)
   const recs = discover({
     courses, offeringsByCourse: new Map(offerings.map((o) => [o.courseId, [o]])), profile, ctx, target: '2027-WI',
-    requirementHits: outstandingHits(profile, [program], cat.byId, 'completed'), strategic: new Map(), offeringTerms: ['2026-FA', '2027-WI', '2027-SP'],
+    requirementHits: hitsFor(profile, 'completed'), strategic: new Map(), offeringTerms: ['2026-FA', '2027-WI', '2027-SP'],
     includeGraduate: false, ...extra,
   })
   return Object.fromEntries(recs.map((r) => [r.course.id, r]))
@@ -106,8 +110,8 @@ describe('Discover', () => {
   it('switches between requirements left by completed work and those not covered by the plan', () => {
     const p = student([['M 1', 'completed']], [['M 100', '2027-SP']])
     p.programs = [{ programId: 'demo-major', catalogYear: '2026-27' }]
-    expect(outstandingHits(p, [program], cat.byId, 'completed').has('M 100')).toBe(true)
-    expect(outstandingHits(p, [program], cat.byId, 'plan').has('M 100')).toBe(false)
+    expect(hitsFor(p, 'completed').has('M 100')).toBe(true)
+    expect(hitsFor(p, 'plan').has('M 100')).toBe(false)
   })
 })
 

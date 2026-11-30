@@ -6,7 +6,7 @@ import type { Course, Offering } from '../../models/catalog'
 import type { Plan, Profile } from '../../models/profile'
 import { unitsLabel } from '../../data/indexes'
 import { compareTerms, termLabel } from '../../models/terms'
-import type { RequirementHit } from '../requirements/preliminary'
+import type { RequirementHit } from '../requirements/hits'
 import type { PlanIssue } from './validate'
 
 export function csvCell(value: string | number | null | undefined): string {

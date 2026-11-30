@@ -1,0 +1,141 @@
+/**
+ * Requirements: every selected program evaluated against completed, in-progress and planned
+ * courses, with the courses allocated to each requirement and the original wording.
+ */
+import { CheckCircle2, CircleDashed, CalendarClock, CircleHelp, ExternalLink, ListChecks, MinusCircle, Search, ShieldCheck, Wrench, XCircle } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { href, openCourse } from '../app/router'
+import { Badge, Empty, PageHeader, type Tone } from '../components/common/ui'
+import type { Credit, DisplayState, ProgramView, RequirementView } from '../engine/requirements/evaluate'
+import { termLabel } from '../models/terms'
+import { useDerived } from '../state/derived'
+
+const STATE: Record<DisplayState, { label: string; tone: Tone; icon: ReactNode }> = {
+  completed: { label: 'Completed', tone: 'ok', icon: <CheckCircle2 size={14} /> },
+  'in-progress': { label: 'In progress', tone: 'accent', icon: <CircleDashed size={14} /> },
+  planned: { label: 'Planned', tone: 'info', icon: <CalendarClock size={14} /> },
+  partial: { label: 'Partly satisfied', tone: 'warn', icon: <CircleDashed size={14} /> },
+  unsatisfied: { label: 'Not started', tone: 'neutral', icon: <XCircle size={14} /> },
+  'needs-verification': { label: 'Needs verification', tone: 'warn', icon: <CircleHelp size={14} /> },
+  exception: { label: 'Approved exception', tone: 'ok', icon: <ShieldCheck size={14} /> },
+  manual: { label: 'Manual check', tone: 'neutral', icon: <Wrench size={14} /> },
+  'not-applicable': { label: 'Not applicable', tone: 'neutral', icon: <MinusCircle size={14} /> },
+}
+
+export function Requirements() {
+  const derived = useDerived()
+  const views = derived.programViews()
+  return (
+    <div className="page">
+      <PageHeader title="Requirements"
+        subtitle={<>Each program is checked three ways: completed courses only, then with this quarter's courses, then with your plan. Within a program a course counts toward one requirement, chosen to satisfy as many requirements as possible. Overlap limits between programs are not applied yet. <a href={href('/data')}>About the rules</a></>} />
+      {views.length === 0 && (
+        <Empty icon={<ListChecks size={28} />} title="No programs selected">
+          Choose your majors, minors and college in <a href={href('/settings')}>Profile & Settings</a>.
+        </Empty>
+      )}
+      {views.map((v) => v.missing
+        ? <div key={`${v.programId}-${v.catalogYear}`} className="callout">Rules for {v.programId} ({v.catalogYear} catalog) are not encoded yet. Choose another catalog year in Profile & Settings.</div>
+        : <ProgramSection key={`${v.programId}-${v.catalogYear}`} view={v.view} hypothetical={v.hypothetical} />)}
+      <p className="hint">CourseAtlas is an unofficial planning aid. Your official degree audit is the authority; check important decisions with your advisors.</p>
+    </div>
+  )
+}
+
+function ProgramSection({ view, hypothetical }: { view: ProgramView; hypothetical: boolean }) {
+  const p = view.program
+  const counted = view.requirements.filter((r) => r.state !== 'not-applicable')
+  const groups = [...new Set(counted.map((r) => r.requirement.group))]
+  const c = view.counts
+  return (
+    <section className="program-section" aria-label={p.name}>
+      <header className="program-header">
+        <div>
+          <h2>{p.name}{p.degree ? ` ${p.degree}` : ''}</h2>
+          <div className="program-badges">
+            <Badge>{p.type}</Badge>
+            <Badge>{p.catalogYear} catalog</Badge>
+            {hypothetical && <Badge tone="info">Hypothetical: not declared</Badge>}
+            <Badge tone={p.coverage === 'full' ? 'ok' : 'warn'} title={p.summary}>{p.coverage === 'full' ? 'Fully encoded' : 'Partially encoded'}</Badge>
+          </div>
+        </div>
+        <p className="program-summary" aria-label="Requirement counts">
+          <strong>{c.completed + c.exception}</strong> of {counted.length} requirements completed
+          {c['in-progress'] > 0 && <> · <strong>{c['in-progress']}</strong> finish with this quarter</>}
+          {c.planned > 0 && <> · <strong>{c.planned}</strong> covered by your plan</>}
+          {c['needs-verification'] > 0 && <> · {c['needs-verification']} need verification</>}
+          {c.manual > 0 && <> · {c.manual} manual {c.manual === 1 ? 'check' : 'checks'}</>}
+        </p>
+      </header>
+      <p className="hint">{p.summary} Counts are of requirements, not units or courses.{view.search === 'best-found' ? ' The allocation search stopped early, so this is the best allocation found, not a proven optimum.' : ''}</p>
+      {groups.map((g) => (
+        <div key={g} className="req-group">
+          <h3 className="req-group-title">{g}</h3>
+          <ul className="req-list">{counted.filter((r) => r.requirement.group === g).map((r) => <RequirementRow key={r.requirement.id} rv={r} view={view} />)}</ul>
+        </div>
+      ))}
+      {(p.notes?.length ?? 0) > 0 && <ul className="notes">{p.notes!.map((n) => <li key={n}>{n}</li>)}</ul>}
+    </section>
+  )
+}
+
+function RequirementRow({ rv, view }: { rv: RequirementView; view: ProgramView }) {
+  const r = rv.requirement
+  const planned = rv.byHorizon.planned
+  const completed = rv.byHorizon.completed
+  const meta = STATE[rv.state]
+  const credits = [...planned.allocated, ...planned.counted]
+  const remaining = rv.state === 'completed' || rv.state === 'exception' || rv.state === 'needs-verification' ? null
+    : rv.state === 'manual' ? completed.remaining
+    : rv.state === 'in-progress' ? 'Complete once this quarter’s courses are finished.'
+    : rv.state === 'planned' ? 'Complete according to your plan.'
+    : planned.remaining
+  const uncertain = [...new Set([...completed.uncertain, ...planned.uncertain])]
+  const sources = (r.sourceIds ?? view.program.defaults?.sourceIds ?? []).map((id) => view.program.sources[id]).filter(Boolean)
+  const findable = r.rule.type !== 'manual' && !(r.rule.type === 'aggregate' && r.rule.from.any)
+  return (
+    <li className={`req-row state-${rv.state}`}>
+      <div className="req-main">
+        <Badge tone={meta.tone} icon={meta.icon}>{meta.label}</Badge>
+        <div className="req-body">
+          <div className="req-title">
+            <span className="req-label">{r.label}</span>
+            {r.rule.type === 'aggregate' && <span className="muted small"> · {planned.have}/{planned.need} {planned.measure}</span>}
+            {r.rule.type === 'units' && <span className="muted small"> · {planned.have}/{planned.need} units</span>}
+          </div>
+          {credits.length > 0 && (
+            <div className="req-credits">
+              {(r.rule.type === 'aggregate' ? credits.slice(0, 16) : credits).map((cr) => <CreditChip key={cr.key} credit={cr} />)}
+              {r.rule.type === 'aggregate' && credits.length > 16 && <span className="muted small">+{credits.length - 16} more</span>}
+            </div>
+          )}
+          {planned.options.length > 0 && <div className="small muted">Using: {planned.options.join('; ')}</div>}
+          {remaining && <div className="req-remaining">{remaining}</div>}
+          {uncertain.length > 0 && <ul className="notes">{uncertain.map((u) => <li key={u}>{u}</li>)}</ul>}
+        </div>
+        {findable && (
+          <a className="btn btn-ghost btn-s find-link" href={href('/explorer', { req: `${view.program.id}|${view.program.catalogYear}|${r.id}`, mine: 'not-taken' })}>
+            <Search size={14} /><span>Find courses</span>
+          </a>
+        )}
+      </div>
+      <details className="disclosure req-details">
+        <summary>Requirement wording{r.verification === 'needs-review' ? ' · needs review' : ''}</summary>
+        <blockquote>{r.text}</blockquote>
+        {r.notes?.map((n) => <p key={n} className="small">{n}</p>)}
+        {r.verification === 'needs-review' && <p className="small tone-text-warn">This rule's encoding needs review against the source before you rely on it.</p>}
+        {sources.map((s) => <a key={s.url} className="source-link" href={s.url} target="_blank" rel="noreferrer"><ExternalLink size={13} /> {s.title}</a>)}
+      </details>
+    </li>
+  )
+}
+
+function CreditChip({ credit }: { credit: Credit }) {
+  const label = credit.basis === 'completed' ? (credit.grade ? credit.grade : 'done') : credit.basis === 'in-progress' ? 'now' : credit.termId ? termLabel(credit.termId) : 'planned'
+  return (
+    <button type="button" className={`credit-chip basis-${credit.basis}`} onClick={() => openCourse(credit.courseId)}
+      title={credit.basis === 'completed' ? 'Completed' : credit.basis === 'in-progress' ? 'In progress this quarter' : `Planned for ${credit.termId ? termLabel(credit.termId) : 'a future quarter'}`}>
+      <span className="mono">{credit.courseId}</span><span className="credit-basis">{label}</span>
+    </button>
+  )
+}

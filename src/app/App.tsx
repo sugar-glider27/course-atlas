@@ -13,15 +13,15 @@ import { MyCourses } from '../pages/MyCourses'
 import { Wishlist } from '../pages/Wishlist'
 import { Settings } from '../pages/Settings'
 import { DataCoverage } from '../pages/DataCoverage'
-import { Upcoming } from '../pages/Upcoming'
 import { Discover } from '../pages/Discover'
 import { Planner } from '../pages/Planner'
+import { Requirements } from '../pages/Requirements'
 
 const PAGES: Record<string, () => ReactNode> = {
   '/': () => <Home />,
   '/discover': () => <Discover />,
   '/plan': () => <Planner />,
-  '/requirements': () => <Upcoming page="requirements" />,
+  '/requirements': () => <Requirements />,
   '/explorer': () => <Explorer />,
   '/courses': () => <MyCourses />,
   '/wishlist': () => <Wishlist />,

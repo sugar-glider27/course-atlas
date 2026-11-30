@@ -2,6 +2,7 @@ import { Download, RotateCcw, Trash2, Upload, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { Badge, Button, Field, Modal, PageHeader, Segmented } from '../components/common/ui'
 import { useData } from '../data/DataContext'
+import { ProgramPicker } from '../components/requirements/ProgramPicker'
 import { emptyProfile, type Profile } from '../models/profile'
 import { isTermId, termLabel, termRange } from '../models/terms'
 import { createDemoProfile } from '../state/demoProfile'
@@ -101,11 +102,9 @@ export function Settings() {
 }
 
 function AcademicProfile() {
-  const { metadata } = useData()
   const profile = useApp((s) => s.profile)
   const update = useApp((s) => s.update)
   const terms = termRange('2020-FA', '2032-SP')
-  const selectable = metadata.coverage.programs.filter((p) => p.type === 'major' || p.type === 'minor')
   return (
     <section className="settings-section">
       <h2>Academic profile</h2>
@@ -123,20 +122,8 @@ function AcademicProfile() {
       </div>
       <h3>Declared programs</h3>
       <p className="hint">Officially declared majors and minors. To explore a minor without declaring it, use a hypothetical program in a plan (coming with the planner).</p>
-      <ul className="plain-list">
-        {selectable.map((p) => {
-          const selected = profile.programs.some((x) => x.programId === p.id)
-          return (
-            <li key={p.id} className="program-row">
-              <label><input type="checkbox" checked={selected} onChange={() => update((d) => {
-                d.programs = selected ? d.programs.filter((x) => x.programId !== p.id) : [...d.programs, { programId: p.id, catalogYear: p.catalogYear }]
-              })} /> {p.name}</label>
-              <Badge>{p.type}</Badge><Badge tone="warn" title={p.summary}>Partial rules · {p.catalogYear}</Badge>
-            </li>
-          )
-        })}
-      </ul>
-      <p className="hint">Only 2026-27 rules are encoded so far. Rules for the 2024-25 catalog, which may apply to students who entered in 2024, are being added.</p>
+      <ProgramPicker profile={profile} onChange={(programs) => update((d) => { d.programs = programs })} />
+      <p className="hint">Requirements follow the catalog year your degree audit shows for each program. 2024-25 rules were checked against the catalog text; 2026-27 rules are marked for review.</p>
     </section>
   )
 }

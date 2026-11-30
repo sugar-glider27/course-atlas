@@ -12,6 +12,7 @@ import { addAttempt, setTopicPreference } from '../state/profileActions'
 import { useApp } from '../state/store'
 import { parseCourseList } from '../storage/historyCsv'
 import { TOPICS } from './Wishlist'
+import { ProgramPicker } from '../components/requirements/ProgramPicker'
 
 const STEPS = ['Welcome', 'College', 'Programs', 'Quarters', 'Courses', 'Interests'] as const
 
@@ -20,7 +21,7 @@ export function Onboarding() {
   const profile = useApp((s) => s.profile)
   const update = useApp((s) => s.update)
   const switchTo = useApp((s) => s.switchTo)
-  const { metadata, index } = useData()
+  const { index } = useData()
   const [step, setStep] = useState(0)
   const [completedText, setCompletedText] = useState('')
   const [currentText, setCurrentText] = useState('')
@@ -39,7 +40,6 @@ export function Onboarding() {
     p.onboarding.completedAt = new Date().toISOString()
   })
   const skipAll = () => update((p) => { p.onboarding.dismissed = true })
-  const selectable = metadata.coverage.programs.filter((p) => p.type === 'major' || p.type === 'minor')
   const recognized = (text: string) => parseCourseList(text).codes.filter((id) => index.byId.has(id)).length
 
   return (
@@ -67,17 +67,11 @@ export function Onboarding() {
           <p className="hint span-2">Only Seventh College GE requirements are supported so far.</p>
         </div>
       )}
+      {step === 2 && profile.entryTerm === null && <p className="hint">Tip: set when you entered UC San Diego on the next step, and the matching catalog year is suggested.</p>}
       {step === 2 && (
         <div>
           <p className="hint">Choose your declared majors and minors. You can explore other programs later without declaring them.</p>
-          <ul className="plain-list">
-            {selectable.map((p) => {
-              const selected = profile.programs.some((x) => x.programId === p.id)
-              return <li key={p.id}><label><input type="checkbox" checked={selected} onChange={() => update((d) => {
-                d.programs = selected ? d.programs.filter((x) => x.programId !== p.id) : [...d.programs, { programId: p.id, catalogYear: p.catalogYear }]
-              })} /> {p.name} <span className="muted">({p.type}, partial rules, {p.catalogYear} catalog)</span></label></li>
-            })}
-          </ul>
+          <ProgramPicker profile={profile} onChange={(programs) => update((d) => { d.programs = programs })} />
         </div>
       )}
       {step === 3 && (

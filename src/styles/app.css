@@ -465,3 +465,37 @@ div.history-main { cursor: default; }
   .issue-bar { break-inside: avoid; }
   .issue-bar[open] summary ~ * , .issue-list { display: flex; }
 }
+
+/* ---------- Requirements (M5) ---------- */
+.program-section { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-l); }
+.program-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.program-header h2 { font-size: 18px; font-weight: 650; }
+.program-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.program-summary { margin: 0; color: var(--text-2); font-size: 13px; max-width: 520px; text-align: right; }
+.req-group { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.req-group-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); font-weight: 650; }
+.req-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-m); overflow: hidden; }
+.req-row { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+.req-row:first-child { border-top: 0; }
+.req-main { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.req-main > .badge { justify-self: start; margin-top: 1px; }
+.req-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.req-label { font-weight: 600; }
+.req-credits { display: flex; flex-wrap: wrap; gap: 4px; }
+.credit-chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface-2); font: inherit; font-size: 12px; color: var(--text); cursor: pointer; }
+.credit-chip:hover { border-color: var(--border-strong); }
+.credit-chip.basis-completed { border-color: color-mix(in srgb, var(--ok) 40%, var(--border)); }
+.credit-chip.basis-in-progress { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); border-style: dashed; }
+.credit-chip.basis-planned { border-style: dashed; color: var(--text-2); }
+.credit-basis { font-size: 11px; color: var(--text-3); }
+.req-remaining { font-size: 13px; color: var(--text-2); }
+.req-details { margin-left: 162px; }
+.find-link { white-space: nowrap; }
+.req-filter { display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; }
+.program-picker .program-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; align-items: center; }
+.program-picker .hint { grid-column: 1 / -1; margin: 0 0 6px 22px; }
+@media (max-width: 720px) {
+  .req-main { grid-template-columns: minmax(0, 1fr); }
+  .req-details { margin-left: 0; }
+  .program-summary { text-align: left; }
+}

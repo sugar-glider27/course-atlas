@@ -11,7 +11,7 @@ import { compareTerms, sortTerms, termLabel } from '../../models/terms'
 import type { StudentContext } from '../prerequisites/context'
 import { evaluateCourseEligibility, type Eligibility, type EligibilityState } from '../prerequisites/evaluate'
 import type { StrategicSuggestion } from '../prerequisites/unlocks'
-import type { RequirementHit } from '../requirements/preliminary'
+import type { RequirementHit } from '../requirements/hits'
 
 export type ListName = 'required' | 'want' | 'can'
 export type OfferingFit = 'listed' | 'unknown'
@@ -102,7 +102,8 @@ export function discover(input: DiscoverInput): Recommendation[] {
     // Requirements (preliminary relevance, see engine/requirements/preliminary.ts).
     const mandatory = hits.some((h) => h.mandatory && !h.hypothetical)
     for (const h of hits.slice(0, 3)) {
-      add('requirement', `${h.mandatory ? 'Required for' : 'Could satisfy'} ${h.programName}${h.hypothetical ? ' (hypothetical)' : ''}: ${h.label}`, h.mandatory ? 30 : 18)
+      const verb = h.mandatory ? 'Required for' : h.aggregate ? 'Counts toward' : 'Could satisfy'
+      add('requirement', `${verb} ${h.programName}${h.hypothetical ? ' (hypothetical)' : ''}: ${h.label}`, h.mandatory ? 30 : h.aggregate ? 6 : 18)
     }
     if (hits.length > 3) add('requirement', `…and ${hits.length - 3} more requirement groups`, 0)
     if (wishlisted) add('wishlist', 'On your wishlist', 40)
@@ -136,7 +137,7 @@ export function discover(input: DiscoverInput): Recommendation[] {
     if (course.level === 'graduate') add('graduate', 'Graduate course: meeting prerequisites does not mean an undergraduate may enroll', 0)
 
     const lists = new Set<ListName>()
-    if (hits.length) lists.add('required')
+    if (hits.some((h) => !h.aggregate)) lists.add('required')
     if (wishlisted || (interest && LEVEL_SCORE[interest.level] > 0) || strategic?.unlocks.length) lists.add('want')
     if (ELIGIBLE.includes(eligibility.state)) lists.add('can')
     if (lists.size === 0) continue

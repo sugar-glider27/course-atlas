@@ -16,9 +16,10 @@ import { historyStatus, isWishlisted } from '../state/profileActions'
 import { useApp } from '../state/store'
 import { useDerived } from '../state/derived'
 import { EligibilityBadge } from '../components/courses/eligibility'
+import { requirementMatcher } from '../engine/requirements/evaluate'
 
 const PAGE = 60
-const FILTER_KEYS = ['q', 'dept', 'level', 'units', 'term', 'avail', 'mine', 'wish', 'ver', 'pref', 'elig'] as const
+const FILTER_KEYS = ['q', 'dept', 'level', 'units', 'term', 'avail', 'mine', 'wish', 'ver', 'pref', 'elig', 'req'] as const
 
 export function Explorer() {
   const { index } = useData()
@@ -28,13 +29,21 @@ export function Explorer() {
   const [limit, setLimit] = useState(PAGE)
   const get = (k: (typeof FILTER_KEYS)[number]) => query.get(k) ?? ''
   const q = useDeferredValue(get('q'))
-  const f = { dept: get('dept'), level: get('level'), units: get('units'), term: get('term'), avail: get('avail'), mine: get('mine'), wish: get('wish'), ver: get('ver'), pref: get('pref'), elig: get('elig') }
+  const f = { dept: get('dept'), level: get('level'), units: get('units'), term: get('term'), avail: get('avail'), mine: get('mine'), wish: get('wish'), ver: get('ver'), pref: get('pref'), elig: get('elig'), req: get('req') }
   const futureTerms = index.terms.filter((t) => compareTerms(t, profile.currentTerm) >= 0)
   const eligTerm = f.term || derived.nextTerm
+  const reqTarget = useMemo(() => {
+    if (!f.req) return null
+    const [programId, year, reqId] = f.req.split('|')
+    const program = derived.programs.find((p) => p.id === programId && p.catalogYear === year)
+    const requirement = program?.requirements.find((r) => r.id === reqId)
+    return program && requirement ? { program, requirement, match: requirementMatcher(requirement, index.byId) } : null
+  }, [f.req, derived, index])
   const activeFilters = FILTER_KEYS.filter((k) => k !== 'q' && query.get(k)).length
 
   const results = useMemo(() => {
     const matches = (c: Course) => {
+      if (f.req && !(reqTarget?.match(c.id) || c.crossListedIds.some((x) => reqTarget?.match(x)))) return false
       if (f.dept && c.department !== f.dept) return false
       if (f.level && c.level !== f.level) return false
       if (f.units) {
@@ -61,7 +70,7 @@ export function Explorer() {
     }
     return index.search(q).filter(matches)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, q, profile, derived, eligTerm, f.dept, f.level, f.units, f.term, f.avail, f.mine, f.wish, f.ver, f.pref, f.elig])
+  }, [index, q, profile, derived, eligTerm, reqTarget, f.req, f.dept, f.level, f.units, f.term, f.avail, f.mine, f.wish, f.ver, f.pref, f.elig])
 
   const select = (key: (typeof FILTER_KEYS)[number], label: string, options: [string, string][]) => (
     <label className="filter">
@@ -82,6 +91,14 @@ export function Explorer() {
         <input id="explorer-search" className="search-input" type="search" placeholder="Search by code, title, department or topic (⌘K)"
           value={get('q')} onChange={(e) => { setQuery({ q: e.target.value }); setLimit(PAGE) }} aria-label="Search courses" autoComplete="off" />
       </div>
+      {f.req && (
+        <div className="callout req-filter">
+          {reqTarget
+            ? <>Courses that could satisfy <strong>{reqTarget.program.name} ({reqTarget.program.catalogYear}): {reqTarget.requirement.label}</strong>. Whether a course would actually be allocated there depends on your other courses; see Requirements.</>
+            : <>That requirement is not available.</>}{' '}
+          <button type="button" className="link-button" onClick={() => setQuery({ req: null })}>Show all courses</button>
+        </div>
+      )}
       <div className="filter-row" role="group" aria-label="Filters">
         {select('dept', 'Department', index.departments.map((d) => [d, d]))}
         {select('level', 'Level', [['lower', 'Lower division'], ['upper', 'Upper division'], ['graduate', 'Graduate'], ['other', 'Professional']])}

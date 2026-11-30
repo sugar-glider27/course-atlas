@@ -28,8 +28,8 @@ export function createDemoProfile(): Profile {
   p.currentTerm = '2026-FA'
   p.graduationTerm = '2028-SP'
   p.programs = [
-    { programId: 'applied-math', catalogYear: '2026-27' },
-    { programId: 'data-science', catalogYear: '2026-27' },
+    { programId: 'applied-math', catalogYear: '2024-25' },
+    { programId: 'data-science', catalogYear: '2024-25' },
   ]
   p.attempts = HISTORY.map(([courseId, termId, status, grade]) => ({
     id: newId('att'), courseId, termId: termId as Attempt['termId'], status, credit: 'ucsd' as const, ...(grade ? { grade } : {}),
