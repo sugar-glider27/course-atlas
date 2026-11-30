@@ -51,12 +51,14 @@ export function createDemoProfile(): Profile {
   }]
   const plan = p.plans[0]
   plan.name = 'Main plan'
+  // Exploring a minor without declaring it: shows hypothetical programs and major/minor overlap.
+  plan.hypotheticalPrograms = [{ programId: 'finance-minor', catalogYear: '2024-25' }]
   plan.terms = ['2027-WI', '2027-SP', '2027-FA', '2028-WI', '2028-SP']
   const place = (courseId: string, termId: string | null) => plan.placements.push({ id: newId('plc'), courseId, termId: termId as Profile['currentTerm'] | null })
   place('DSC 140A', '2027-WI'); place('DSC 102', '2027-WI'); place('MATH 181B', '2027-WI') // planned before MATH 181A: a prerequisite-order warning
   place('MATH 181A', '2027-SP'); place('MATH 173A', '2027-SP'); place('DSC 106', '2027-SP')
   place('DSC 180A', '2027-FA'); place('MATH 189', '2027-FA')
-  place('DSC 180B', '2028-WI'); place('MATH 194', null)
+  place('DSC 180B', '2028-WI'); place('MATH 194', '2028-SP'); place('MATH 183', null)
   p.onboarding = { completedAt: '2026-09-20T12:00:00.000Z', dismissed: true }
   return p
 }

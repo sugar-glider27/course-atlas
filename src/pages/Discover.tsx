@@ -29,10 +29,14 @@ export function Discover() {
   const { query } = useRoute()
   const term = query.get('term') ?? derived.nextTerm
   const list = (query.get('list') as ListName) || 'can'
-  const avail = query.get('avail') ?? 'listed'
+  // Offering data covers only some departments, so a GE focus defaults to every offering status.
+  const geFocus = query.get('list') === 'required' && query.get('program') === 'seventh'
+  const avail = query.get('avail') ?? (geFocus ? 'all' : 'listed')
   const elig = (query.get('elig') ?? 'all') as 'all' | EligibilityState
   const mode = query.get('mode') === 'plan' ? 'plan' : 'completed'
   const grad = query.get('grad') === '1'
+  const program = query.get('program') ?? ''
+  const programOptions = derived.programViews().filter((v) => !v.missing && v.view.program.type !== 'university').map((v) => ({ id: v.programId, name: `${v.view.program.name}${v.hypothetical ? ' (hypothetical)' : ''}` }))
   const reveal = query.get('reveal') === '1'
   const terms = termRange(profile.currentTerm, nextTerm(nextTerm(nextTerm(nextTerm(nextTerm(profile.currentTerm))))), { includeSummer: false })
 
@@ -45,7 +49,8 @@ export function Discover() {
   const visible = (r: Recommendation, l: ListName) =>
     r.lists.has(l) && (reveal || !r.hiddenByAvoid) &&
     (avail === 'all' || r.offering === avail || (l === 'want' && r.wishlisted && avail === 'listed')) &&
-    (l !== 'can' || elig === 'all' || r.eligibility.state === elig)
+    (l !== 'can' || elig === 'all' || r.eligibility.state === elig) &&
+    (l !== 'required' || !program || r.requirementHits.some((h) => h.programId === program && !h.aggregate))
   const counts = Object.fromEntries(LISTS.map(({ id }) => [id, recs.filter((r) => visible(r, id)).length])) as Record<ListName, number>
   const shown = recs.filter((r) => visible(r, list))
   const hiddenAvoid = recs.filter((r) => r.lists.has(list) && r.hiddenByAvoid).length
@@ -67,12 +72,18 @@ export function Discover() {
       </div>
 
       <div className="filter-row">
-        <Segmented label="Offering status" value={avail} onChange={(v) => setQuery({ avail: v === 'listed' ? null : v })}
+        <Segmented label="Offering status" value={avail} onChange={(v) => setQuery({ avail: v })}
           options={[{ value: 'listed', label: `Listed for ${termLabel(term)}` }, { value: 'unknown', label: 'No published listing' }, { value: 'all', label: 'All' }]} />
         {list === 'can' && (
           <select className={elig !== 'all' ? 'select is-set' : 'select'} value={elig} aria-label="Eligibility" onChange={(e) => setQuery({ elig: e.target.value === 'all' ? null : e.target.value })}>
             <option value="all">Any eligible state</option><option value="eligible-now">Eligible now</option>
             <option value="expected">Expected after this quarter</option><option value="per-plan">Eligible according to plan</option>
+          </select>
+        )}
+        {list === 'required' && programOptions.length > 1 && (
+          <select className={program ? 'select is-set' : 'select'} value={program} aria-label="Program" onChange={(e) => setQuery({ program: e.target.value || null })}>
+            <option value="">All programs</option>
+            {programOptions.map((p) => <option key={p.id} value={p.id}>{p.id === 'seventh' ? 'Seventh College GE' : p.name}</option>)}
           </select>
         )}
         {list === 'required' && (
@@ -84,6 +95,10 @@ export function Discover() {
       </div>
 
       <p className="hint legend">* Based on prerequisite data that needs review. “Tentative” means listed in a department's planned schedule; “unknown” means no listing is published, not that the course won't be offered.</p>
+
+      {geFocus && (
+        <div className="callout">Offering data is published only for MATH, DSC and CSE, so most GE courses show “No published listing”. That means unknown, not unavailable. Check the Schedule of Classes for the quarter you plan.</div>
+      )}
 
       {list === 'required' && (
         <div className="callout">

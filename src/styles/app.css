@@ -499,3 +499,6 @@ div.history-main { cursor: default; }
   .req-details { margin-left: 0; }
   .program-summary { text-align: left; }
 }
+
+.overlap-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.overlap-card { display: flex; flex-direction: column; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface-2); min-width: 180px; }

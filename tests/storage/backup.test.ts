@@ -4,7 +4,7 @@ import { createDemoProfile } from '../../src/state/demoProfile'
 import { exportBackup, parseBackup } from '../../src/storage/backup'
 
 const known = (id: string) => id !== 'FAKE 101'
-const programs = (id: string) => ['applied-math', 'data-science'].includes(id)
+const programs = (id: string) => ['applied-math', 'data-science', 'finance-minor'].includes(id)
 
 describe('profile backups', () => {
   it('round-trips the full profile in the documented shape', () => {

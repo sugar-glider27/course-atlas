@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest'
+import { evaluateProgramView } from '../../src/engine/requirements/evaluate'
+import { analyzeOverlap } from '../../src/engine/requirements/overlap'
+import type { OverlapPolicies, ProgramV2 } from '../../src/models/programs'
+import { catalogOf, course, student } from '../fixtures'
+
+// Synthetic demonstration rules, not UCSD requirements.
+const ids = Array.from({ length: 14 }, (_, i) => `M ${101 + i}`)
+const cat = catalogOf(ids.map((id) => course(id)))
+const policies: OverlapPolicies = {
+  schemaVersion: 1, sources: {},
+  doubleMajor: { uniqueUpperUnits: 16, text: '', sourceIds: ['s'] },
+  majorMinor: { maxSharedUpperCourses: 2, maxSharedUpperUnits: 8, text: '', sourceIds: ['s'] },
+  minorWithTwoMajors: { status: 'requires-review', text: 'Review.', sourceIds: ['s'] },
+  incompatible: [{ programs: ['a', 'minor'], catalogYears: ['2026-27'], text: 'Not allowed.', sourceIds: ['s'] }],
+}
+const prog = (id: string, type: ProgramV2['type'], courses: string[], year = '2024-25'): ProgramV2 => ({
+  schemaVersion: 2, id, name: id, type, catalogYear: year, coverage: 'partial', summary: '', sources: {},
+  requirements: [{ id: 'r', group: 'G', label: 'r', text: 'r', rule: { type: 'choose', count: courses.length, from: { courses } } }],
+})
+const view = (p: ProgramV2, s = student(ids.map((id) => [id, 'completed', 'A']))) => ({ view: evaluateProgramView(p, s, s.plans[0], cat.byId), hypothetical: false })
+const status = (r: ReturnType<typeof analyzeOverlap>, id: string) => r.checks.find((c) => c.id === id)?.status
+
+describe('overlap rules', () => {
+  it('checks unique upper-division units for each major of a double major', () => {
+    const a = prog('a', 'major', ['M 101', 'M 102', 'M 103', 'M 104', 'M 105'])
+    const b = prog('b', 'major', ['M 104', 'M 105', 'M 106', 'M 107'])
+    const r = analyzeOverlap([view(a), view(b)], policies, cat.byId, 'planned')
+    expect(status(r, 'unique-a-b')).toBe('violation') // M 101–103 unique: 12 units < 16
+    expect(status(r, 'unique-b-a')).toBe('violation') // M 106–107 unique: 8 units
+    // Not fully covered yet: the shortfall is "pending", not a conflict.
+    const partial = student([['M 101', 'completed', 'A'], ['M 104', 'completed', 'A']])
+    const pending = analyzeOverlap([view(a, partial), view(b, partial)], policies, cat.byId, 'planned')
+    expect(status(pending, 'unique-a-b')).toBe('pending')
+    const wide = prog('c', 'major', ['M 108', 'M 109', 'M 110', 'M 111'])
+    expect(status(analyzeOverlap([view(a), view(wide)], policies, cat.byId, 'planned'), 'unique-a-c')).toBe('ok') // 20 units
+  })
+  it('flags too few unique units and too much minor overlap', () => {
+    const a = prog('a', 'major', ['M 101', 'M 102', 'M 103', 'M 104', 'M 105', 'M 106'])
+    const b = prog('b', 'major', ['M 104', 'M 105', 'M 106', 'M 107'])
+    const minor = prog('minor', 'minor', ['M 101', 'M 102', 'M 103', 'M 108'])
+    const r = analyzeOverlap([view(a), view(b), view(minor)], policies, cat.byId, 'planned')
+    expect(r.checks.find((c) => c.id === 'unique-b-a')).toMatchObject({ status: 'violation' }) // only M 107 unique (4 units)
+    expect(r.checks.find((c) => c.id === 'unique-a-b')?.status).toBe('violation') // M 101–103: 12 units < 16
+    expect(r.checks.find((c) => c.id === 'minor-minor-a')).toMatchObject({ status: 'violation', courses: ['M 101', 'M 102', 'M 103'] })
+    expect(status(r, 'minor-minor-b')).toBe('ok')
+    expect(status(r, 'minor-two-majors-minor')).toBe('review')
+  })
+  it('applies incompatible combinations only for the catalog years that state them', () => {
+    const a = prog('a', 'major', ['M 101'])
+    expect(status(analyzeOverlap([view(a), view(prog('minor', 'minor', ['M 110'], '2026-27'))], policies, cat.byId, 'planned'), 'incompatible-a-minor')).toBe('violation')
+    expect(status(analyzeOverlap([view(a), view(prog('minor', 'minor', ['M 110']))], policies, cat.byId, 'planned'), 'incompatible-a-minor')).toBe('review')
+  })
+})

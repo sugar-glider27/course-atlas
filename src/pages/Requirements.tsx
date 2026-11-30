@@ -9,6 +9,9 @@ import { Badge, Empty, PageHeader, type Tone } from '../components/common/ui'
 import type { Credit, DisplayState, ProgramView, RequirementView } from '../engine/requirements/evaluate'
 import { termLabel } from '../models/terms'
 import { useDerived } from '../state/derived'
+import { useData } from '../data/DataContext'
+import { analyzeOverlap, type OverlapStatus } from '../engine/requirements/overlap'
+import { AlertTriangle, Info } from 'lucide-react'
 
 const STATE: Record<DisplayState, { label: string; tone: Tone; icon: ReactNode }> = {
   completed: { label: 'Completed', tone: 'ok', icon: <CheckCircle2 size={14} /> },
@@ -28,12 +31,13 @@ export function Requirements() {
   return (
     <div className="page">
       <PageHeader title="Requirements"
-        subtitle={<>Each program is checked three ways: completed courses only, then with this quarter's courses, then with your plan. Within a program a course counts toward one requirement, chosen to satisfy as many requirements as possible. Overlap limits between programs are not applied yet. <a href={href('/data')}>About the rules</a></>} />
+        subtitle={<>Each program is checked three ways: completed courses only, then with this quarter's courses, then with your plan. Within a program a course counts toward one requirement, chosen to satisfy as many requirements as possible. Overlap limits between programs are checked below. <a href={href('/data')}>About the rules</a></>} />
       {views.length === 0 && (
         <Empty icon={<ListChecks size={28} />} title="No programs selected">
           Choose your majors, minors and college in <a href={href('/settings')}>Profile & Settings</a>.
         </Empty>
       )}
+      <OverlapSection />
       {views.map((v) => v.missing
         ? <div key={`${v.programId}-${v.catalogYear}`} className="callout">Rules for {v.programId} ({v.catalogYear} catalog) are not encoded yet. Choose another catalog year in Profile & Settings.</div>
         : <ProgramSection key={`${v.programId}-${v.catalogYear}`} view={v.view} hypothetical={v.hypothetical} />)}
@@ -137,5 +141,58 @@ function CreditChip({ credit }: { credit: Credit }) {
       title={credit.basis === 'completed' ? 'Completed' : credit.basis === 'in-progress' ? 'In progress this quarter' : `Planned for ${credit.termId ? termLabel(credit.termId) : 'a future quarter'}`}>
       <span className="mono">{credit.courseId}</span><span className="credit-basis">{label}</span>
     </button>
+  )
+}
+
+const OVERLAP_META: Record<OverlapStatus, { label: string; tone: Tone; icon: ReactNode }> = {
+  ok: { label: 'Within limit', tone: 'ok', icon: <CheckCircle2 size={14} /> },
+  violation: { label: 'Conflict', tone: 'danger', icon: <AlertTriangle size={14} /> },
+  pending: { label: 'Not yet met', tone: 'warn', icon: <CircleDashed size={14} /> },
+  review: { label: 'Needs review', tone: 'warn', icon: <CircleHelp size={14} /> },
+  info: { label: 'For information', tone: 'neutral', icon: <Info size={14} /> },
+}
+
+function OverlapSection() {
+  const { index, programs } = useData()
+  const derived = useDerived()
+  const selected = derived.programViews().filter((v) => !v.missing).map((v) => ({ view: v.view, hypothetical: v.hypothetical }))
+  const academic = selected.filter((s) => s.view.program.type === 'major' || s.view.program.type === 'minor')
+  if (academic.length < 2 && !selected.some((s) => s.view.program.type === 'college')) return null
+  const report = analyzeOverlap(selected, programs.policies, index.byId, 'planned')
+  const sources = programs.policies.sources
+  const order: OverlapStatus[] = ['violation', 'review', 'pending', 'ok', 'info']
+  return (
+    <section className="program-section overlap" aria-label="Program overlap">
+      <header className="program-header">
+        <div><h2>Program overlap</h2><p className="hint">Checked according to your plan, after each program's allocation. Conflicts are explained, not fixed automatically.</p></div>
+      </header>
+      {report.upperByProgram.length > 1 && (
+        <div className="overlap-grid">
+          {report.upperByProgram.map((p) => (
+            <div key={p.programId} className="overlap-card"><strong>{p.name}</strong><span className="muted small">{p.courses.length} upper-division courses · {p.units} units</span></div>
+          ))}
+        </div>
+      )}
+      <ul className="req-list">
+        {[...report.checks].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((c) => {
+          const meta = OVERLAP_META[c.status]
+          return (
+            <li key={c.id} className="req-row">
+              <div className="req-main">
+                <Badge tone={meta.tone} icon={meta.icon}>{meta.label}</Badge>
+                <div className="req-body">
+                  <span className="req-label">{c.title}</span>
+                  <span className="req-remaining">{c.message}</span>
+                  {c.courses.length > 0 && <div className="req-credits">{c.courses.map((id) => <button key={id} type="button" className="credit-chip" onClick={() => openCourse(id)}><span className="mono">{id}</span></button>)}</div>}
+                  <div>{c.sourceIds.map((sid) => sources[sid] ? <a key={sid} className="source-link" href={sources[sid].url} target="_blank" rel="noreferrer"><ExternalLink size={13} /> {sources[sid].title}</a> : null)}</div>
+                </div>
+                <span />
+              </div>
+            </li>
+          )
+        })}
+        {report.checks.length === 0 && <li className="req-row muted">No overlap rules apply to these programs.</li>}
+      </ul>
+    </section>
   )
 }
