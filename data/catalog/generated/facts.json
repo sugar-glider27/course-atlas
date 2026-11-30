@@ -1,0 +1,933 @@
+[
+  {
+    "id": "MATH 18",
+    "title": "Linear Algebra",
+    "units": 4,
+    "fingerprint": "b35c1f0bb815e53374443dd6951d17b93aaf4747968dcdd7f9c73890c17efb43",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math18",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 20A",
+    "title": "Calculus for Science and Engineering",
+    "units": 4,
+    "fingerprint": "e2ee26b815d0ea37be14ae22ae610708bc9032881b770d96699c856cc425a36c",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 20B",
+    "title": "Calculus for Science and Engineering",
+    "units": 4,
+    "fingerprint": "b0a308579919dbaa3e7c2d0d467b58a4585e23e27c0939e06532f9aec7c09c22",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 20C",
+    "title": "Calculus and Analytic Geometry for Science and Engineering",
+    "units": 4,
+    "fingerprint": "924e934f136a0b039ee6529e3a7acabb4338c38b86801635edd419a2820ae3ca",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20c",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 20D",
+    "title": "Introduction to Differential Equations",
+    "units": 4,
+    "fingerprint": "ec830210d801887d6579d42732d4ad5df42bb5b16441225883b206b06930d7a2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20d",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 20E",
+    "title": "Vector Calculus",
+    "units": 4,
+    "fingerprint": "61c777c32f1716764f20b2cc9bf1af84d16f34602aa52da4a9b42025fa0f0690",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20e",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 31AH",
+    "title": "Honors Linear Algebra",
+    "units": 4,
+    "fingerprint": "acb5e5e282f1aeafb1db982cff97af83e2bb1c5fdf0b6aad9999771bddaa78d9",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math31ah",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 31BH",
+    "title": "Honors Multivariable Calculus",
+    "units": 4,
+    "fingerprint": "5872ccb2aee319758aeb85d4f8d97a55dd50af684b30423453ec3ac1cad03aae",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math31bh",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 31CH",
+    "title": "Honors Vector Calculus",
+    "units": 4,
+    "fingerprint": "fbcf144fcd73fccd105cde09e4285a9b8656aa1db1e7af443ddc25ed67e21cf7",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math31ch",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 100A",
+    "title": "Abstract Algebra I",
+    "units": 4,
+    "fingerprint": "dcf1b84d9115c6522ac64b03682b71ba215c3285b22394bd78aa13f0cfd91cc9",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math100a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 100B",
+    "title": "Abstract Algebra II",
+    "units": 4,
+    "fingerprint": "2c034f5e879f9c8bdf54f4b96ae1d21acc745bb2577da069fa7d72c7e40402ec",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math100b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 102",
+    "title": "Applied Linear Algebra",
+    "units": 4,
+    "fingerprint": "21fb8679b0a8f8f370a89678ac5302322c8665f254874b2815b55a80a5efe9d5",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math102",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 103A",
+    "title": "Modern Algebra I",
+    "units": 4,
+    "fingerprint": "92b0f7ebb5ce827ddb0ae4d996d13ce10f88fcd0d9f5c3ca8cc0dc244a044492",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math103a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 103B",
+    "title": "Modern Algebra II",
+    "units": 4,
+    "fingerprint": "c847f7e523fe7839b8035764459ca41a0f333f0a89d0e5d7659a9ecf2292b4e0",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math103b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 109",
+    "title": "Mathematical Reasoning",
+    "units": 4,
+    "fingerprint": "cf35b34cc7243f11742f78f6a008050d88ec77c77b56e23a45601683f40fd341",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math109",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 130",
+    "title": "Differential Equations and Dynamical Systems",
+    "units": 4,
+    "fingerprint": "cabffeaf5dfe7c61efd7f0bb2985d069e8805b7f03abc00f27fcc7805d5b466f",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math130",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 140A",
+    "title": "Foundations of Real Analysis I",
+    "units": 4,
+    "fingerprint": "67361c0024bafda7377a168247d8c111e8514ba91a8866c2452ed200f443dfa2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math140a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 140B",
+    "title": "Foundations of Real Analysis II",
+    "units": 4,
+    "fingerprint": "03f257ba0a17e9214ce729895a2f4b63cc7ce1d973affd7e3b8d30d243839f2b",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math140b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 142A",
+    "title": "Introduction to Analysis I",
+    "units": 4,
+    "fingerprint": "3b8abf94b1f6e56272c44ccf8b0fdbc92dd3413764819cf2b9271a7f387c9389",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math142a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 142B",
+    "title": "Introduction to Analysis II",
+    "units": 4,
+    "fingerprint": "de7b8fbcab5fc44a72df41d91c7149fd8d6ffa081ae2dbe0170b2b864125e8c1",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math142b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 154",
+    "title": "Discrete Mathematics and Graph Theory",
+    "units": 4,
+    "fingerprint": "7cc10d45d3f42b14a18ee3682075f4335b08152887f8c775a7ff56e391bee1f8",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math154",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 163",
+    "title": "History of Mathematics",
+    "units": 4,
+    "fingerprint": "143f0254ccd7c054baabe7d210d09e1a9d9cf11130f281b32d2a0ad05b733d6a",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math163",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 170A",
+    "title": "Introduction to Numerical Analysis: Linear Algebra",
+    "units": 4,
+    "fingerprint": "7b373445ca50db4280e7233984151853fc10213ed1e219b9ed0dac6abe2df843",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math170a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 170B",
+    "title": "Introduction to Numerical Analysis: Approximation and Nonlinear Equations",
+    "units": 4,
+    "fingerprint": "b141c32e54ecc6cd9e8c9b229f59e4f1fc54c0aa5dcd542b75869b5060bc4d91",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math170b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 170C",
+    "title": "Introduction to Numerical Analysis: Ordinary Differential Equations",
+    "units": 4,
+    "fingerprint": "5a9dd42c50cd12c1659b1fac734b24cbfe2a5d2ff0ce02983ff1fc7bbf28c4e7",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math170c",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 171A",
+    "title": "Introduction to Numerical Optimization: Linear Programming",
+    "units": 4,
+    "fingerprint": "ee2ceb55f5ac69718e03dc0ef494f107394de8f01d20a778da7a1e6ac52ac097",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math171a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 171B",
+    "title": "Introduction to Numerical Optimization: Nonlinear Programming",
+    "units": 4,
+    "fingerprint": "6f6face3884dc11ac1870094c1b409bc9950f3776b582435af8a2a51720c567d",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math171b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 173A",
+    "title": "Optimization Methods for Data Science I",
+    "units": 4,
+    "fingerprint": "ff3f9b8e74194b94f143d91b09d278333088e1ee8da223114dee47b7ce8456d2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math173a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 173B",
+    "title": "Optimization Methods for Data Science II",
+    "units": 4,
+    "fingerprint": "b4c51ddf6ea223b8ba85d619097436b2f4c75d4859e896beba02776c7c5192f2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math173b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 174",
+    "title": "Numerical Methods for Physical Modeling",
+    "units": 4,
+    "fingerprint": "41a49c953d2fc2a67069d1853267fc1b2aa9b02983b460e6a4d677a8be3acbf4",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math174",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 180A",
+    "title": "Introduction to Probability",
+    "units": 4,
+    "fingerprint": "fbd11a3115d22502c916c2f8f4a3128a7f14a3db8d7a15eab172d47872864cd3",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math180a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 180B",
+    "title": "Introduction to Stochastic Processes I",
+    "units": 4,
+    "fingerprint": "dc6809035f3cf9fea3c603ec897aabdbb4e9cbc1981766f905cbec5c831c165f",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math180b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 181A",
+    "title": "Introduction to Mathematical Statistics I",
+    "units": 4,
+    "fingerprint": "6efeb261694e0d0195896fe6e262253f23a571c4939e27571110f9df5279491a",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math181a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 183",
+    "title": "Statistical Methods",
+    "units": 4,
+    "fingerprint": "628877b6de9dcfdac07e8577f75427ba11f8938394e7d95331ac0d9a719534ba",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math183",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 184",
+    "title": "Enumerative Combinatorics",
+    "units": 4,
+    "fingerprint": "d07bfeb11ecba4c2cb1ac2f2f14574fb87c1b03edc16538742217b128d8d667c",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math184",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 189",
+    "title": "Exploratory Data Analysis and Inference",
+    "units": 4,
+    "fingerprint": "265f57e516fbba5c61c8baac30c1f4cd33dd74207878dc6b44a19f6655d33e25",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math189",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MATH 200A",
+    "title": "Algebra I",
+    "units": 4,
+    "fingerprint": "a720d59ecaa95789a970bf6b0d8486a7b4c94e9dd55f345b31920babd33653f3",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math200a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 10",
+    "title": "Principles of Data Science",
+    "units": 4,
+    "fingerprint": "a7c5e8d0d7426dacac8a68bc3e33098377d75c525d974199a4f951d7d8a1d8fe",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc10r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 10R",
+    "title": "Principles of Data Science",
+    "units": 4,
+    "fingerprint": "a7c5e8d0d7426dacac8a68bc3e33098377d75c525d974199a4f951d7d8a1d8fe",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc10r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 20",
+    "title": "Programming and Basic Data Structures for Data Science",
+    "units": 4,
+    "fingerprint": "a69298a96b3d0e7702680189cd72e08a4b7209520a02cb95973d489c7f26fba4",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc20r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 20R",
+    "title": "Programming and Basic Data Structures for Data Science",
+    "units": 4,
+    "fingerprint": "a69298a96b3d0e7702680189cd72e08a4b7209520a02cb95973d489c7f26fba4",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc20r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 30",
+    "title": "Data Structures and Algorithms for Data Science",
+    "units": 4,
+    "fingerprint": "d78e0a77ca6926a40091c3ec62f4addc76eaeaa7431f43e53c806748277aa9d1",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc30r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 30R",
+    "title": "Data Structures and Algorithms for Data Science",
+    "units": 4,
+    "fingerprint": "d78e0a77ca6926a40091c3ec62f4addc76eaeaa7431f43e53c806748277aa9d1",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc30r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 40A",
+    "title": "Theoretical Foundations of Data Science I",
+    "units": 4,
+    "fingerprint": "5f9a87bfca1f1765e65fd43b57a6ad025f8132bd56294973fb36f2c734f10cf4",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 40AR",
+    "title": "Theoretical Foundations of Data Science I",
+    "units": 4,
+    "fingerprint": "5f9a87bfca1f1765e65fd43b57a6ad025f8132bd56294973fb36f2c734f10cf4",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 40B",
+    "title": "Theoretical Foundations of Data Science II",
+    "units": 4,
+    "fingerprint": "5232ec28fc75ec0a5ad3d8f54694c467fa1e7995087b7bb3f0c9918e043369b2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 40BR",
+    "title": "Theoretical Foundations of Data Science II",
+    "units": 4,
+    "fingerprint": "5232ec28fc75ec0a5ad3d8f54694c467fa1e7995087b7bb3f0c9918e043369b2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 80",
+    "title": "The Practice and Application of Data Science",
+    "units": 4,
+    "fingerprint": "54917a91354130df2eadff1a26a2324d2c17fc8e82ee165877f2af2779fb94c6",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc80r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 80R",
+    "title": "The Practice and Application of Data Science",
+    "units": 4,
+    "fingerprint": "54917a91354130df2eadff1a26a2324d2c17fc8e82ee165877f2af2779fb94c6",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc80r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 90",
+    "title": "Seminar in Data Science",
+    "units": 2,
+    "fingerprint": "bab9ab95b4ed70c5d1f36edca7dc53d8e5de99fba5d0a7a540bd152ef3d639d3",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc90",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 100",
+    "title": "Introduction to Data Management",
+    "units": 4,
+    "fingerprint": "ea01f54513b1c9de4c72d90afd93734f3c6d2e73f3cf83a3fb7d88095cb190f9",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc100",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 102",
+    "title": "Systems for Scalable Analytics",
+    "units": 4,
+    "fingerprint": "32ef70a4a6de3de31a37e99bbe97feb5711d82a874ca6fe2f9432fb30a241277",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc102",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 104",
+    "title": "Beyond Relational Data Management",
+    "units": 4,
+    "fingerprint": "7b21c64891309161d1a1e2da05287327bd87324e1f2c36a98f677b9d4de00328",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc104",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 106",
+    "title": "Introduction to Data Visualization",
+    "units": 4,
+    "fingerprint": "56ff3c93a2a2b927ab10a1eed8ad58714050f2c4d1031b2cd66f457e41abac28",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc106",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 123A",
+    "title": "Optimization Methods for Data Science I",
+    "units": 4,
+    "fingerprint": "02e7819fd8732811d0d78d220dc77e03b774ae1d7de01d872bd5497117e5dc62",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc123a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 123B",
+    "title": "Optimization Methods for Data Science II",
+    "units": 4,
+    "fingerprint": "33e97a449fc27bd7541694aceab6876f9087cbc72335e09773b612030f24a761",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc123b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 140A",
+    "title": "Probabilistic Modeling and Machine Learning",
+    "units": 4,
+    "fingerprint": "28c510a307fa981fd2ee7b204802d62b36a409014d273bb7f6bea57c5678bfb7",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc140a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 140B",
+    "title": "Representation Learning",
+    "units": 4,
+    "fingerprint": "9d67286a6a6eefbcafa3d47fb646745dc9a013c0f726ae80a99dd2b55b850835",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc140b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 148",
+    "title": "Introduction to Data Mining",
+    "units": 4,
+    "fingerprint": "36113d73b37192e49b6a35ba71a199a8f289743886543923a4a419fac0cc93d6",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc148",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 155",
+    "title": "Hidden Data in Random Matrices",
+    "units": 4,
+    "fingerprint": "500f3cae51ad7877b0d6847dfe23586ac91723017b94c4b47cb820404141d2bc",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc155",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 180A",
+    "title": "Data Science Project I",
+    "units": 4,
+    "fingerprint": "1e597521ea81e506d7faa9e83fd0f57a09fe90b03ea92e25f18404e6ac3840d6",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc180a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 180B",
+    "title": "Data Science Project II",
+    "units": 4,
+    "fingerprint": "4b815aa96c883dde5a794bf6cf8e172331c7794e4477e8ee3cc318cc335e387d",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc180b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 190",
+    "title": "Topics in Data Science",
+    "units": 4,
+    "fingerprint": "b02ef02facd380ca65c661f9b744c8d267c085f78b6939040123316cad26298d",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc190",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 197",
+    "title": "Data Science Internship",
+    "units": {
+      "min": 1,
+      "max": 4
+    },
+    "fingerprint": "0c05a50241e1894a712809488feb0080f5fb46c8ee347a846d24469e66a2fa1b",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc197",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "DSC 200",
+    "title": "Data Science Programming",
+    "units": 4,
+    "fingerprint": "951ca4040f54066d3717889574f7ad58f639cc7068ccd981a94ea468bf5ef1d5",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc200",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 8A",
+    "title": "Introduction to Programming and Computational Problem-Solving I",
+    "units": 4,
+    "fingerprint": "459ed4402023c113d7848e86f44e3d16d69b8624d69edd91af9c91dbe0118713",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse8a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 11",
+    "title": "Introduction to Programming and Computational Problem-Solving: Accelerated Pace",
+    "units": 4,
+    "fingerprint": "eb4d5fb55e1f7a66bad9e517b32a158c4ee8f32f30e60a87ba5b637b36825692",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse11",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 12",
+    "title": "Basic Data Structures and Object-Oriented Design",
+    "units": 4,
+    "fingerprint": "0bd9fc8f96a4b4b89178a7aa01c1cecece26c42b821648dfd6d121920f4e6214",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse12",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 15L",
+    "title": "Software Tools and Techniques Laboratory",
+    "units": 2,
+    "fingerprint": "8805f9e2f603a1bbf0eec9de50b50a6bcbb1bffd416d10a20459e0245ea3f8fa",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse15l",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 20",
+    "title": "Discrete Mathematics",
+    "units": 4,
+    "fingerprint": "9bf488c8b452047ecf4b3eb485d58c63801d1de1d20de2891a1d39710ee3cde9",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse20",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 21",
+    "title": "Mathematics for Algorithms and Systems",
+    "units": 4,
+    "fingerprint": "f40c80ed9e55b1ffa8ff8f5063067f70f74953ad190304da058dc3878e5b45aa",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse21",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 29",
+    "title": "Systems Programming and Software Tools",
+    "units": 4,
+    "fingerprint": "91e4a9d2b7f89d5553de3595bbb76df77ef925b72f5337c742d293b0004fa531",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse29",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 30",
+    "title": "Computer Organization",
+    "units": 4,
+    "fingerprint": "1857d3ea4c573f8eec5f68a33d22016db0269ebb05224a9a587c2aac140b0a13",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse30",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 100",
+    "title": "Advanced Data Structures",
+    "units": 4,
+    "fingerprint": "aa56f50a512ea7c44a6880859268d934861928e36f9e60ae93186ed0e2ac091e",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse100",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 100R",
+    "title": "Advanced Data Structures",
+    "units": 4,
+    "fingerprint": "49e33539ed22e367a8f107586396ed0cec6f2515e3edf0c5f773e0bf4dc387d9",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse100r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 101",
+    "title": "Design and Analysis of Algorithms",
+    "units": 4,
+    "fingerprint": "0fd97fddc7e2e5b65fa2490d395189f7083fef5db0473675ac5398cb549af0fc",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse101",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 103",
+    "title": "A Practical Introduction to Probability and Statistics",
+    "units": 4,
+    "fingerprint": "0f0d054333eec5bf7f010315040ba3070646ebe7aa214a31a1a854c3d85fc48a",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse103",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 105",
+    "title": "Theory of Computability",
+    "units": 4,
+    "fingerprint": "57b990807ba6f518c447d2a182fd002de9002a1604ed969e66f9cece5db4b6c2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse105",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 151A",
+    "title": "Machine Learning: Learning Algorithms",
+    "units": 4,
+    "fingerprint": "29f8fcce4166be9ada9f8ac25335eb385e0c1154135eb9983afaceda727eaf22",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse151a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 152A",
+    "title": "Introduction to Computer Vision I",
+    "units": 4,
+    "fingerprint": "4bd0824d1b81a5ef653440e755dd44e6c4b78c3f214a602d8010f511ebd99f88",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse152a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 158",
+    "title": "Recommender Systems and Web Mining",
+    "units": 4,
+    "fingerprint": "c37452b0819e23aca0e78eb30a79762c99b4e2c7f16817fe5395ad0c5220581c",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse158",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CSE 158R",
+    "title": "Recommender Systems and Web Mining",
+    "units": 4,
+    "fingerprint": "0d7a3ae325c4d311bf011a3d9615414d7efa23884396d395157c55acb0134443",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse158r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "SYN 1",
+    "title": "Communicating for a Changing Planet",
+    "units": 4,
+    "fingerprint": "2c6b94e624eb32e6666f17da97142e886511320609381aa2fab79920d1d476f0",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn1",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "SYN 1R",
+    "title": "Communicating for a Changing Planet",
+    "units": 4,
+    "fingerprint": "98e19ac1794e38927fb862e01132981ce00fb73de0849eca1e58ac2b89c4deda",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn1r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "SYN 2",
+    "title": "Inquiring about a Changing Planet",
+    "units": 4,
+    "fingerprint": "3ac5af185bc6b1c4529d9d2c6169e92abca155ef8f73b0eda43606a15514d88f",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn2",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "SYN 2R",
+    "title": "Inquiring about a Changing Planet",
+    "units": 4,
+    "fingerprint": "b88faaa8b52b4c346ecf4cff45678d137b62d2d32a48b2eb96cd50cc1b4aaa45",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn2r",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "SYN 100",
+    "title": "Engaging with a Changing Planet",
+    "units": 4,
+    "fingerprint": "fe7cb434de806b8f9fa98a45b20637347fe98b966efe1b674c919a51fe802f14",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn100",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 1",
+    "title": "Principles of Microeconomics",
+    "units": 4,
+    "fingerprint": "8e4d37bef1508ebe7f30b21520e51679cbd7afb86db4d2f7dc504e1be168c916",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ1",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 3",
+    "title": "Principles of Macroeconomics",
+    "units": 4,
+    "fingerprint": "d8864e2302ce95fc36265d27817f81f0596272fba4325bb8f2256b54aa625aca",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ3",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 100A",
+    "title": "Microeconomics A",
+    "units": 4,
+    "fingerprint": "fce61941335a58283fdae732d59070d9626da836f5b3f2e3007a6cfac362da4f",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ100a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 100B",
+    "title": "Microeconomics B",
+    "units": 4,
+    "fingerprint": "cb1ca7a6ca58e304e75f6ec4f1b66d72eb7664edba10c8bc0d5b251ca869e69a",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ100b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 100C",
+    "title": "Microeconomics C",
+    "units": 4,
+    "fingerprint": "bae0745ae6775ee7d86c155aee0e6ae8377f0b83bcebdefcfd9a19ded9a14f34",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ100c",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 110A",
+    "title": "Long Run Macroeconomics",
+    "units": 4,
+    "fingerprint": "1323de9ffc2a10309c3145f2cb60be1043957ae1e8e0af11c942b843d62b569d",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ110a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 110B",
+    "title": "Short Run Macroeconomics",
+    "units": 4,
+    "fingerprint": "470ccaecf7eebf699133c837c5702eeef951e1128ebb5c8e70199b5a9b5e56fc",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ110b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 120A",
+    "title": "Econometrics A",
+    "units": 4,
+    "fingerprint": "42e67ea1d964290cc7c43a5c20d52b3b208f9ba22a1b5e8f97436ef48ef0a0a0",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ120a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 120B",
+    "title": "Econometrics B",
+    "units": 4,
+    "fingerprint": "2ff149894ba0cf817d91b979b828be36e6adabeafedc5b1e85af9dc501922a60",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ120b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "ECON 120C",
+    "title": "Econometrics C",
+    "units": 4,
+    "fingerprint": "78dfd2ddb9dfc6d262305ea92a8d1e7b22a71bd4a183d457dac0be4816cb2732",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ120c",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 1",
+    "title": "Introduction to Cognitive Science",
+    "units": 4,
+    "fingerprint": "b56be9c9109168fa0f9255a33ae3798637629651139185f7291a7805722579e3",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs1",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 9",
+    "title": "Introduction to Data Science",
+    "units": 4,
+    "fingerprint": "fd961b5aa9dc2467a0d6fcae33ce7a61aa48a6616b2a390023c907866010401f",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs9",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 14A",
+    "title": "Introduction to Research Methods",
+    "units": 4,
+    "fingerprint": "5135dd6f2894452d88e34570a3b4345988e7f8bb92fa9f9b199756e384e55d8e",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs14a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 14B",
+    "title": "Introduction to Statistical Analysis",
+    "units": 4,
+    "fingerprint": "3d7e52610ae497d50a658e253e09c1826c7c01b42fb0c1dd6c40b78b4437a7c7",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs14b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 100",
+    "title": "Cyborgs Now and in the Future",
+    "units": 4,
+    "fingerprint": "4a1f37f27f259caa4c668c751cd63d9b25db977adb24caf40be02b766ab2841a",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs100",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 101A",
+    "title": "Sensation and Perception",
+    "units": 4,
+    "fingerprint": "dd16c2e8b4791632997f2b42aeb860caedae329187acae4477efed3ca30b5dc2",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs101a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 101B",
+    "title": "Learning, Memory, and Attention",
+    "units": 4,
+    "fingerprint": "495df60b3ec0c63c7418ef7767e8466c299955372be1efc500ad8d9ed927125f",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs101b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 101C",
+    "title": "Language",
+    "units": 4,
+    "fingerprint": "d606a98e426bb931abc39366d8668d9d8de766ea1e00e413093e70a3e8b8959f",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs101c",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 107A",
+    "title": "Neuroanatomy and Physiology",
+    "units": 4,
+    "fingerprint": "d456423b6920792d7ebdc821d8c930ae8500c042a254372f0930bf5fd7811a57",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs107a",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 107B",
+    "title": "Systems Neuroscience",
+    "units": 4,
+    "fingerprint": "1ee622186bcfd8445caaf88f18566da78e3005a2cf066c7b314d167af07d5006",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs107b",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 107C",
+    "title": "Cognitive Neuroscience",
+    "units": 4,
+    "fingerprint": "8b1fecc52212b5bd7434a5f0c2f7e966c9c3e8c93d02502eb5ffc8292951a0ac",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs107c",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "COGS 108",
+    "title": "Data Science in Practice",
+    "units": 4,
+    "fingerprint": "2b416956af2bde1efdde3c7d4ae2d01f8f77f323da8364be22224c4ab2f4e2a7",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs108",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MUS 6",
+    "title": "Electronic Music",
+    "units": 4,
+    "fingerprint": "377592d449ba2f3a80eb764893942cf554299bae099328ef982269049d79936d",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MUS.html#mus6",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "MUS 7",
+    "title": "Music, Media, and Technology",
+    "units": 4,
+    "fingerprint": "a1f20951cebdbd64479792f2412a8acf951f810406735d553d109c9a08a7452a",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/MUS.html#mus7",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "PHIL 13",
+    "title": "Introduction to Philosophy: Ethics",
+    "units": 4,
+    "fingerprint": "dc480ea53387b9501ba54a5e485aa4108439be704cd5d6fc7a11a818e20eded7",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/PHIL.html#phil13",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "PHIL 16",
+    "title": "Science Fiction and Philosophy",
+    "units": 4,
+    "fingerprint": "f98aede6127f31b40781c415ff725461d4558a0d1cf6876e4bd92c8df3406dad",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/PHIL.html#phil16",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "VIS 1",
+    "title": "Introduction to Art Making: Two-Dimensional Practices",
+    "units": 4,
+    "fingerprint": "b1e37d319a017e3d75cffda323261cd54512c813cd7e5ed4ad45f085c630fd61",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/VIS.html#vis1",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "BILD 3",
+    "title": "Organismic and Evolutionary Biology",
+    "units": 4,
+    "fingerprint": "85c9a8c5b4d382f635fdd9f166c23cd2ca9ffa4dfcd8cc381e9028adde002a3e",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/BIOL.html#bild3",
+    "retrievedAt": "2026-11-29"
+  },
+  {
+    "id": "CHEM 6A",
+    "title": "General Chemistry I",
+    "units": 4,
+    "fingerprint": "f305e4b380f2df06f575b460bf06785d369b0eaff58b475f8e6126cd49400dfa",
+    "url": "https://catalog.ucsd.edu/archive/2026-27/courses/CHEM.html#chem6a",
+    "retrievedAt": "2026-11-29"
+  }
+]
