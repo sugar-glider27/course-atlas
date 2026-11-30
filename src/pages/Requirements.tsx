@@ -189,7 +189,7 @@ function OverlapSection() {
                   <span className="req-label">{c.title}</span>
                   <span className="req-remaining">{c.message}</span>
                   {c.courses.length > 0 && <div className="req-credits">{c.courses.map((id) => <button key={id} type="button" className="credit-chip" onClick={() => openCourse(id)}><span className="mono">{id}</span></button>)}</div>}
-                  <div>{c.sourceIds.map((sid) => sources[sid] ? <a key={sid} className="source-link" href={sources[sid].url} target="_blank" rel="noreferrer"><ExternalLink size={13} /> {sources[sid].title}</a> : null)}</div>
+                  <div className="source-links">{c.sourceIds.map((sid) => sources[sid] ? <a key={sid} className="source-link" href={sources[sid].url} target="_blank" rel="noreferrer"><ExternalLink size={13} /> {sources[sid].title}</a> : null)}</div>
                 </div>
                 <span />
               </div>
