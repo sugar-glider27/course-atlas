@@ -1,0 +1,4388 @@
+{
+  "MATH 18": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math18",
+    "fingerprint": "b35c1f0bb815e53374443dd6951d17b93aaf4747968dcdd7f9c73890c17efb43",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use matrices to solve systems, describe vector spaces and study eigenvectors.",
+    "tags": [
+      "linear algebra",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 4C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 10A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20A"
+            }
+          ]
+        },
+        {
+          "type": "unknown",
+          "text": "Check the placement test or AP score against the catalog."
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 31AH"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 20A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20a",
+    "fingerprint": "e2ee26b815d0ea37be14ae22ae610708bc9032881b770d96699c856cc425a36c",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study limits and differentiation for science and engineering problems.",
+    "tags": [
+      "calculus",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 4C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 10A"
+            }
+          ]
+        },
+        {
+          "type": "unknown",
+          "text": "Check the placement test or AP score against the catalog."
+        }
+      ]
+    },
+    "restrictions": [
+      "Prior MATH 10-series credit can reduce the units earned."
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 20B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20b",
+    "fingerprint": "b0a308579919dbaa3e7c2d0d467b58a4585e23e27c0939e06532f9aec7c09c22",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Develop integration methods and use series to represent functions.",
+    "tags": [
+      "calculus",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20A",
+              "minGrade": "C-"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 10B",
+              "minGrade": "C-"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 10C",
+              "minGrade": "C-"
+            }
+          ]
+        },
+        {
+          "type": "unknown",
+          "text": "Check AP Calculus AB or BC scores."
+        }
+      ]
+    },
+    "restrictions": [
+      "Some prior calculus courses reduce the available credit."
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 20C": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20c",
+    "fingerprint": "924e934f136a0b039ee6529e3a7acabb4338c38b86801635edd419a2820ae3ca",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use vectors and derivatives to describe change in several variables.",
+    "tags": [
+      "calculus",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 20B",
+          "minGrade": "C-"
+        },
+        {
+          "type": "unknown",
+          "text": "AP Calculus BC scores of 4 or 5 provide an alternate path."
+        }
+      ]
+    },
+    "restrictions": [
+      "Prior MATH 10C can reduce the available credit."
+    ],
+    "equivalentCourseIds": [
+      "MATH 21C"
+    ],
+    "creditExclusions": [
+      "MATH 31BH"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 20D": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20d",
+    "fingerprint": "ec830210d801887d6579d42732d4ad5df42bb5b16441225883b206b06930d7a2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Solve differential equations and study how their solutions behave.",
+    "tags": [
+      "differential equations",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20C",
+                  "minGrade": "C-"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31BH",
+                  "minGrade": "C-"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18",
+                  "minGrade": "C-"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH",
+                  "minGrade": "C-"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 20E": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math20e",
+    "fingerprint": "61c777c32f1716764f20b2cc9bf1af84d16f34602aa52da4a9b42025fa0f0690",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Apply integration and vector fields to problems in several dimensions.",
+    "tags": [
+      "calculus",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 18",
+              "minGrade": "C-"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20F",
+              "minGrade": "C-"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31AH",
+              "minGrade": "C-"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20C",
+              "minGrade": "C-"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 21C",
+              "minGrade": "C-"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH",
+              "minGrade": "C-"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 31AH": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math31ah",
+    "fingerprint": "acb5e5e282f1aeafb1db982cff97af83e2bb1c5fdf0b6aad9999771bddaa78d9",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore linear transformations and vector spaces in the honors sequence.",
+    "tags": [
+      "linear algebra",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20A",
+              "minGrade": "A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20B",
+              "minGrade": "A"
+            }
+          ]
+        },
+        {
+          "type": "unknown",
+          "text": "An AP Calculus BC score of 5 is another route."
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 18"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 31BH": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math31bh",
+    "fingerprint": "5872ccb2aee319758aeb85d4f8d97a55dd50af684b30423453ec3ac1cad03aae",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Investigate functions of several variables in the honors sequence.",
+    "tags": [
+      "calculus",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 31AH",
+          "minGrade": "B-"
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 20C"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 31CH": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math31ch",
+    "fingerprint": "fbcf144fcd73fccd105cde09e4285a9b8656aa1db1e7af443ddc25ed67e21cf7",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Continue the honors sequence with vector calculus.",
+    "tags": [
+      "calculus",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 31BH",
+          "minGrade": "B-"
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 100A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math100a",
+    "fingerprint": "dcf1b84d9115c6522ac64b03682b71ba215c3285b22394bd78aa13f0cfd91cc9",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Work with groups and the maps connecting algebraic structures.",
+    "tags": [
+      "algebra",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 109"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31CH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 103A"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 100B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math100b",
+    "fingerprint": "2c034f5e879f9c8bdf54f4b96ae1d21acc745bb2577da069fa7d72c7e40402ec",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Extend the abstract algebra sequence through additional algebraic structures.",
+    "tags": [
+      "algebra",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 100A"
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 103B"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 102": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math102",
+    "fingerprint": "21fb8679b0a8f8f370a89678ac5302322c8665f254874b2815b55a80a5efe9d5",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study linear operators and matrix methods in applied settings.",
+    "tags": [
+      "linear algebra",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 103A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math103a",
+    "fingerprint": "92b0f7ebb5ce827ddb0ae4d996d13ce10f88fcd0d9f5c3ca8cc0dc244a044492",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Start a two-quarter algebra sequence with groups and isomorphisms.",
+    "tags": [
+      "algebra",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 109"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31CH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 100A"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 103B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math103b",
+    "fingerprint": "c847f7e523fe7839b8035764459ca41a0f333f0a89d0e5d7659a9ecf2292b4e0",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Continue the modern algebra sequence with rings and fields.",
+    "tags": [
+      "algebra",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 103A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 100A"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 100B"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 109": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math109",
+    "fingerprint": "cf35b34cc7243f11742f78f6a008050d88ec77c77b56e23a45601683f40fd341",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Develop the language and techniques of mathematical proof.",
+    "tags": [
+      "proofs",
+      "mathematical reasoning"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 130": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math130",
+    "fingerprint": "cabffeaf5dfe7c61efd7f0bb2985d069e8805b7f03abc00f27fcc7805d5b466f",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use phase portraits and stability to study dynamical systems.",
+    "tags": [
+      "differential equations",
+      "mathematical modeling"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20D"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "equivalentCourseIds": [
+      "MATH 130A"
+    ],
+    "creditExclusions": [
+      "MATH 130A"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 140A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math140a",
+    "fingerprint": "67361c0024bafda7377a168247d8c111e8514ba91a8866c2452ed200f443dfa2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Begin a proof-based study of real analysis.",
+    "tags": [
+      "analysis",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 109"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31CH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 142A"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 140B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math140b",
+    "fingerprint": "03f257ba0a17e9214ce729895a2f4b63cc7ce1d973affd7e3b8d30d243839f2b",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Continue the foundations sequence in real analysis.",
+    "tags": [
+      "analysis",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 140A"
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 142B"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 142A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math142a",
+    "fingerprint": "3b8abf94b1f6e56272c44ccf8b0fdbc92dd3413764819cf2b9271a7f387c9389",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study rigorous arguments about real numbers, sequences and functions.",
+    "tags": [
+      "analysis",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 109"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31CH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 140A"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 142B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math142b",
+    "fingerprint": "de7b8fbcab5fc44a72df41d91c7149fd8d6ffa081ae2dbe0170b2b864125e8c1",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Continue introductory real analysis with arguments about calculus.",
+    "tags": [
+      "analysis",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 142A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 140A"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 140B"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 154": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math154",
+    "fingerprint": "7cc10d45d3f42b14a18ee3682075f4335b08152887f8c775a7ff56e391bee1f8",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study networks, graph structures and combinatorial problems.",
+    "tags": [
+      "graph theory",
+      "discrete mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 109"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31CH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [
+      "Previous or concurrent MATH 158 affects credit."
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 163": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math163",
+    "fingerprint": "143f0254ccd7c054baabe7d210d09e1a9d9cf11130f281b32d2a0ad05b733d6a",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Trace a changing mathematical topic through its historical sources.",
+    "tags": [
+      "history",
+      "mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 20B"
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 170A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math170a",
+    "fingerprint": "7b373445ca50db4280e7233984151853fc10213ed1e219b9ed0dac6abe2df843",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Analyze numerical algorithms for systems of equations and least squares.",
+    "tags": [
+      "numerical methods",
+      "linear algebra"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20C"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31BH"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "CSE 20"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 15A"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31CH"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 109"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 170B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math170b",
+    "fingerprint": "b141c32e54ecc6cd9e8c9b229f59e4f1fc54c0aa5dcd542b75869b5060bc4d91",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Investigate approximations and numerical solutions of nonlinear equations.",
+    "tags": [
+      "numerical methods",
+      "applied mathematics"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "MATH 170A"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 170C": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math170c",
+    "fingerprint": "5a9dd42c50cd12c1659b1fac734b24cbfe2a5d2ff0ce02983ff1fc7bbf28c4e7",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Approximate solutions to initial-value problems in ordinary differential equations.",
+    "tags": [
+      "numerical methods",
+      "differential equations"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20D"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 21D"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 170B"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 171A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math171a",
+    "fingerprint": "ee2ceb55f5ac69718e03dc0ef494f107394de8f01d20a778da7a1e6ac52ac097",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Formulate linear programs and study algorithms that solve them.",
+    "tags": [
+      "optimization",
+      "linear algebra"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "ECON 172A"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 171B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math171b",
+    "fingerprint": "6f6face3884dc11ac1870094c1b409bc9950f3776b582435af8a2a51720c567d",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Compare numerical methods for constrained and unconstrained optimization.",
+    "tags": [
+      "optimization",
+      "numerical methods"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20C"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31BH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 171A"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "ECON 172B"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 173A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math173a",
+    "fingerprint": "ff3f9b8e74194b94f143d91b09d278333088e1ee8da223114dee47b7ce8456d2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Connect convex geometry, optimization and support vector machines.",
+    "tags": [
+      "optimization",
+      "machine learning"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20C"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31BH"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "DSC 123A"
+    ],
+    "verification": "needs-review",
+    "ambiguity": "Catalog prose mixes 'or' and 'and' without parentheses; grouping chosen by reader, confirm with department."
+  },
+  "MATH 173B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math173b",
+    "fingerprint": "b4c51ddf6ea223b8ba85d619097436b2f4c75d4859e896beba02776c7c5192f2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study least squares and gradient methods for optimization problems.",
+    "tags": [
+      "optimization",
+      "machine learning"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 123A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 173A"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "DSC 123B"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 174": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math174",
+    "fingerprint": "41a49c953d2fc2a67069d1853267fc1b2aa9b02983b460e6a4d677a8be3acbf4",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Build numerical approximations for equations arising in physical models.",
+    "tags": [
+      "numerical methods",
+      "mathematical modeling"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20D"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 21D"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [
+      "Prior numerical methods coursework can limit credit. Check the catalog."
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 180A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math180a",
+    "fingerprint": "fbd11a3115d22502c916c2f8f4a3128a7f14a3db8d7a15eab172d47872864cd3",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Learn to model uncertainty using probability and random variables.",
+    "tags": [
+      "probability",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [
+      "Previous or concurrent statistics coursework can affect credit."
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 180B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math180b",
+    "fingerprint": "dc6809035f3cf9fea3c603ec897aabdbb4e9cbc1981766f905cbec5c831c165f",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use probability to analyze random walks and Poisson processes.",
+    "tags": [
+      "probability",
+      "stochastic processes"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20D"
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 109"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31CH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 181A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math181a",
+    "fingerprint": "6efeb261694e0d0195896fe6e262253f23a571c4939e27571110f9df5279491a",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Develop statistical inference from probability models.",
+    "tags": [
+      "statistics",
+      "probability"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 183": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math183",
+    "fingerprint": "628877b6de9dcfdac07e8577f75427ba11f8938394e7d95331ac0d9a719534ba",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Apply statistical methods to data and inference problems.",
+    "tags": [
+      "statistics",
+      "data analysis"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [
+      "Check previous or concurrent probability and statistics courses for reduced credit."
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 184": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math184",
+    "fingerprint": "d07bfeb11ecba4c2cb1ac2f2f14574fb87c1b03edc16538742217b128d8d667c",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Count combinatorial objects using bijections and generating functions.",
+    "tags": [
+      "discrete mathematics",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 109"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31CH"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [
+      "Credit is restricted by prior or concurrent MATH 188."
+    ],
+    "equivalentCourseIds": [
+      "MATH 184A"
+    ],
+    "verification": "needs-review"
+  },
+  "MATH 189": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math189",
+    "fingerprint": "265f57e516fbba5c61c8baac30c1f4cd33dd74207878dc6b44a19f6655d33e25",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use R to explore data, test models and estimate uncertainty.",
+    "tags": [
+      "statistics",
+      "data analysis"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 20F"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "BENG 134"
+                },
+                {
+                  "type": "course",
+                  "courseId": "CSE 103"
+                },
+                {
+                  "type": "course",
+                  "courseId": "ECE 109"
+                },
+                {
+                  "type": "course",
+                  "courseId": "ECON 120A"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MAE 108"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 180A"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 183"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 186"
+                },
+                {
+                  "type": "course",
+                  "courseId": "SE 125"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MATH 200A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MATH.html#math200a",
+    "fingerprint": "a720d59ecaa95789a970bf6b0d8486a7b4c94e9dd55f345b31920babd33653f3",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study algebraic structures in the graduate algebra sequence.",
+    "tags": [
+      "algebra",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "unknown",
+          "text": "Check graduate standing in one of the five specified mathematics programs."
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [
+      "Graduate course. Departmental enrollment conditions apply."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 10": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc10r",
+    "fingerprint": "a7c5e8d0d7426dacac8a68bc3e33098377d75c525d974199a4f951d7d8a1d8fe",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore real datasets with Python, visualization and statistical simulation.",
+    "tags": [
+      "data analysis",
+      "python",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "DSC 10R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc10r",
+    "fingerprint": "a7c5e8d0d7426dacac8a68bc3e33098377d75c525d974199a4f951d7d8a1d8fe",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore real datasets with Python, visualization and statistical simulation.",
+    "tags": [
+      "data analysis",
+      "python",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "DSC 20": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc20r",
+    "fingerprint": "a69298a96b3d0e7702680189cd72e08a4b7209520a02cb95973d489c7f26fba4",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Practice recursion, abstraction and data structures in Python.",
+    "tags": [
+      "programming",
+      "python"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "DSC 10"
+        },
+        {
+          "type": "course",
+          "courseId": "DSC 10R"
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 20R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc20r",
+    "fingerprint": "a69298a96b3d0e7702680189cd72e08a4b7209520a02cb95973d489c7f26fba4",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Practice recursion, abstraction and data structures in Python.",
+    "tags": [
+      "programming",
+      "python"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "DSC 10"
+        },
+        {
+          "type": "course",
+          "courseId": "DSC 10R"
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 30": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc30r",
+    "fingerprint": "d78e0a77ca6926a40091c3ec62f4addc76eaeaa7431f43e53c806748277aa9d1",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Build larger Java programs using data structures and algorithms.",
+    "tags": [
+      "algorithms",
+      "programming"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "DSC 20"
+        },
+        {
+          "type": "course",
+          "courseId": "DSC 20R"
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 30R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc30r",
+    "fingerprint": "d78e0a77ca6926a40091c3ec62f4addc76eaeaa7431f43e53c806748277aa9d1",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Build larger Java programs using data structures and algorithms.",
+    "tags": [
+      "algorithms",
+      "programming"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "DSC 20"
+        },
+        {
+          "type": "course",
+          "courseId": "DSC 20R"
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 40A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "fingerprint": "5f9a87bfca1f1765e65fd43b57a6ad025f8132bd56294973fb36f2c734f10cf4",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Derive mathematical models for prediction, loss and classification.",
+    "tags": [
+      "machine learning",
+      "optimization",
+      "probability"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 10"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 10R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 18"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20F"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31AH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 40AR": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "fingerprint": "5f9a87bfca1f1765e65fd43b57a6ad025f8132bd56294973fb36f2c734f10cf4",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Derive mathematical models for prediction, loss and classification.",
+    "tags": [
+      "machine learning",
+      "optimization",
+      "probability"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 10"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 10R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 18"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20F"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31AH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 40B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "fingerprint": "5232ec28fc75ec0a5ad3d8f54694c467fa1e7995087b7bb3f0c9918e043369b2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Analyze algorithms, recurrences and graphs for data science.",
+    "tags": [
+      "algorithms",
+      "graph theory"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 20"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 20R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 40A"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40AR"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 40BR": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc40r",
+    "fingerprint": "5232ec28fc75ec0a5ad3d8f54694c467fa1e7995087b7bb3f0c9918e043369b2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Analyze algorithms, recurrences and graphs for data science.",
+    "tags": [
+      "algorithms",
+      "graph theory"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 20"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 20R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 40A"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40AR"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 80": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc80r",
+    "fingerprint": "54917a91354130df2eadff1a26a2324d2c17fc8e82ee165877f2af2779fb94c6",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Take data through cleaning, exploration, modeling and inference.",
+    "tags": [
+      "data analysis",
+      "machine learning",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 30"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 30R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 40A"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40AR"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 80R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc80r",
+    "fingerprint": "54917a91354130df2eadff1a26a2324d2c17fc8e82ee165877f2af2779fb94c6",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Take data through cleaning, exploration, modeling and inference.",
+    "tags": [
+      "data analysis",
+      "machine learning",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 30"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 30R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 40A"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40AR"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 90": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc90",
+    "fingerprint": "bab9ab95b4ed70c5d1f36edca7dc53d8e5de99fba5d0a7a540bd152ef3d639d3",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore data science research through faculty presentations.",
+    "tags": [
+      "research",
+      "data science"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "DSC 10"
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "repeatability": {
+      "maxAttempts": 4,
+      "distinctTopics": false
+    },
+    "verification": "needs-review"
+  },
+  "DSC 100": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc100",
+    "fingerprint": "ea01f54513b1c9de4c72d90afd93734f3c6d2e73f3cf83a3fb7d88095cb190f9",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Represent, query and manage data in database systems.",
+    "tags": [
+      "databases",
+      "data engineering"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 40B"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40BR"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80R"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 102": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc102",
+    "fingerprint": "32ef70a4a6de3de31a37e99bbe97feb5711d82a874ca6fe2f9432fb30a241277",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Design computing systems that support analysis at scale.",
+    "tags": [
+      "data engineering",
+      "distributed systems"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "DSC 100"
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 104": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc104",
+    "fingerprint": "7b21c64891309161d1a1e2da05287327bd87324e1f2c36a98f677b9d4de00328",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Compare graph, array and other nonrelational data models.",
+    "tags": [
+      "databases",
+      "data engineering"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "DSC 100"
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 106": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc106",
+    "fingerprint": "56ff3c93a2a2b927ab10a1eed8ad58714050f2c4d1031b2cd66f457e41abac28",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Design interactive displays that help readers interpret data.",
+    "tags": [
+      "visualization",
+      "design",
+      "data analysis"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "DSC 80"
+        },
+        {
+          "type": "course",
+          "courseId": "DSC 80R"
+        }
+      ]
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 123A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc123a",
+    "fingerprint": "02e7819fd8732811d0d78d220dc77e03b774ae1d7de01d872bd5497117e5dc62",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Apply convex analysis and programming methods to learning problems.",
+    "tags": [
+      "optimization",
+      "machine learning"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "all",
+          "children": [
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 20C"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31BH"
+                }
+              ]
+            },
+            {
+              "type": "any",
+              "children": [
+                {
+                  "type": "course",
+                  "courseId": "MATH 18"
+                },
+                {
+                  "type": "course",
+                  "courseId": "MATH 31AH"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 173A"
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 123B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc123b",
+    "fingerprint": "33e97a449fc27bd7541694aceab6876f9087cbc72335e09773b612030f24a761",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Investigate optimization algorithms for constrained and unconstrained models.",
+    "tags": [
+      "optimization",
+      "machine learning"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 173A"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 123A"
+            }
+          ]
+        },
+        {
+          "type": "permission",
+          "text": "A documented instructor approval can replace the usual courses."
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 173B"
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 140A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc140a",
+    "fingerprint": "28c510a307fa981fd2ee7b204802d62b36a409014d273bb7f6bea57c5678bfb7",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Construct probabilistic models and use them for machine learning.",
+    "tags": [
+      "machine learning",
+      "probability"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "ECE 109"
+            },
+            {
+              "type": "course",
+              "courseId": "ECON 120A"
+            },
+            {
+              "type": "course",
+              "courseId": "MAE 108"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 183"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 186"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 140B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc140b",
+    "fingerprint": "9d67286a6a6eefbcafa3d47fb646745dc9a013c0f726ae80a99dd2b55b850835",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Learn representations of data for machine learning tasks.",
+    "tags": [
+      "machine learning",
+      "representation learning"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "ECE 109"
+            },
+            {
+              "type": "course",
+              "courseId": "ECON 120A"
+            },
+            {
+              "type": "course",
+              "courseId": "MAE 108"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 183"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 186"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 148": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc148",
+    "fingerprint": "36113d73b37192e49b6a35ba71a199a8f289743886543923a4a419fac0cc93d6",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study methods for finding patterns in large collections of data.",
+    "tags": [
+      "machine learning",
+      "data mining"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 40B"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 12"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 15L"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180B"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 181A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 183"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 186"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 103"
+            },
+            {
+              "type": "course",
+              "courseId": "ECE 109"
+            },
+            {
+              "type": "course",
+              "courseId": "ECON 120A"
+            },
+            {
+              "type": "course",
+              "courseId": "MAE 108"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "DS25 students have priority. Other students can enroll if space permits."
+    ],
+    "creditExclusions": [
+      "CSE 158",
+      "CSE 158R"
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 155": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc155",
+    "fingerprint": "500f3cae51ad7877b0d6847dfe23586ac91723017b94c4b47cb820404141d2bc",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study when principal components distinguish a signal from random noise.",
+    "tags": [
+      "linear algebra",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 180A"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 18"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31AH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "MATH 182"
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 180A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc180a",
+    "fingerprint": "1e597521ea81e506d7faa9e83fd0f57a09fe90b03ea92e25f18404e6ac3840d6",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Develop a research project spanning data collection, modeling and interpretation.",
+    "tags": [
+      "research",
+      "data analysis"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The published list combines required courses with several alternative machine learning courses. Verify the grouping with HDSI."
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "Restricted to DS25 students.",
+      "Winter capstone entry has additional department criteria."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 180B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc180b",
+    "fingerprint": "4b815aa96c883dde5a794bf6cf8e172331c7794e4477e8ee3cc318cc335e387d",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Continue the capstone study begun in the first project course.",
+    "tags": [
+      "research",
+      "data analysis"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "DSC 180A"
+    },
+    "restrictions": [
+      "Upper-division standing required.",
+      "Restricted to DS25 students.",
+      "Enrollment requires the corresponding DSC 180A discussion section."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 190": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc190",
+    "fingerprint": "b02ef02facd380ca65c661f9b744c8d267c085f78b6939040123316cad26298d",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Investigate a rotating topic in data science. Offerings carry individual topic titles.",
+    "tags": [
+      "research",
+      "data science"
+    ],
+    "prerequisites": {
+      "type": "permission",
+      "text": "Instructor and department approval are required for the selected topic."
+    },
+    "restrictions": [
+      "Upper-division standing required."
+    ],
+    "repeatability": {
+      "maxAttempts": 4,
+      "distinctTopics": true
+    },
+    "verification": "needs-review"
+  },
+  "DSC 197": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc197",
+    "fingerprint": "0c05a50241e1894a712809488feb0080f5fb46c8ee347a846d24469e66a2fa1b",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Conduct faculty-supervised research connected to an internship.",
+    "tags": [
+      "research",
+      "experiential learning"
+    ],
+    "prerequisites": {
+      "type": "permission",
+      "text": "Instructor and department approval plus a special studies application are required."
+    },
+    "restrictions": [
+      "Upper-division standing required."
+    ],
+    "verification": "needs-review"
+  },
+  "DSC 200": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/DSC.html#dsc200",
+    "fingerprint": "951ca4040f54066d3717889574f7ad58f639cc7068ccd981a94ea468bf5ef1d5",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Practice programming and data structures for graduate data science work.",
+    "tags": [
+      "programming",
+      "algorithms"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [
+      "Restricted to the DS75 and DS76 graduate programs."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 8A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse8a",
+    "fingerprint": "459ed4402023c113d7848e86f44e3d16d69b8624d69edd91af9c91dbe0118713",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Write, trace and test programs that work with structured data.",
+    "tags": [
+      "programming",
+      "computer science"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits.",
+      "Earlier CSE 8B or CSE 11 can preclude credit."
+    ],
+    "creditExclusions": [
+      "COGS 18",
+      "CSE 6R"
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 11": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse11",
+    "fingerprint": "eb4d5fb55e1f7a66bad9e517b32a158c4ee8f32f30e60a87ba5b637b36825692",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Build object-oriented programs in an accelerated introduction to computing.",
+    "tags": [
+      "programming",
+      "computer science"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits.",
+      "Prior or concurrent CSE 8B precludes CSE 11 credit."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 12": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse12",
+    "fingerprint": "0bd9fc8f96a4b4b89178a7aa01c1cecece26c42b821648dfd6d121920f4e6214",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Implement data structures and develop object-oriented programs.",
+    "tags": [
+      "algorithms",
+      "programming"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 8B"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 11"
+        }
+      ]
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 15L": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse15l",
+    "fingerprint": "8805f9e2f603a1bbf0eec9de50b50a6bcbb1bffd416d10a20459e0245ea3f8fa",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use software tools to build, test and maintain programs.",
+    "tags": [
+      "software engineering",
+      "programming"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 8B"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 11"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 12"
+        },
+        {
+          "type": "course",
+          "courseId": "DSC 30"
+        }
+      ]
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 20": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse20",
+    "fingerprint": "9bf488c8b452047ecf4b3eb485d58c63801d1de1d20de2891a1d39710ee3cde9",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use logic, sets and mathematical reasoning to specify computations.",
+    "tags": [
+      "discrete mathematics",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 11",
+          "minGrade": "C-"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 6R",
+          "minGrade": "C-"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 8A",
+          "minGrade": "C-"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 8B",
+          "minGrade": "C-"
+        },
+        {
+          "type": "course",
+          "courseId": "ECE 15",
+          "minGrade": "C-"
+        }
+      ]
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 21": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse21",
+    "fingerprint": "f40c80ed9e55b1ffa8ff8f5063067f70f74953ad190304da058dc3878e5b45aa",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Develop combinatorial and probabilistic methods for algorithms.",
+    "tags": [
+      "algorithms",
+      "discrete mathematics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 20"
+        },
+        {
+          "type": "course",
+          "courseId": "MATH 15A"
+        },
+        {
+          "type": "course",
+          "courseId": "MATH 31CH"
+        }
+      ]
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits.",
+      "Prior or concurrent MATH 154, 184 or 188 can preclude credit."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 29": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse29",
+    "fingerprint": "91e4a9d2b7f89d5553de3595bbb76df77ef925b72f5337c742d293b0004fa531",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Develop tools and systems programs in a Unix environment.",
+    "tags": [
+      "systems",
+      "programming"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 11"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 8B"
+        },
+        {
+          "type": "course",
+          "courseId": "ECE 15"
+        }
+      ]
+    },
+    "restrictions": [
+      "Prior CSE 15L reduces the available credit to two units."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 30": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse30",
+    "fingerprint": "1857d3ea4c573f8eec5f68a33d22016db0269ebb05224a9a587c2aac140b0a13",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Connect software execution to the architecture of a computer.",
+    "tags": [
+      "systems",
+      "computer science"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 15L"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 29"
+        },
+        {
+          "type": "course",
+          "courseId": "ECE 15"
+        }
+      ]
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 100": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse100",
+    "fingerprint": "aa56f50a512ea7c44a6880859268d934861928e36f9e60ae93186ed0e2ac091e",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Implement and analyze data structures for computational problems.",
+    "tags": [
+      "algorithms",
+      "programming"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 21"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 154"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 158"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 184"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 188"
+            }
+          ]
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 12"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 15L"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            },
+            {
+              "type": "course",
+              "courseId": "ECE 15"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits."
+    ],
+    "creditExclusions": [
+      "CSE 100R"
+    ],
+    "verification": "needs-review",
+    "ambiguity": "Catalog prose mixes 'or' and 'and' without parentheses; grouping chosen by reader, confirm with department."
+  },
+  "CSE 100R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse100r",
+    "fingerprint": "49e33539ed22e367a8f107586396ed0cec6f2515e3edf0c5f773e0bf4dc387d9",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Implement and analyze data structures for computational problems.",
+    "tags": [
+      "algorithms",
+      "programming"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 21"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 154"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 158"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 184"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 188"
+            }
+          ]
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 12"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 15L"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            },
+            {
+              "type": "course",
+              "courseId": "ECE 15"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [],
+    "creditExclusions": [
+      "CSE 100"
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 101": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse101",
+    "fingerprint": "0fd97fddc7e2e5b65fa2490d395189f7083fef5db0473675ac5398cb549af0fc",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Design algorithms and reason about their correctness and cost.",
+    "tags": [
+      "algorithms",
+      "proofs"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 21"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 154"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 158"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 184"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 188"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 12"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 30"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Undergraduate priority. Graduate students can enroll if space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 103": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse103",
+    "fingerprint": "0f0d054333eec5bf7f010315040ba3070646ebe7aa214a31a1a854c3d85fc48a",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Apply probabilistic reasoning and statistics in computing.",
+    "tags": [
+      "statistics",
+      "probability"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "MATH 20B"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 21"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 154"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 158"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 184"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 188"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Priority for CS25, CS26, CS27, CS28 and CS29. Other students may enroll as space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 105": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse105",
+    "fingerprint": "57b990807ba6f518c447d2a182fd002de9002a1604ed969e66f9cece5db4b6c2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study automata, formal languages and limits of computability.",
+    "tags": [
+      "theory",
+      "discrete mathematics"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 12"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 20"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 109"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 15A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31CH"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 21"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 100A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 103A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 154"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 158"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 184"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 188"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Priority for CS25, CS26, CS27, CS29, EC26 and MA30. Other students may enroll as space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 151A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse151a",
+    "fingerprint": "29f8fcce4166be9ada9f8ac25335eb385e0c1154135eb9983afaceda727eaf22",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study classification, clustering and the reasoning behind learning algorithms.",
+    "tags": [
+      "machine learning",
+      "algorithms"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 12"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40B"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 15L"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "COGS 118D"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 103"
+            },
+            {
+              "type": "course",
+              "courseId": "ECE 109"
+            },
+            {
+              "type": "course",
+              "courseId": "ECON 120A"
+            },
+            {
+              "type": "course",
+              "courseId": "MAE 108"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180B"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 181A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 183"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 186"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 18"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31AH"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Priority for CS25, CS26, CS27, CS29, EC26 and DS25. Other students may enroll as space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 152A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse152a",
+    "fingerprint": "4bd0824d1b81a5ef653440e755dd44e6c4b78c3f214a602d8010f511ebd99f88",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Learn how computers detect objects and reconstruct scenes from images.",
+    "tags": [
+      "computer vision",
+      "machine learning"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 18"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31AH"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 12"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 30"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 15L"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Priority for CS25, CS26, CS27, CS29 and EC26. Other students may enroll as space permits."
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 158": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse158",
+    "fingerprint": "c37452b0819e23aca0e78eb30a79762c99b4e2c7f16817fe5395ad0c5220581c",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Build recommendation models from patterns in user and web data.",
+    "tags": [
+      "recommendation systems",
+      "machine learning"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 12"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40B"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 15L"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "BENG 100"
+            },
+            {
+              "type": "course",
+              "courseId": "BENG 134"
+            },
+            {
+              "type": "course",
+              "courseId": "COGS 118D"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 103"
+            },
+            {
+              "type": "course",
+              "courseId": "ECE 109"
+            },
+            {
+              "type": "course",
+              "courseId": "ECON 120A"
+            },
+            {
+              "type": "course",
+              "courseId": "MAE 108"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180B"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 181A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 183"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 186"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Priority for CS25, CS26, CS27, CS29, EC26 and DS25. Other students may enroll as space permits."
+    ],
+    "creditExclusions": [
+      "CSE 158R",
+      "DSC 148"
+    ],
+    "verification": "needs-review"
+  },
+  "CSE 158R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CSE.html#cse158r",
+    "fingerprint": "0d7a3ae325c4d311bf011a3d9615414d7efa23884396d395157c55acb0134443",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Build recommendation models from patterns in user and web data.",
+    "tags": [
+      "recommendation systems",
+      "machine learning"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 12"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40B"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CSE 15L"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "BENG 100"
+            },
+            {
+              "type": "course",
+              "courseId": "BENG 134"
+            },
+            {
+              "type": "course",
+              "courseId": "COGS 118D"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 103"
+            },
+            {
+              "type": "course",
+              "courseId": "ECE 109"
+            },
+            {
+              "type": "course",
+              "courseId": "ECON 120A"
+            },
+            {
+              "type": "course",
+              "courseId": "MAE 108"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180B"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 181A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 183"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 186"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Priority for CS25, CS26, CS27, CS28, CS29, EC26 and DS25. Other students may enroll as space permits."
+    ],
+    "creditExclusions": [
+      "CSE 158",
+      "DSC 148"
+    ],
+    "verification": "needs-review"
+  },
+  "SYN 1": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn1",
+    "fingerprint": "2c6b94e624eb32e6666f17da97142e886511320609381aa2fab79920d1d476f0",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Analyze how writing about climate change reaches different audiences.",
+    "tags": [
+      "writing",
+      "climate"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "Verify fulfillment of UC Entry Level Writing."
+    },
+    "restrictions": [
+      "Seventh College students only. Letter grading is required for Seventh GE credit."
+    ],
+    "creditExclusions": [
+      "SYN 1R"
+    ],
+    "verification": "needs-review"
+  },
+  "SYN 2": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn2",
+    "fingerprint": "3ac5af185bc6b1c4529d9d2c6169e92abca155ef8f73b0eda43606a15514d88f",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Design an interdisciplinary research proposal about environmental and social change.",
+    "tags": [
+      "writing",
+      "climate",
+      "research"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "SYN 1"
+        },
+        {
+          "type": "course",
+          "courseId": "SYN 1R"
+        }
+      ]
+    },
+    "restrictions": [
+      "Seventh College students only. Letter grading is required for Seventh GE credit."
+    ],
+    "creditExclusions": [
+      "SYN 2R"
+    ],
+    "verification": "needs-review"
+  },
+  "SYN 1R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn1r",
+    "fingerprint": "98e19ac1794e38927fb862e01132981ce00fb73de0849eca1e58ac2b89c4deda",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Analyze how writing about climate change reaches different audiences.",
+    "tags": [
+      "writing",
+      "climate"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "Verify fulfillment of UC Entry Level Writing."
+    },
+    "restrictions": [
+      "Seventh College students only. Letter grading is required for Seventh GE credit."
+    ],
+    "creditExclusions": [
+      "SYN 1"
+    ],
+    "verification": "needs-review"
+  },
+  "SYN 2R": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn2r",
+    "fingerprint": "b88faaa8b52b4c346ecf4cff45678d137b62d2d32a48b2eb96cd50cc1b4aaa45",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Design an interdisciplinary research proposal about environmental and social change.",
+    "tags": [
+      "writing",
+      "climate",
+      "research"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "SYN 1"
+        },
+        {
+          "type": "course",
+          "courseId": "SYN 1R"
+        }
+      ]
+    },
+    "restrictions": [
+      "Seventh College students only. Letter grading is required for Seventh GE credit."
+    ],
+    "creditExclusions": [
+      "SYN 2"
+    ],
+    "verification": "needs-review"
+  },
+  "SYN 100": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/SYN.html#syn100",
+    "fingerprint": "fe7cb434de806b8f9fa98a45b20637347fe98b966efe1b674c919a51fe802f14",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Carry out a collaborative project addressing a changing planet.",
+    "tags": [
+      "climate",
+      "experiential learning"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "SYN 1"
+            },
+            {
+              "type": "course",
+              "courseId": "SYN 1R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "SYN 2"
+            },
+            {
+              "type": "course",
+              "courseId": "SYN 2R"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Seventh College students only. Letter grading is required for Seventh GE credit.",
+      "Upper-division standing required."
+    ],
+    "verification": "needs-review"
+  },
+  "ECON 1": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ1",
+    "fingerprint": "8e4d37bef1508ebe7f30b21520e51679cbd7afb86db4d2f7dc504e1be168c916",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Model how consumers and firms make choices in markets.",
+    "tags": [
+      "economics",
+      "social science"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The catalog entry omits an explicit prerequisite statement. Check enrollment conditions."
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "ECON 3": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ3",
+    "fingerprint": "d8864e2302ce95fc36265d27817f81f0596272fba4325bb8f2256b54aa625aca",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore inflation, employment and policy in the economy.",
+    "tags": [
+      "economics",
+      "social science"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "ECON 1"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "ECON 100A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ100a",
+    "fingerprint": "fce61941335a58283fdae732d59070d9626da836f5b3f2e3007a6cfac362da4f",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Analyze consumer demand, production costs and competitive markets.",
+    "tags": [
+      "economics",
+      "social science"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "ECON 1"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 10C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "ECON 100B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ100b",
+    "fingerprint": "cb1ca7a6ca58e304e75f6ec4f1b66d72eb7664edba10c8bc0d5b251ca869e69a",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study market power, strategic behavior and public goods.",
+    "tags": [
+      "economics",
+      "social science"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "ECON 100A"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "ECON 100C": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ100c",
+    "fingerprint": "bae0745ae6775ee7d86c155aee0e6ae8377f0b83bcebdefcfd9a19ded9a14f34",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Apply economic theory to production, consumption and welfare.",
+    "tags": [
+      "economics",
+      "social science"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "ECON 100B"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "ECON 110A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ110a",
+    "fingerprint": "1323de9ffc2a10309c3145f2cb60be1043957ae1e8e0af11c942b843d62b569d",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use macroeconomic models to investigate long-run growth.",
+    "tags": [
+      "economics",
+      "social science"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "ECON 1"
+        },
+        {
+          "type": "course",
+          "courseId": "ECON 3"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 10C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "ECON 110B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ110b",
+    "fingerprint": "470ccaecf7eebf699133c837c5702eeef951e1128ebb5c8e70199b5a9b5e56fc",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study business cycles and the effects of money and trade.",
+    "tags": [
+      "economics",
+      "social science"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "ECON 1"
+        },
+        {
+          "type": "course",
+          "courseId": "ECON 3"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 10C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "ECON 120A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ120a",
+    "fingerprint": "42e67ea1d964290cc7c43a5c20d52b3b208f9ba22a1b5e8f97436ef48ef0a0a0",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use probability and statistical inference to study economic data.",
+    "tags": [
+      "economics",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "ECON 1"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "MATH 10C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 20C"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 31BH"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [
+      "Prior statistics or econometrics courses can limit credit. Consult the catalog."
+    ],
+    "verification": "needs-review"
+  },
+  "ECON 120B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ120b",
+    "fingerprint": "2ff149894ba0cf817d91b979b828be36e6adabeafedc5b1e85af9dc501922a60",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Estimate economic relationships using regression and hypothesis tests.",
+    "tags": [
+      "economics",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "ECE 109"
+        },
+        {
+          "type": "course",
+          "courseId": "ECON 120A"
+        },
+        {
+          "type": "course",
+          "courseId": "MAE 108"
+        },
+        {
+          "type": "course",
+          "courseId": "MATH 180A"
+        },
+        {
+          "type": "course",
+          "courseId": "MATH 183"
+        },
+        {
+          "type": "course",
+          "courseId": "MATH 186"
+        }
+      ]
+    },
+    "restrictions": [
+      "Prior statistics or econometrics courses can limit credit. Consult the catalog."
+    ],
+    "verification": "needs-review"
+  },
+  "ECON 120C": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/ECON.html#econ120c",
+    "fingerprint": "78dfd2ddb9dfc6d262305ea92a8d1e7b22a71bd4a183d457dac0be4816cb2732",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Examine economic cause and effect using experimental and observational methods.",
+    "tags": [
+      "economics",
+      "statistics"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "ECON 120B"
+        },
+        {
+          "type": "course",
+          "courseId": "MATH 181B"
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 1": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs1",
+    "fingerprint": "b56be9c9109168fa0f9255a33ae3798637629651139185f7291a7805722579e3",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Survey how cognition is studied across several disciplines.",
+    "tags": [
+      "cognition",
+      "psychology"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The catalog entry omits an explicit prerequisite statement. Check enrollment conditions."
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 9": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs9",
+    "fingerprint": "fd961b5aa9dc2467a0d6fcae33ce7a61aa48a6616b2a390023c907866010401f",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use examples from cognition to investigate what can be learned from data.",
+    "tags": [
+      "data analysis",
+      "cognition"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The catalog entry omits an explicit prerequisite statement. Check enrollment conditions."
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 14A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs14a",
+    "fingerprint": "5135dd6f2894452d88e34570a3b4345988e7f8bb92fa9f9b199756e384e55d8e",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Design observational and experimental studies in cognitive science.",
+    "tags": [
+      "research",
+      "cognition"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The catalog entry omits an explicit prerequisite statement. Check enrollment conditions."
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 14B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs14b",
+    "fingerprint": "3d7e52610ae497d50a658e253e09c1826c7c01b42fb0c1dd6c40b78b4437a7c7",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use statistical tests to interpret evidence from experiments.",
+    "tags": [
+      "statistics",
+      "research"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "COGS 14A"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 100": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs100",
+    "fingerprint": "4a1f37f27f259caa4c668c751cd63d9b25db977adb24caf40be02b766ab2841a",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore connections among technology, bodies and distributed cognition.",
+    "tags": [
+      "cognition",
+      "technology"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "COGS 1"
+        },
+        {
+          "type": "course",
+          "courseId": "COGS 10"
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 101A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs101a",
+    "fingerprint": "dd16c2e8b4791632997f2b42aeb860caedae329187acae4477efed3ca30b5dc2",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Experimentally investigate sensation and perception.",
+    "tags": [
+      "cognition",
+      "psychology"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "COGS 1"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 101B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs101b",
+    "fingerprint": "495df60b3ec0c63c7418ef7767e8466c299955372be1efc500ad8d9ed927125f",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Investigate experimental accounts of learning, memory and attention.",
+    "tags": [
+      "cognition",
+      "psychology"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "COGS 1"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 101C": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs101c",
+    "fingerprint": "d606a98e426bb931abc39366d8668d9d8de766ea1e00e413093e70a3e8b8959f",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study how people acquire, produce and understand language.",
+    "tags": [
+      "cognition",
+      "language"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "COGS 1"
+        },
+        {
+          "type": "course",
+          "courseId": "COGS 14A"
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 107A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs107a",
+    "fingerprint": "d456423b6920792d7ebdc821d8c930ae8500c042a254372f0930bf5fd7811a57",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore how cells and circuits form functioning neural systems.",
+    "tags": [
+      "neuroscience",
+      "cognition"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "BILD 12"
+        },
+        {
+          "type": "course",
+          "courseId": "COGS 17"
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 107B": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs107b",
+    "fingerprint": "1ee622186bcfd8445caaf88f18566da78e3005a2cf066c7b314d167af07d5006",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Relate neural activity patterns to perception and movement.",
+    "tags": [
+      "neuroscience",
+      "cognition"
+    ],
+    "prerequisites": {
+      "type": "course",
+      "courseId": "COGS 107A"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 107C": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs107c",
+    "fingerprint": "8b1fecc52212b5bd7434a5f0c2f7e966c9c3e8c93d02502eb5ffc8292951a0ac",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore neural explanations for mental processes such as language and attention.",
+    "tags": [
+      "neuroscience",
+      "cognition"
+    ],
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "COGS 107B"
+        },
+        {
+          "type": "course",
+          "courseId": "COGS 107A"
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "COGS 17"
+            },
+            {
+              "type": "course",
+              "courseId": "BILD 12"
+            }
+          ]
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "COGS 108": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/COGS.html#cogs108",
+    "fingerprint": "2b416956af2bde1efdde3c7d4ae2d01f8f77f323da8364be22224c4ab2f4e2a7",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Apply the data science process to a practical project.",
+    "tags": [
+      "data analysis",
+      "research"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "course",
+          "courseId": "CSE 11"
+        },
+        {
+          "type": "course",
+          "courseId": "CSE 8A"
+        },
+        {
+          "type": "course",
+          "courseId": "COGS 18"
+        },
+        {
+          "type": "course",
+          "courseId": "DSC 10"
+        },
+        {
+          "type": "course",
+          "courseId": "MAE 8"
+        }
+      ]
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MUS 6": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MUS.html#mus6",
+    "fingerprint": "377592d449ba2f3a80eb764893942cf554299bae099328ef982269049d79936d",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Explore how electronic sound is made and used in music.",
+    "tags": [
+      "arts",
+      "music",
+      "technology"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "MUS 7": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/MUS.html#mus7",
+    "fingerprint": "a1f20951cebdbd64479792f2412a8acf951f810406735d553d109c9a08a7452a",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Investigate relationships between music, science and technological change.",
+    "tags": [
+      "arts",
+      "music",
+      "technology"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "VIS 1": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/VIS.html#vis1",
+    "fingerprint": "b1e37d319a017e3d75cffda323261cd54512c813cd7e5ed4ad45f085c630fd61",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Develop visual ideas through two-dimensional art making.",
+    "tags": [
+      "arts",
+      "design"
+    ],
+    "prerequisites": {
+      "type": "none"
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "PHIL 13": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/PHIL.html#phil13",
+    "fingerprint": "dc480ea53387b9501ba54a5e485aa4108439be704cd5d6fc7a11a818e20eded7",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use philosophical arguments to examine moral questions.",
+    "tags": [
+      "ethics",
+      "humanities"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The catalog entry omits an explicit prerequisite statement. Check enrollment conditions."
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "PHIL 16": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/PHIL.html#phil16",
+    "fingerprint": "f98aede6127f31b40781c415ff725461d4558a0d1cf6876e4bd92c8df3406dad",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Use imagined futures to investigate philosophical questions.",
+    "tags": [
+      "humanities",
+      "science fiction"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The catalog entry omits an explicit prerequisite statement. Check enrollment conditions."
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "BILD 3": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/BIOL.html#bild3",
+    "fingerprint": "85c9a8c5b4d382f635fdd9f166c23cd2ca9ffa4dfcd8cc381e9028adde002a3e",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Connect evolution, diversity and ecology across groups of organisms.",
+    "tags": [
+      "biology",
+      "ecology"
+    ],
+    "prerequisites": {
+      "type": "unknown",
+      "text": "The catalog entry omits an explicit prerequisite statement. Check enrollment conditions."
+    },
+    "restrictions": [],
+    "verification": "needs-review"
+  },
+  "CHEM 6A": {
+    "source": "https://catalog.ucsd.edu/archive/2026-27/courses/CHEM.html#chem6a",
+    "fingerprint": "f305e4b380f2df06f575b460bf06785d369b0eaff58b475f8e6126cd49400dfa",
+    "reason": "Manual reading of the cited course entry.",
+    "description": "Study atoms, bonding, molecular shape and chemical reactions.",
+    "tags": [
+      "chemistry",
+      "natural science"
+    ],
+    "prerequisites": {
+      "type": "any",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "CHEM 4"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 3C"
+            }
+          ]
+        },
+        {
+          "type": "unknown",
+          "text": "Verify an AP score, placement result or mathematics course above MATH 3C."
+        }
+      ]
+    },
+    "restrictions": [
+      "Prior CHEM 6AH precludes credit."
+    ],
+    "verification": "needs-review"
+  }
+}
