@@ -3,14 +3,16 @@
  *
  * Separate concepts stay in separate fields (PROJECT_SPEC §10):
  * - academic history: `attempts` (completed, in progress, failed, withdrawn)
- * - planning: `plans[].placements` (a course placed in a future term, or unscheduled)
+ * - planning: `plans[].placements` (a course placed in a future term, or unscheduled) and `plans[].slots`
+ *   (a placeholder such as "upper-division MATH elective", or an either/or choice between courses)
  * - optional enrollment status: on a placement (enrolled, waitlisted)
  * - personal preference: `preferences` and `wishlist`
  * Derived results (eligibility, requirement progress) are never stored here.
  */
 import { z } from 'zod'
 
-export const PROFILE_SCHEMA_VERSION = 1
+/** Version 2 added `plans[].slots`. See migrate(). */
+export const PROFILE_SCHEMA_VERSION = 2
 
 const termId = z.string().regex(/^\d{4}-(FA|WI|SP|S1|S2|S3)$/, 'Use a term like 2026-FA')
 const courseId = z.string().regex(/^[A-Z]{2,7} \d{1,3}[A-Z]{0,3}$/)
@@ -71,12 +73,37 @@ export const Placement = z.object({
 })
 export type Placement = z.infer<typeof Placement>
 
+/**
+ * A plan slot that is not (yet) a specific course.
+ * - placeholder: "Seventh Alternatives: Arts" or "upper-division MATH elective", optionally linked to a
+ *   requirement. It counts toward units but never toward a requirement.
+ * - choice: "MATH 189 or CSE 21". Each option is checked, and none counts toward a requirement until one is picked.
+ */
+export const SLOT_KINDS = ['placeholder', 'choice'] as const
+export const PlanSlot = z.object({
+  id: z.string(),
+  kind: z.enum(SLOT_KINDS),
+  /** null = unscheduled (in the plan's tray). */
+  termId: termId.nullable(),
+  label: z.string().max(80),
+  /** Placeholder units. Choices take their units from the options. */
+  units: z.number().min(0).max(12).optional(),
+  requirement: z.object({ programId: z.string(), catalogYear: z.string(), requirementId: z.string() }).optional(),
+  options: z.array(courseId).max(6).optional(),
+  note: z.string().max(1000).optional(),
+}).superRefine((s, ctx) => {
+  if (s.kind === 'placeholder' && !s.label.trim()) ctx.addIssue({ code: 'custom', message: 'A placeholder needs a label.' })
+  if (s.kind === 'choice' && (s.options?.length ?? 0) < 2) ctx.addIssue({ code: 'custom', message: 'An either/or choice needs at least two courses.' })
+})
+export type PlanSlot = z.infer<typeof PlanSlot>
+
 export const Plan = z.object({
   id: z.string(),
   name: z.string().min(1).max(80),
   createdAt: z.string(),
   terms: z.array(termId),
   placements: z.array(Placement),
+  slots: z.array(PlanSlot),
   hypotheticalPrograms: z.array(ProgramSelection),
   pinnedAllocations: z.array(z.object({ courseId: courseId, programId: z.string(), requirementId: z.string() })),
   graduationTerm: termId.nullable().optional(),
@@ -145,7 +172,7 @@ export function emptyProfile(kind: 'personal' | 'demo' = 'personal', now = new D
     graduationTerm: null, programs: [], attempts: [], exceptions: [],
     preferences: { courses: {}, departments: {}, topics: {} }, wishlist: [], notes: {},
     workload: { preferredUnits: 16 },
-    plans: [{ id: planId, name: 'Main plan', createdAt: stamp, terms: [], placements: [], hypotheticalPrograms: [], pinnedAllocations: [] }],
+    plans: [{ id: planId, name: 'Main plan', createdAt: stamp, terms: [], placements: [], slots: [], hypotheticalPrograms: [], pinnedAllocations: [] }],
     activePlanId: planId,
     settings: { theme: 'system', sidebarCollapsed: false, lastBackupAt: null },
     onboarding: { completedAt: null, dismissed: false },
@@ -160,6 +187,14 @@ export function migrate(raw: unknown): { profile: unknown; migratedFrom?: number
   if (!raw || typeof raw !== 'object') return { profile: raw }
   const version = (raw as { schemaVersion?: unknown }).schemaVersion
   if (typeof version === 'number' && version > PROFILE_SCHEMA_VERSION) return null
-  // Version 1 is the first schema, so there is nothing to migrate yet.
-  return { profile: raw }
+  let profile = raw as Record<string, unknown>
+  // 1 → 2: plans gained `slots` (placeholders and either/or choices). Existing plans get none.
+  if (version === 1) {
+    const plans = profile.plans
+    profile = {
+      ...profile, schemaVersion: 2,
+      plans: Array.isArray(plans) ? plans.map((p) => (p && typeof p === 'object' && !('slots' in p) ? { ...p, slots: [] } : p)) : plans,
+    }
+  }
+  return version === PROFILE_SCHEMA_VERSION ? { profile } : { profile, migratedFrom: typeof version === 'number' ? version : undefined }
 }

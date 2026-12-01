@@ -4,7 +4,7 @@
  * preferred units is labeled as a personal preference, not a university rule.
  */
 import type { Course, Offering } from '../../models/catalog'
-import type { Plan, Profile } from '../../models/profile'
+import type { Plan, PlanSlot, Profile } from '../../models/profile'
 import { nominalUnits } from '../../data/indexes'
 import { compareTerms, sortTerms, termLabel } from '../../models/terms'
 import type { StudentContext } from '../prerequisites/context'
@@ -14,12 +14,15 @@ import { isRepeatable } from './plan'
 export type Severity = 'error' | 'warning' | 'info'
 export type IssueKind = 'prerequisite-order' | 'prerequisite-missing' | 'prerequisite-uncertain' | 'already-taken' | 'duplicate'
   | 'duplicate-credit' | 'offering' | 'offering-unpublished' | 'workload' | 'graduate' | 'not-in-catalog' | 'after-graduation' | 'past-term'
+  | 'slot-option'
 
 export interface PlanIssue {
   severity: Severity
   kind: IssueKind
   message: string
   placementId?: string
+  /** Set for issues about a placeholder or an either/or choice; courseId is then the option concerned. */
+  slotId?: string
   termId?: string
   courseId?: string
 }
@@ -49,12 +52,26 @@ function unmetCourseLeaves(tree: EvalNode, out: EvalNode[] = []): EvalNode[] {
   return out
 }
 
+/** Units a slot adds to its quarter. A choice whose options differ counts the smallest, as a lower bound. */
+export function slotUnits(slot: PlanSlot, byId: Map<string, Course>): { value: number; exact: boolean } {
+  if (slot.kind === 'placeholder') return { value: slot.units ?? 4, exact: true }
+  const units = (slot.options ?? []).map((id) => nominalUnits(byId.get(id)?.units ?? null))
+  if (!units.length) return { value: 0, exact: false }
+  const min = Math.min(...units.map((u) => u.value))
+  return { value: min, exact: units.every((u) => u.exact && u.value === min) }
+}
+
 export function termSummaries(plan: Plan, byId: Map<string, Course>, preferredUnits: number): TermSummary[] {
   return plan.terms.map((termId) => {
     let units = 0
     let partial = false
     for (const p of plan.placements.filter((x) => x.termId === termId)) {
       const u = nominalUnits(byId.get(p.courseId)?.units ?? null)
+      units += u.value
+      if (!u.exact) partial = true
+    }
+    for (const slot of plan.slots.filter((x) => x.termId === termId)) {
+      const u = slotUnits(slot, byId)
       units += u.value
       if (!u.exact) partial = true
     }
@@ -144,6 +161,8 @@ export function validatePlan(input: ValidationInput): PlanIssue[] {
     }
   }
 
+  issues.push(...validateSlots(input, history))
+
   const preferred = plan.preferredUnits ?? profile.workload.preferredUnits
   for (const s of termSummaries(plan, byId, preferred)) {
     if (s.overPreference) issues.push({ severity: 'info', kind: 'workload', termId: s.termId, message: `${termLabel(s.termId)} has ${s.units}${s.partial ? '+' : ''} units, above your preferred ${preferred}. This is your preference, not a university limit.` })
@@ -152,3 +171,41 @@ export function validatePlan(input: ValidationInput): PlanIssue[] {
 }
 
 export const SEVERITY_ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 }
+
+/**
+ * Slots are checked without counting them as courses. Each option of a choice is checked on its own,
+ * as "if you choose X", so problems are items to check rather than definite errors: another option may be fine.
+ */
+function validateSlots(input: ValidationInput, history: Map<string, Set<string>>): PlanIssue[] {
+  const { profile, plan, byId, offeringsByCourse, ctx } = input
+  const issues: PlanIssue[] = []
+  for (const slot of plan.slots) {
+    if (!slot.termId) continue
+    const termId = slot.termId
+    const name = slot.kind === 'choice' ? (slot.options ?? []).join(' or ') : slot.label
+    const at = { slotId: slot.id, termId }
+    if (compareTerms(termId, profile.currentTerm) < 0) issues.push({ ...at, severity: 'warning', kind: 'past-term', message: `${name} is planned for ${termLabel(termId)}, which has already passed.` })
+    if (profile.graduationTerm && compareTerms(termId, profile.graduationTerm) > 0) issues.push({ ...at, severity: 'warning', kind: 'after-graduation', message: `${name} is planned after your expected graduation (${termLabel(profile.graduationTerm)}).` })
+    if (slot.kind !== 'choice') continue
+    for (const id of slot.options ?? []) {
+      const opt = { ...at, courseId: id, kind: 'slot-option' as const }
+      const course = byId.get(id)
+      if (!course) { issues.push({ ...opt, severity: 'warning', message: `If you choose ${id}: it has no catalog entry, so its prerequisites and units are unknown.` }); continue }
+      const past = history.get(id)
+      if (!isRepeatable(course) && (past?.has('completed') || past?.has('in-progress'))) issues.push({ ...opt, severity: 'warning', message: `If you choose ${id}: it is already ${past?.has('completed') ? 'completed' : 'in progress'}.` })
+      if (!isRepeatable(course) && plan.placements.some((p) => p.courseId === id)) issues.push({ ...opt, severity: 'warning', message: `If you choose ${id}: it is already elsewhere in this plan.` })
+      const e = evaluateCourseEligibility(course, ctx, termId)
+      if (e.state === 'not-eligible') {
+        const ids = [...new Set(unmetCourseLeaves(e.tree).map((n) => (n.expr.type === 'course' ? n.expr.courseId : '')).filter(Boolean))]
+        issues.push({ ...opt, severity: 'warning', message: `If you choose ${id}: prerequisites are not met for ${termLabel(termId)}${ids.length ? ` (missing ${ids.slice(0, 4).join(', ')}${ids.length > 4 ? '…' : ''})` : ''}.` })
+      } else if (e.state === 'needs-verification') {
+        issues.push({ ...opt, severity: 'info', message: `If you choose ${id}: eligibility needs verification (permission, an exam, a grade or unclear catalog wording).` })
+      }
+      const offerings = offeringsByCourse.get(id) ?? []
+      if (!offerings.some((o) => o.termId === termId && o.status !== 'not-offered') && input.offeringTerms.includes(termId)) {
+        issues.push({ ...opt, severity: 'info', message: `If you choose ${id}: no published listing for ${termLabel(termId)}. That does not mean it won't be offered.` })
+      }
+    }
+  }
+  return issues
+}

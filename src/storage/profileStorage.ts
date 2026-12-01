@@ -1,6 +1,7 @@
 /**
  * Browser persistence for personal data. All keys are namespaced "courseatlas:v1:", because
- * GitHub Pages projects on the same host share one origin.
+ * GitHub Pages projects on the same host share one origin. The "v1" names the storage layout, not the
+ * profile schema: the profile document carries its own schemaVersion and is migrated on load.
  *
  * Guarantees:
  * - Corrupt or invalid stored data is copied aside (never deleted) before a fresh profile is used.
@@ -80,7 +81,12 @@ export class ProfileStorage {
   backups(): Backup[] {
     try {
       const list = JSON.parse(this.store.getItem(KEY.backups) ?? '[]') as Backup[]
-      return Array.isArray(list) ? list.filter((b) => Profile.safeParse(b.profile).success) : []
+      if (!Array.isArray(list)) return []
+      // Backups saved by an older schema are migrated, not dropped.
+      return list.flatMap((b) => {
+        const parsed = Profile.safeParse(migrate(b.profile)?.profile)
+        return parsed.success ? [{ ...b, profile: parsed.data }] : []
+      })
     } catch {
       return []
     }

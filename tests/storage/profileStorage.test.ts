@@ -16,6 +16,24 @@ describe('profile storage', () => {
     expect(loaded.profile).toEqual(p)
   })
 
+  it('migrates a saved version 1 profile and keeps version 1 backups', () => {
+    const mem = new MemoryStorage()
+    const s = new ProfileStorage(mem)
+    const v1 = JSON.parse(JSON.stringify(emptyProfile('personal')))
+    v1.schemaVersion = 1
+    delete v1.plans[0].slots
+    v1.notes['MATH 18'] = 'kept'
+    mem.setItem('courseatlas:v1:profile:personal', JSON.stringify(v1))
+    mem.setItem('courseatlas:v1:backups', JSON.stringify([{ savedAt: '2026-11-01T00:00:00.000Z', reason: 'test', profile: v1 }]))
+    const loaded = s.load('personal')
+    expect(loaded.issue).toBeUndefined()
+    expect(loaded.profile.schemaVersion).toBe(2)
+    expect(loaded.profile.plans[0].slots).toEqual([])
+    expect(loaded.profile.notes['MATH 18']).toBe('kept')
+    expect(s.backups()).toHaveLength(1)
+    expect(s.backups()[0].profile.schemaVersion).toBe(2)
+  })
+
   it('keeps personal and demo profiles separate', () => {
     const s = new ProfileStorage(new MemoryStorage())
     const personal = emptyProfile('personal')

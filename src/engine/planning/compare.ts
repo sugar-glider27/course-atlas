@@ -43,6 +43,8 @@ export interface PlanMetrics {
   unscheduled: number
   wishlistIncluded: number
   wishlistTotal: number
+  /** Placeholders and either/or choices still waiting for a specific course. */
+  openSlots: { placeholders: number; choices: number }
   programs: ProgramCoverage[]
   missingPrograms: string[]
   graduation: { assessable: true; term: string } | { assessable: false; reason: string }
@@ -81,7 +83,8 @@ export function planMetrics(plan: Plan, input: CompareInput): PlanMetrics {
   })
   const uncovered = programs.reduce((n, p) => n + p.uncovered, 0)
   const errors = count('error')
-  const usedTerms = sortTerms([...new Set(scheduled.map((p) => p.termId!))])
+  const usedTerms = sortTerms([...new Set([...scheduled.map((p) => p.termId!), ...plan.slots.flatMap((s) => (s.termId ? [s.termId] : []))])])
+  const open = plan.slots.length
   const lastTerm = usedTerms.length ? usedTerms[usedTerms.length - 1] : profile.currentTerm
   const graduation: PlanMetrics['graduation'] = selections.some((s) => !s.program)
     ? { assessable: false, reason: 'Some programs have no encoded rules for the chosen catalog year.' }
@@ -89,7 +92,9 @@ export function planMetrics(plan: Plan, input: CompareInput): PlanMetrics {
       ? { assessable: false, reason: `${uncovered} requirement${uncovered === 1 ? ' is' : 's are'} not yet covered by this plan.` }
       : errors > 0
         ? { assessable: false, reason: `The plan has ${errors} definite problem${errors === 1 ? '' : 's'} to resolve first.` }
-        : { assessable: true, term: compareTerms(lastTerm, profile.currentTerm) >= 0 ? lastTerm : profile.currentTerm }
+        : open > 0
+          ? { assessable: false, reason: `${open} placeholder${open === 1 ? ' or choice still needs' : 's or choices still need'} a specific course.` }
+          : { assessable: true, term: compareTerms(lastTerm, profile.currentTerm) >= 0 ? lastTerm : profile.currentTerm }
 
   const wish = new Set(profile.wishlist.map((w) => w.courseId))
   return {
@@ -99,6 +104,7 @@ export function planMetrics(plan: Plan, input: CompareInput): PlanMetrics {
     issues: { error: errors, warning: count('warning'), info: count('info') },
     listed, unlisted: scheduled.length - listed, scheduled: scheduled.length, unscheduled: plan.placements.length - scheduled.length,
     wishlistIncluded: [...new Set(plan.placements.map((p) => p.courseId))].filter((id) => wish.has(id)).length, wishlistTotal: wish.size,
+    openSlots: { placeholders: plan.slots.filter((s) => s.kind === 'placeholder').length, choices: plan.slots.filter((s) => s.kind === 'choice').length },
     programs, missingPrograms: selections.filter((s) => !s.program).map((s) => `${s.programId} (${s.catalogYear})`),
     graduation,
   }
