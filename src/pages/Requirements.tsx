@@ -9,6 +9,7 @@ import { Badge, Button, Empty, PageHeader, type Tone } from '../components/commo
 import type { Credit, DisplayState, ProgramView, RequirementView } from '../engine/requirements/evaluate'
 import { termLabel } from '../models/terms'
 import { useDerived } from '../state/derived'
+import { useApp } from '../state/store'
 import { useData } from '../data/DataContext'
 import { analyzeOverlap, type OverlapStatus } from '../engine/requirements/overlap'
 import { AlertTriangle, Info, Printer } from 'lucide-react'
@@ -25,9 +26,30 @@ const STATE: Record<DisplayState, { label: string; tone: Tone; icon: ReactNode }
   'not-applicable': { label: 'Not applicable', tone: 'neutral', icon: <MinusCircle size={14} /> },
 }
 
+/** Placeholders and either/or choices that relate to a requirement: shown as planned, never counted. */
+type SlotNotes = (programId: string, catalogYear: string, requirementId: string) => string[]
+
+function useSlotNotes(): SlotNotes {
+  const derived = useDerived()
+  const profile = useApp((s) => s.profile)
+  const plan = profile.plans.find((p) => p.id === profile.activePlanId) ?? profile.plans[0]
+  const hits = derived.requirementHits('completed')
+  return (programId, catalogYear, requirementId) => (plan?.slots ?? []).flatMap((s) => {
+    const when = s.termId ? termLabel(s.termId) : 'your unscheduled tray'
+    if (s.kind === 'placeholder') {
+      const r = s.requirement
+      return r && r.programId === programId && r.catalogYear === catalogYear && r.requirementId === requirementId
+        ? [`Placeholder in ${when}: “${s.label}”. Not counted until you choose a course.`] : []
+    }
+    const fits = (s.options ?? []).filter((id) => (hits.get(id) ?? []).some((h) => h.programId === programId && h.catalogYear === catalogYear && h.requirementId === requirementId))
+    return fits.length ? [`Either/or in ${when}: ${fits.join(' or ')} could count here if chosen. Not counted until you pick one.`] : []
+  })
+}
+
 export function Requirements() {
   const derived = useDerived()
   const views = derived.programViews()
+  const slotNotes = useSlotNotes()
   return (
     <div className="page">
       <p className="print-only">CourseAtlas requirement summary, printed {new Date().toLocaleDateString()}. Unofficial planning aid: your official degree audit is the authority.</p>
@@ -45,13 +67,13 @@ export function Requirements() {
       <OverlapSection />
       {views.map((v) => v.missing
         ? <div key={`${v.programId}-${v.catalogYear}`} className="callout">Rules for {v.programId} ({v.catalogYear} catalog) are not encoded yet. Choose another catalog year in Profile & Settings.</div>
-        : <ProgramSection key={`${v.programId}-${v.catalogYear}`} view={v.view} hypothetical={v.hypothetical} />)}
+        : <ProgramSection key={`${v.programId}-${v.catalogYear}`} view={v.view} hypothetical={v.hypothetical} slotNotes={slotNotes} />)}
       <p className="hint">CourseAtlas is an unofficial planning aid. Your official degree audit is the authority; check important decisions with your advisors.</p>
     </div>
   )
 }
 
-function ProgramSection({ view, hypothetical }: { view: ProgramView; hypothetical: boolean }) {
+function ProgramSection({ view, hypothetical, slotNotes }: { view: ProgramView; hypothetical: boolean; slotNotes: SlotNotes }) {
   const p = view.program
   const counted = view.requirements.filter((r) => r.state !== 'not-applicable')
   const groups = [...new Set(counted.map((r) => r.requirement.group))]
@@ -80,7 +102,7 @@ function ProgramSection({ view, hypothetical }: { view: ProgramView; hypothetica
       {groups.map((g) => (
         <div key={g} className="req-group">
           <h3 className="req-group-title">{g}</h3>
-          <ul className="req-list">{counted.filter((r) => r.requirement.group === g).map((r) => <RequirementRow key={r.requirement.id} rv={r} view={view} />)}</ul>
+          <ul className="req-list">{counted.filter((r) => r.requirement.group === g).map((r) => <RequirementRow key={r.requirement.id} rv={r} view={view} slotNotes={slotNotes(p.id, p.catalogYear, r.requirement.id)} />)}</ul>
         </div>
       ))}
       {(p.notes?.length ?? 0) > 0 && <ul className="notes">{p.notes!.map((n) => <li key={n}>{n}</li>)}</ul>}
@@ -88,7 +110,7 @@ function ProgramSection({ view, hypothetical }: { view: ProgramView; hypothetica
   )
 }
 
-function RequirementRow({ rv, view }: { rv: RequirementView; view: ProgramView }) {
+function RequirementRow({ rv, view, slotNotes }: { rv: RequirementView; view: ProgramView; slotNotes: string[] }) {
   const r = rv.requirement
   const planned = rv.byHorizon.planned
   const completed = rv.byHorizon.completed
@@ -121,6 +143,9 @@ function RequirementRow({ rv, view }: { rv: RequirementView; view: ProgramView }
           {planned.options.length > 0 && <div className="small muted">Using: {planned.options.join('; ')}</div>}
           {remaining && <div className="req-remaining">{remaining}</div>}
           {uncertain.length > 0 && <ul className="notes">{uncertain.map((u) => <li key={u}>{u}</li>)}</ul>}
+          {slotNotes.length > 0 && !['completed', 'exception', 'needs-verification'].includes(rv.state) && (
+            <ul className="notes slot-notes" aria-label="Planned but not counted">{slotNotes.map((n) => <li key={n}>{n}</li>)}</ul>
+          )}
         </div>
         {findable && (
           <a className="btn btn-ghost btn-s find-link" href={href('/explorer', { req: `${view.program.id}|${view.program.catalogYear}|${r.id}`, mine: 'not-taken' })}>

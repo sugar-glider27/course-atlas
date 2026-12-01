@@ -565,3 +565,23 @@ div.history-main { cursor: default; }
   .minor-rows > div, .minor-reqs li { grid-template-columns: 1fr; gap: 4px; }
   .minor-need { align-items: flex-start; text-align: left; }
 }
+
+/* ---------- Plan slots: placeholders and either/or choices ---------- */
+.slot-card { border-style: dashed; background: var(--surface-2); }
+.slot-card.is-choice { border-color: color-mix(in srgb, var(--info) 45%, var(--border)); }
+.slot-kind { font-size: 11.5px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+.slot-req { font-size: 12px; color: var(--text-2); }
+.slot-actions { display: flex; gap: 10px; align-items: center; margin-top: 2px; }
+.slot-options { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.slot-options > li { padding: 6px 8px; border-radius: var(--radius-s); background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px; }
+.slot-option-head { display: flex; align-items: center; gap: 6px; }
+.slot-option-title { font-size: 12.5px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-pick { margin-left: auto; font-weight: 600; }
+.slot-add { display: flex; gap: 12px; padding: 2px 4px 0; }
+.form-stack { display: flex; flex-direction: column; gap: 14px; }
+.input.narrow { width: 90px; }
+.slot-option-list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.slot-option-list li { display: flex; align-items: center; gap: 8px; }
+.slot-option-list li .icon-button { margin-left: auto; }
+.notes.slot-notes li { color: var(--info); }
+.slot-actions .link-button, .slot-actions a, .slot-add .link-button, .slot-pick { font-size: 12.5px; }

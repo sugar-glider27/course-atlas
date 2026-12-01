@@ -80,8 +80,9 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
   results always include an explanation, not just a Boolean.
 - Derived state (eligibility, requirement progress, allocations, warnings) is computed from the public
   data and the profile. It is never persisted as an editable copy.
-- Personal data lives in `localStorage` under `courseatlas:v<schema>:*` keys. It is a Zod-validated,
-  versioned document with explicit migrations. Malformed or newer data is never silently discarded:
+- Personal data lives in `localStorage` under `courseatlas:v1:*` keys (the prefix names the storage layout; the
+  profile document carries its own `schemaVersion`, now 2). It is a Zod-validated, versioned document with explicit
+  migrations in `migrate()` (`src/models/profile.ts`); stored backups are migrated too. Malformed or newer data is never silently discarded:
   keep the raw copy and tell the user.
 - Treat imported files as untrusted. Validate them with Zod, preview them before applying, back up
   before replacing, never render imported strings as HTML, and guard CSV export against formula

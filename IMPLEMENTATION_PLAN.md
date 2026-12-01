@@ -41,9 +41,11 @@ milestone's details are under §6 "M… status".
    minor beside the declared majors by courses still needed (from history, and after the plan), with
    courses already counting, major sharing against the limit and incompatible pairs. Requirement results now
    carry a `coursesNeeded` estimate (units at 4 per course, labeled approximate). The Economics and Business
-   Economics minors (2024-25) were encoded for it. Other ideas from the spreadsheet, not built yet:
-   placeholder and either/or cards in the plan, a course-by-program allocation table, and wishlist
-   priorities with notes. Accounting and Physics minors are also in the spreadsheet.
+   Economics minors (2024-25) were encoded for it. **Placeholders and either/or choices (done 2026-11-30):**
+   plan `slots` (profile schema 2, migrated from 1). Owner decisions: placeholders are shown on their
+   requirement but never counted; each option of a choice is checked and shows the requirements it could
+   satisfy, without counting. Not built yet from the spreadsheet: a course-by-program allocation table,
+   and wishlist priorities with notes. Accounting and Physics minors are also in the spreadsheet.
 5. **Deployment (M8).** The repository exists and `main` is pushed. `.github/workflows/test.yml` (build, Vitest,
    Python tests, published data up to date) and `deploy.yml` (tests, build, GitHub Pages) are written and were
    rehearsed in a clean clone, with the build served under `/course-atlas/`. **Live since 2026-11-30**

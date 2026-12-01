@@ -15,11 +15,12 @@ import { PlanCard } from '../components/planner/PlanCard'
 import { WhatIfPrograms } from '../components/planner/WhatIfPrograms'
 import { ComparePlans } from '../components/planner/ComparePlans'
 import { AddToQuarter, QuarterColumn } from '../components/planner/QuarterColumn'
+import { SlotCard, SlotDialog, type RequirementOption } from '../components/planner/SlotCard'
 import { useData } from '../data/DataContext'
 import { planToCsv } from '../engine/planning/exportCsv'
-import { addPlacement, addTerm, clearTerm, defaultTerms, duplicatePlan, movePlacement, nextQuarterToAdd, removePlacement, removeTerm } from '../engine/planning/plan'
+import { addPlacement, addSlot, addTerm, clearTerm, defaultTerms, duplicatePlan, fillSlot, movePlacement, moveSlot, nextQuarterToAdd, removePlacement, removeSlot, removeTerm, updateSlot } from '../engine/planning/plan'
 import { SEVERITY_ORDER, termSummaries, validatePlan, type PlanIssue } from '../engine/planning/validate'
-import { emptyProfile, type Placement, type Plan } from '../models/profile'
+import { emptyProfile, type Placement, type Plan, type PlanSlot } from '../models/profile'
 import { compareTerms, nextTerm, termLabel } from '../models/terms'
 import { addAttempt } from '../state/profileActions'
 import { useDerived } from '../state/derived'
@@ -31,7 +32,7 @@ const containerOf = (termId: string | null) => (termId ? `term:${termId}` : TRAY
 const termOf = (container: string) => (container === TRAY ? null : container.slice(5))
 
 export function Planner() {
-  const { index, metadata } = useData()
+  const { index, metadata, programs } = useData()
   const profile = useApp((s) => s.profile)
   const updatePlan = useApp((s) => s.updatePlan)
   const undo = useApp((s) => s.undo)
@@ -39,7 +40,8 @@ export function Planner() {
   const history = useApp((s) => s.planHistory)
   const derived = useDerived()
   const plan = profile.plans.find((p) => p.id === profile.activePlanId) ?? profile.plans[0]
-  const [dragging, setDragging] = useState<Placement | null>(null)
+  const [dragging, setDragging] = useState<{ course: Placement } | { slot: PlanSlot } | null>(null)
+  const [slotDialog, setSlotDialog] = useState<null | { kind: PlanSlot['kind']; termId: string | null; slot?: PlanSlot }>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [dialog, setDialog] = useState<null | 'rename' | 'new'>(null)
   const preferred = plan.preferredUnits ?? profile.workload.preferredUnits
@@ -50,9 +52,24 @@ export function Planner() {
   }), [profile, plan, index, derived, metadata])
   const issuesByPlacement = useMemo(() => {
     const m = new Map<string, PlanIssue[]>()
-    for (const i of issues) if (i.placementId) m.set(i.placementId, [...(m.get(i.placementId) ?? []), i])
+    for (const i of issues) {
+      const key = i.placementId ?? i.slotId
+      if (key) m.set(key, [...(m.get(key) ?? []), i])
+    }
     return m
   }, [issues])
+  // Requirements a placeholder can point at: every requirement of the plan's programs that isn't met yet.
+  const requirementOptions: RequirementOption[] = useMemo(() => derived.programViews().filter((v) => !v.missing).flatMap((v) =>
+    v.view.requirements.filter((r) => !['completed', 'not-applicable', 'manual', 'exception'].includes(r.state)).map((r) => ({
+      value: `${v.view.program.id}|${v.view.program.catalogYear}|${r.requirement.id}`,
+      label: `${v.view.program.name}${v.hypothetical ? ' (hypothetical)' : ''}: ${r.requirement.label}`,
+    }))), [derived])
+  const requirementLabel = (s: PlanSlot) => {
+    if (!s.requirement) return undefined
+    const p = programs.programs.find((x) => x.id === s.requirement!.programId && x.catalogYear === s.requirement!.catalogYear)
+    const r = p?.requirements.find((x) => x.id === s.requirement!.requirementId)
+    return p && r ? `${p.name}: ${r.label}` : `${s.requirement.programId}: ${s.requirement.requirementId}`
+  }
   const summaries = new Map(termSummaries(plan, index.byId, preferred).map((s) => [s.termId, s]))
   const hits = derived.requirementHits('completed')
 
@@ -92,8 +109,13 @@ export function Planner() {
     { value: TRAY, label: 'Unscheduled' },
   ]
   const itemsIn = (termId: string | null) => plan.placements.filter((p) => p.termId === termId)
+  const slotsAt = (termId: string | null) => plan.slots.filter((s) => s.termId === termId)
 
-  const onDragStart = (e: DragStartEvent) => setDragging(plan.placements.find((p) => p.id === e.active.id) ?? null)
+  const onDragStart = (e: DragStartEvent) => {
+    const course = plan.placements.find((p) => p.id === e.active.id)
+    const slot = plan.slots.find((s) => s.id === e.active.id)
+    setDragging(course ? { course } : slot ? { slot } : null)
+  }
   const onDragEnd = (e: DragEndEvent) => {
     setDragging(null)
     const { active, over } = e
@@ -102,6 +124,15 @@ export function Planner() {
     const target = overData?.type === 'container' ? String(over.id) : overData?.container
     if (!target) return
     const termId = termOf(target)
+    const slot = plan.slots.find((s) => s.id === active.id)
+    if (slot) {
+      // Slots sit after the courses in a quarter; dropping on a slot puts it at that slot's position.
+      const slotSiblings = slotsAt(termId).map((s) => s.id)
+      const at = overData?.type === 'card' ? slotSiblings.indexOf(String(over.id)) : -1
+      if (slot.termId === termId && (at === -1 || slotSiblings.indexOf(slot.id) === at)) return
+      edit(`Move ${slot.label || 'choice'}`, (draft) => moveSlot(draft, slot.id, termId, at === -1 ? undefined : at))
+      return
+    }
     const siblings = itemsIn(termId).map((p) => p.id)
     const overIndex = overData?.type === 'card' ? siblings.indexOf(String(over.id)) : undefined
     const placement = plan.placements.find((p) => p.id === active.id)
@@ -122,6 +153,25 @@ export function Planner() {
       onMove={(t) => edit(`Move ${p.courseId}`, (d) => movePlacement(d, p.id, termOf(t)))}
       onRemove={() => edit(`Remove ${p.courseId}`, (d) => removePlacement(d, p.id))}
       onComplete={() => updatePlan(`Complete ${p.courseId}`, (d) => void addAttempt(d, { courseId: p.courseId, termId: p.termId, status: 'completed', credit: 'ucsd' }))} />
+  )
+  const slotCard = (s: PlanSlot, container: string, overlay = false) => (
+    <SlotCard key={s.id} slot={s} container={container} overlay={overlay} issues={issuesByPlacement.get(s.id) ?? []} hits={hits}
+      requirementLabel={requirementLabel(s)} moveTargets={moveTargets}
+      listed={(id) => (s.termId ? (index.offeringsByCourse.get(id) ?? []).some((o) => o.termId === s.termId) : null)}
+      onMove={(t) => edit(`Move ${s.label || 'choice'}`, (d) => moveSlot(d, s.id, termOf(t)))}
+      onRemove={() => edit(`Remove ${s.label || 'choice'}`, (d) => removeSlot(d, s.id))}
+      onEdit={() => setSlotDialog({ kind: s.kind, termId: s.termId, slot: s })}
+      onFill={(courseId) => {
+        let problem: string | null = null
+        edit(`Choose ${courseId}`, (d) => { const r = fillSlot(d, s.id, courseId, index.byId.get(courseId)); if (!r.ok) problem = r.reason })
+        return problem
+      }} />
+  )
+  const slotButtons = (termId: string | null) => (
+    <div className="slot-add">
+      <button type="button" className="link-button small" onClick={() => setSlotDialog({ kind: 'placeholder', termId })}>+ Placeholder</button>
+      <button type="button" className="link-button small" onClick={() => setSlotDialog({ kind: 'choice', termId })}>+ Either/or</button>
+    </div>
   )
 
   return (
@@ -182,17 +232,19 @@ export function Planner() {
                 const s = summaries.get(t)
                 const late = profile.graduationTerm ? compareTerms(t, profile.graduationTerm) > 0 : false
                 const items = itemsIn(t)
+                const slots = slotsAt(t)
                 return (
-                  <QuarterColumn key={t} id={containerOf(t)} title={termLabel(t)} itemIds={items.map((p) => p.id)} tone={late ? 'late' : undefined}
+                  <QuarterColumn key={t} id={containerOf(t)} title={termLabel(t)} itemIds={[...items.map((p) => p.id), ...slots.map((s) => s.id)]} tone={late ? 'late' : undefined}
                     subtitle={late ? 'After graduation target' : /-S\d$/.test(t) ? 'Summer session' : undefined}
                     units={{ value: s?.units ?? 0, partial: s?.partial ?? false, preferred }}
                     menu={[
-                      { label: 'Move all courses to Unscheduled', onSelect: () => edit(`Clear ${termLabel(t)}`, (d) => clearTerm(d, t)) },
+                      { label: 'Move everything to Unscheduled', onSelect: () => edit(`Clear ${termLabel(t)}`, (d) => clearTerm(d, t)) },
                       { label: 'Remove this quarter', danger: true, onSelect: () => edit(`Remove ${termLabel(t)}`, (d) => removeTerm(d, t)) },
                     ]}
-                    footer={<AddToQuarter label={`Add a course to ${termLabel(t)}`} onAdd={(id) => add(id, t)} />}>
+                    footer={<><AddToQuarter label={`Add a course to ${termLabel(t)}`} onAdd={(id) => add(id, t)} />{slotButtons(t)}</>}>
                     {items.map((p) => card(p, containerOf(t)))}
-                    {items.length === 0 && <li className="quarter-empty">Drop courses here</li>}
+                    {slots.map((s) => slotCard(s, containerOf(t)))}
+                    {items.length === 0 && slots.length === 0 && <li className="quarter-empty">Drop courses here</li>}
                   </QuarterColumn>
                 )
               })}
@@ -200,10 +252,11 @@ export function Planner() {
                 <Button icon={<CalendarPlus size={15} />} onClick={() => edit('Add quarter', (d) => addTerm(d, nextQuarterToAdd(d, profile.currentTerm)))}>Add {termLabel(nextQuarterToAdd(plan, profile.currentTerm))}</Button>
                 <SummerButton plan={plan} currentTerm={profile.currentTerm} onAdd={(t) => edit('Add summer session', (d) => addTerm(d, t))} />
               </div>
-              <QuarterColumn id={TRAY} title="Unscheduled" tone="tray" subtitle="Courses you intend to take, not yet placed" itemIds={itemsIn(null).map((p) => p.id)}
-                footer={<AddToQuarter label="Add an unscheduled course" onAdd={(id) => add(id, null)} />}>
+              <QuarterColumn id={TRAY} title="Unscheduled" tone="tray" subtitle="Courses you intend to take, not yet placed" itemIds={[...itemsIn(null).map((p) => p.id), ...slotsAt(null).map((s) => s.id)]}
+                footer={<><AddToQuarter label="Add an unscheduled course" onAdd={(id) => add(id, null)} />{slotButtons(null)}</>}>
                 {itemsIn(null).map((p) => card(p, TRAY))}
-                {itemsIn(null).length === 0 && <li className="quarter-empty">Drop courses here to unschedule them</li>}
+                {slotsAt(null).map((s) => slotCard(s, TRAY))}
+                {itemsIn(null).length === 0 && slotsAt(null).length === 0 && <li className="quarter-empty">Drop courses here to unschedule them</li>}
                 {unplannedWishlist.length > 0 && (
                   <li className="tray-wishlist">
                     <h3>Wishlist, not in this plan</h3>
@@ -219,12 +272,25 @@ export function Planner() {
                 )}
               </QuarterColumn>
             </div>
-            <DragOverlay>{dragging ? <ul className="quarter-list overlay-list">{card(dragging, containerOf(dragging.termId), true)}</ul> : null}</DragOverlay>
+            <DragOverlay>{dragging ? <ul className="quarter-list overlay-list">{'course' in dragging
+              ? card(dragging.course, containerOf(dragging.course.termId), true)
+              : slotCard(dragging.slot, containerOf(dragging.slot.termId), true)}</ul> : null}</DragOverlay>
           </DndContext>
         </>
       )}
 
       </>}
+
+      <SlotDialog open={slotDialog !== null} kind={slotDialog?.kind ?? 'placeholder'} initial={slotDialog?.slot}
+        termLabelText={slotDialog?.termId ? termLabel(slotDialog.termId) : 'Unscheduled'} requirements={requirementOptions}
+        onClose={() => setSlotDialog(null)}
+        onSave={(input) => {
+          const d = slotDialog
+          if (!d) return
+          if (d.slot) edit(`Edit ${input.label || 'choice'}`, (draft) => updateSlot(draft, d.slot!.id, { ...input, requirement: input.requirement, units: input.units }))
+          else edit(`Add ${input.kind === 'placeholder' ? 'placeholder' : 'either/or choice'}`, (draft) => void addSlot(draft, { ...input, termId: d.termId as PlanSlot['termId'] }))
+          setSlotDialog(null)
+        }} />
 
       <PlanNameDialog open={dialog !== null} initial={dialog === 'rename' ? plan.name : `Plan ${String.fromCharCode(65 + profile.plans.length)}`}
         title={dialog === 'rename' ? 'Rename plan' : 'New empty plan'} onClose={() => setDialog(null)}

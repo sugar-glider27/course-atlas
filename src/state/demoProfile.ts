@@ -59,6 +59,12 @@ export function createDemoProfile(): Profile {
   place('MATH 181A', '2027-SP'); place('MATH 173A', '2027-SP'); place('DSC 106', '2027-SP')
   place('DSC 180A', '2027-FA'); place('MATH 189', '2027-FA')
   place('DSC 180B', '2028-WI'); place('MATH 194', '2028-SP'); place('MATH 183', null)
+  // Not yet a specific course: a placeholder for a GE area, and an undecided either/or.
+  plan.slots = [
+    { id: newId('slot'), kind: 'placeholder', termId: '2028-WI', label: 'Seventh Alternatives: Arts', units: 4,
+      requirement: { programId: 'seventh', catalogYear: '2024-25', requirementId: 'alt-arts' } },
+    { id: newId('slot'), kind: 'choice', termId: '2028-WI', label: 'Data mining', options: ['DSC 148', 'CSE 158'] },
+  ]
   p.onboarding = { completedAt: '2026-09-20T12:00:00.000Z', dismissed: true }
   return p
 }

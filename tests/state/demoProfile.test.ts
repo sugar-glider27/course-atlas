@@ -18,6 +18,7 @@ describe('synthetic demo profile', () => {
       ...demo.attempts.flatMap((a) => (a.courseId ? [a.courseId] : [])),
       ...demo.wishlist.map((w) => w.courseId),
       ...demo.plans.flatMap((p) => p.placements.map((x) => x.courseId)),
+      ...demo.plans.flatMap((p) => p.slots.flatMap((s) => s.options ?? [])),
       ...Object.keys(demo.preferences.courses),
     ]
     expect(ids.filter((id) => !listed.has(id))).toEqual([])
