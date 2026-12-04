@@ -59,9 +59,9 @@ milestone's details are under §6 "M… status".
 7. **Quality pass (M8): done 2026-12-03.** `tests/e2e/acceptance.spec.ts` drives the PROJECT_SPEC §38 workflow in
    the production build, plus keyboard dragging and phone width. Text contrast meets 4.5:1 in both themes
    (`tests/contrast.test.ts`), and the print layout was checked as a PDF. Not checked: a screen reader, and Safari.
-   **Open bug found: false double-major conflict.** Data Science electives are filled with completed MATH courses
-   before planned DSC courses, so the 40-unique-unit check can report a definite conflict that using the DSC
-   courses would avoid. Fixing it changes allocation, so it needs the owner's approval.
+   **Fixed (owner approved): false double-major conflict.** The overlap checks now divide shared courses between
+   programs (`assignShared` in `overlap.ts`) when that leaves every program just as complete. Requirement rows are
+   unchanged. "Conflict" is reported only when provable; otherwise the check says "Needs review".
 
 **Owner answers (2026-11-30), now encoded and pinned by tests in `tests/data/rules-2024-25.test.ts`:**
 - The audit uses the **2024-25** catalog for both majors (the app's default).

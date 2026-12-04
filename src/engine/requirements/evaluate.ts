@@ -75,10 +75,14 @@ export interface ProgramResult {
   requirements: RequirementResult[]
   search: 'optimal' | 'best-found'
   nodes: number
+  /** Every course that could count toward some requirement, whether or not it was used. */
+  eligible: string[]
 }
 
 export interface EvaluateOptions {
   pins?: { courseId: string; requirementId: string }[]
+  /** Courses this program must not use (pinned courses are still used). See overlap.ts. */
+  exclude?: ReadonlySet<string>
   budget?: number
 }
 
@@ -343,6 +347,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
   const petitions = profile.exceptions.filter((e) => e.status === 'approved' && e.kind === 'elective-petition' && e.requirementId && e.courseId)
   const pins = new Map((opts.pins ?? []).map((p) => [p.courseId, p.requirementId]))
   const uncertainByReq = new Map<string, string[]>()
+  const excluded = (c: Credit) => Boolean(opts.exclude?.has(c.courseId)) && !pins.has(c.courseId)
 
   // Eligible credits for each requirement (grade rules and pins applied).
   const eligible = new Map<string, Credit[]>()
@@ -351,7 +356,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
     const petitioned = new Set(petitions.filter((e) => e.requirementId === `${program.id}/${req.id}`).map((e) => e.courseId!))
     const list: Credit[] = []
     for (const c of credits) {
-      if (c.custom) continue
+      if (c.custom || excluded(c)) continue
       const pinned = pins.get(c.courseId)
       if (pinned && pinned !== req.id) continue
       if (!c.aliases.some((id) => match(id)) && !petitioned.has(c.courseId)) continue
@@ -437,7 +442,7 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
       const skipped: Credit[] = []
       const counted = credits.filter((c) => {
         if (rule.from.any && !rule.from.level) return !seen.has(c.key) && seen.add(c.key)
-        if (c.custom) return false
+        if (c.custom || excluded(c)) return false
         if (!c.aliases.some((id) => match(id)) || seen.has(c.courseId)) return false
         if (gradeFit(c, req, program).fit === 'fails') return false
         if (rule.from.limits && !fitsLimits([...kept, c], rule.from.limits)) { skipped.push(c); return false }
@@ -503,7 +508,8 @@ export function evaluateProgram(program: ProgramV2, profile: Profile, plan: Plan
       },
     }
   })
-  return { program, horizon, requirements: results, search: truncated ? 'best-found' : 'optimal', nodes }
+  return { program, horizon, requirements: results, search: truncated ? 'best-found' : 'optimal', nodes,
+    eligible: [...new Set([...eligible.values()].flat().map((c) => c.courseId))] }
 }
 
 /* ------------------------------------------------------------------ combined view */
@@ -522,6 +528,8 @@ export interface ProgramView {
   byHorizon: Record<Horizon, ProgramResult>
   counts: Record<DisplayState, number>
   search: 'optimal' | 'best-found'
+  /** The same evaluation with some courses left to other programs. Results are cached. */
+  without: (horizon: Horizon, exclude: ReadonlySet<string>) => ProgramResult
 }
 
 export function evaluateProgramView(program: ProgramV2, profile: Profile, plan: Plan | undefined, byId: Map<string, Course>, opts: EvaluateOptions = {}): ProgramView {
@@ -543,7 +551,13 @@ export function evaluateProgramView(program: ProgramV2, profile: Profile, plan: 
   const counts = Object.fromEntries((['completed', 'in-progress', 'planned', 'partial', 'unsatisfied', 'needs-verification', 'exception', 'manual', 'not-applicable'] as DisplayState[])
     .map((s) => [s, requirements.filter((r) => r.state === s).length])) as Record<DisplayState, number>
   const search = HORIZONS.some((h) => byHorizon[h].search === 'best-found') ? 'best-found' : 'optimal'
-  return { program, requirements, byHorizon, counts, search }
+  const cache = new Map<string, ProgramResult>()
+  const without = (horizon: Horizon, exclude: ReadonlySet<string>) => {
+    const key = `${horizon}|${[...exclude].sort().join(',')}`
+    if (!cache.has(key)) cache.set(key, exclude.size ? evaluateProgram(program, profile, plan, byId, horizon, { ...opts, exclude }) : byHorizon[horizon])
+    return cache.get(key)!
+  }
+  return { program, requirements, byHorizon, counts, search, without }
 }
 
 export { courseNumber }

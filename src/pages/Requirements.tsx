@@ -194,7 +194,7 @@ function OverlapSection() {
   return (
     <section className="program-section overlap" aria-label="Program overlap">
       <header className="program-header">
-        <div><h2>Program overlap</h2><p className="hint">Checked according to your plan, after each program's allocation. Conflicts are explained, not fixed automatically.</p></div>
+        <div><h2>Program overlap</h2><p className="hint">Checked according to your plan, dividing shared courses between programs when the rules need it. The requirement lists below show each program on its own, so a course can appear in more than one.</p></div>
       </header>
       {report.upperByProgram.length > 1 && (
         <div className="overlap-grid">

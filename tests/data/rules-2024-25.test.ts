@@ -6,7 +6,8 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { evaluateProgram } from '../../src/engine/requirements/evaluate'
+import { evaluateProgram, evaluateProgramView } from '../../src/engine/requirements/evaluate'
+import { analyzeOverlap } from '../../src/engine/requirements/overlap'
 import { CatalogFile } from '../../src/models/catalog'
 import { emptyProfile, type Attempt } from '../../src/models/profile'
 import { ProgramsFileV2 } from '../../src/models/programs'
@@ -130,6 +131,18 @@ describe('2024-25 Economics minor', () => {
 })
 
 describe('overlap policy', () => {
+  it('does not report a false conflict for Applied Math + Data Science when DSC electives are still planned', () => {
+    const math = ['109', '102', '140A', '140B', '180A', '180B', '180C', '181A', '181B', '171A', '171B', '173A', '173B', '189'].map((n) => `MATH ${n}`)
+    const other = ['MATH 18', 'MATH 20A', 'MATH 20B', 'MATH 20C', 'MATH 20D', 'MATH 20E', 'CSE 11', 'COGS 9', 'DSC 10', 'DSC 20', 'DSC 30', 'DSC 40A', 'DSC 40B', 'DSC 80', 'ECON 1', 'ECON 3',
+      'DSC 100', 'DSC 102', 'DSC 106', 'DSC 140A', 'DSC 140B', 'DSC 148', 'DSC 180A', 'DSC 180B']
+    const p = emptyProfile('personal', new Date('2026-11-30T12:00:00'))
+    p.attempts = [...math, ...other].map((courseId, i) => ({ id: `a${i}`, courseId, termId: null, status: 'completed', grade: 'A', credit: 'ucsd' }))
+    p.plans[0].placements = ['DSC 104', 'DSC 120', 'DSC 152', 'DSC 155', 'DSC 161'].map((courseId, i) => ({ id: `p${i}`, courseId, termId: '2027-WI' }))
+    const views = ['applied-math', 'data-science'].map((id) => ({ view: evaluateProgramView(program(id), p, p.plans[0], byId), hypothetical: false }))
+    const checks = analyzeOverlap(views, programs.policies, byId, 'planned').checks.filter((c) => c.id.startsWith('unique-'))
+    expect(checks.map((c) => c.status)).toEqual(['ok', 'ok'])
+  })
+
   it('limits minor overlap to two courses in total across both majors', () => {
     expect(programs.policies.majorMinor).toMatchObject({ maxSharedUpperCourses: 2, maxSharedUpperUnits: 8, scope: 'all-majors' })
   })

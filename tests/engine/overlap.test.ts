@@ -64,4 +64,45 @@ describe('overlap rules', () => {
     expect(status(analyzeOverlap([view(a), view(prog('minor', 'minor', ['M 110'], '2026-27'))], policies, cat.byId, 'planned'), 'incompatible-a-minor')).toBe('violation')
     expect(status(analyzeOverlap([view(a), view(prog('minor', 'minor', ['M 110']))], policies, cat.byId, 'planned'), 'incompatible-a-minor')).toBe('review')
   })
+
+  describe('courses that could count for either program', () => {
+    const pick = (id: string, count: number, courses: string[]): ProgramV2 => ({ ...prog(id, 'major', courses),
+      requirements: [{ id: 'r', group: 'G', label: 'r', text: 'r', rule: { type: 'choose', count, from: { courses } } }] })
+    const done = (...list: string[]) => list.map((id): [string, 'completed', string] => [id, 'completed', 'A'])
+
+    it('does not report a conflict when planned courses can replace shared ones', () => {
+      const a = prog('a', 'major', ['M 101', 'M 102', 'M 103', 'M 104'])
+      const b = pick('b', 4, ['M 101', 'M 102', 'M 103', 'M 104', 'M 105', 'M 106', 'M 107', 'M 108'])
+      const s = student(done('M 101', 'M 102', 'M 103', 'M 104'), ['M 105', 'M 106', 'M 107', 'M 108'].map((id) => [id, '2027-WI']))
+      const views = [view(a, s), view(b, s)]
+      const r = analyzeOverlap(views, policies, cat.byId, 'planned')
+      expect(status(r, 'unique-a-b')).toBe('ok')
+      expect(status(r, 'unique-b-a')).toBe('ok')
+      expect(r.checks[0].message).toContain('This counts M 101, M 102, M 103, M 104 toward a only.')
+      // The requirement rows themselves are not changed.
+      expect(views[1].view.byHorizon.planned.requirements[0].allocated.map((c) => c.courseId)).toEqual(['M 101', 'M 102', 'M 103', 'M 104'])
+    })
+
+    it('gives a surplus course of one major to the other', () => {
+      // Major a needs any 4 of its 8 courses, and b needs exactly 4 of those 8.
+      const total: ProgramV2 = { ...prog('a', 'major', []), requirements: [{ id: 'r', group: 'G', label: 'r', text: 'r', rule: { type: 'aggregate', count: 4, from: { courses: ids.slice(0, 8) } } }] }
+      const b = prog('b', 'major', ids.slice(4, 8))
+      const r = analyzeOverlap([view(total), view(b)], policies, cat.byId, 'planned')
+      expect([status(r, 'unique-a-b'), status(r, 'unique-b-a')]).toEqual(['ok', 'ok'])
+    })
+
+    it('still reports a definite conflict when the shared courses are unavoidable', () => {
+      const a = prog('a', 'major', ['M 101', 'M 102', 'M 103', 'M 104', 'M 105'])
+      const r = analyzeOverlap([view(a), view(prog('b', 'major', ['M 103', 'M 104', 'M 105', 'M 106', 'M 107', 'M 108', 'M 109']))], policies, cat.byId, 'planned')
+      expect(status(r, 'unique-a-b')).toBe('violation')
+      expect(status(r, 'unique-b-a')).toBe('ok')
+    })
+
+    it('never takes a pinned course away from its requirement', () => {
+      const b = pick('b', 1, ['M 101', 'M 105'])
+      const s = student(done('M 101', 'M 105'))
+      const v = evaluateProgramView(b, s, s.plans[0], cat.byId, { pins: [{ courseId: 'M 101', requirementId: 'r' }] })
+      expect(v.without('planned', new Set(['M 101'])).requirements[0].allocated.map((c) => c.courseId)).toEqual(['M 101'])
+    })
+  })
 })
