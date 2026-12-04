@@ -24,13 +24,13 @@ export function updateAttempt(p: Profile, id: string, changes: Partial<AttemptIn
   for (const key of Object.keys(a) as (keyof Attempt)[]) if (a[key] === undefined) delete a[key]
 }
 
-/** Rate how much you want a course (1–5), saving it to the wishlist if needed. null clears the rating. */
-export function rateCourse(p: Profile, courseId: string, rating: number | null, now = new Date()): void {
-  let entry = p.wishlist.find((w) => w.courseId === courseId)
-  if (!entry && rating !== null) p.wishlist.push(entry = { courseId, addedAt: now.toISOString() })
-  if (!entry) return
-  if (rating === null) delete entry.rating
-  else entry.rating = rating
+/** Move a saved course to where another one is, shifting the rest. */
+export function moveWishlist(p: Profile, courseId: string, targetId: string): void {
+  const from = p.wishlist.findIndex((w) => w.courseId === courseId)
+  const to = p.wishlist.findIndex((w) => w.courseId === targetId)
+  if (from === -1 || to === -1) return
+  const [moving] = p.wishlist.splice(from, 1)
+  p.wishlist.splice(to, 0, moving)
 }
 
 /** Turn custom credit into credit for a UC San Diego course, keeping its units and where it came from. */

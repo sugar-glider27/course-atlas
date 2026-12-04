@@ -44,6 +44,7 @@ export function Explorer() {
   }, [f.req, derived, index, profile])
   const activeFilters = FILTER_KEYS.filter((k) => k !== 'q' && query.get(k)).length
 
+  const hideTaken = profile.settings.hideTaken ?? false
   // Hidden courses stay out of the list unless one of the two hidden lists is open.
   const view = query.get('hidden') === 'low' || query.get('hidden') === 'avoid' ? (query.get('hidden') as 'low' | 'avoid') : 'shown'
   const hiddenAs = (id: string) => { const p = profile.preferences.courses[id]; return p === 'low' || p === 'avoid' ? p : 'shown' }
@@ -68,7 +69,8 @@ export function Explorer() {
       if (f.avail === 'listed' && upcomingOfferings(offerings, profile.currentTerm).length === 0) return false
       if (f.avail === 'unknown' && upcomingOfferings(offerings, profile.currentTerm).length > 0) return false
       const status = historyStatus(profile, c.id)
-      if (f.mine === 'not-taken' && (status === 'completed' || status === 'in-progress')) return false
+      // The toggle gives way when the history filter asks for taken courses.
+      if ((f.mine === 'not-taken' || (hideTaken && !f.mine)) && (status === 'completed' || status === 'in-progress')) return false
       if (f.mine === 'completed' && status !== 'completed') return false
       if (f.mine === 'in-progress' && status !== 'in-progress') return false
       if (f.wish === '1' && !isWishlisted(profile, c.id)) return false
@@ -106,6 +108,7 @@ export function Explorer() {
         <input id="explorer-search" className="search-input" type="search" placeholder="Search by code, title, department or topic (⌘K)"
           value={get('q')} onChange={(e) => { setQuery({ q: e.target.value }); setLimit(PAGE) }} aria-label="Search courses" autoComplete="off" />
       </div>
+      <label className="check"><input type="checkbox" checked={hideTaken} onChange={(e) => { const on = e.target.checked; update((p) => { p.settings.hideTaken = on }); setLimit(PAGE) }} /> Hide courses I've already taken</label>
       {f.req && (
         <div className="callout req-filter">
           {reqTarget

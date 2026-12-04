@@ -191,7 +191,7 @@ test('on a phone, the current page stays visible in the navigation and nothing o
   expect(select.x + select.width).toBeLessThanOrEqual(box.x + box.width)
 })
 
-test('courses can be hidden for now or for good, and rated by how much you want them', async ({ page }) => {
+test('courses can be hidden for now or for good, and shown again', async ({ page }) => {
   await page.addInitScript(() => { if (!localStorage.getItem('courseatlas:v1:active')) localStorage.setItem('courseatlas:v1:active', 'demo') })
   await page.goto('/app/#/explorer?q=MATH%20110')
   const card = page.locator('.course-card').filter({ hasText: 'MATH 110' })
@@ -205,11 +205,47 @@ test('courses can be hidden for now or for good, and rated by how much you want 
   await page.getByText('Courses', { exact: true }).click()
   await expect(card).toHaveCount(1)
 
-  await page.goto('/app/#/discover?list=want')
-  const first = page.getByRole('region', { name: 'Your courses' }).locator('.course-code').first()
-  await page.getByRole('button', { name: 'Rate COGS 108 5 of 5' }).click()
-  await expect(first).toHaveText('COGS 108')
+})
+
+test('courses already taken can be left out of the Explorer, and the choice sticks', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('courseatlas:v1:active', 'demo'))
+  await page.goto('/app/#/explorer?q=MATH%20109')
+  const card = page.getByRole('button', { name: /^MATH 109:/ })
+  await expect(card).toBeVisible()
+  await page.getByLabel("Hide courses I've already taken").check()
+  await expect(card).toHaveCount(0)
   await page.waitForTimeout(500)
   await page.reload()
-  await expect(first).toHaveText('COGS 108')
+  await expect(page.getByLabel("Hide courses I've already taken")).toBeChecked()
+  await expect(card).toHaveCount(0)
+})
+
+test('thirty wanted courses can be put in order by dragging or by typing a position', async ({ page }) => {
+  await page.goto('/app/#/wishlist')
+  await page.evaluate(() => localStorage.setItem('courseatlas:v1:active', 'demo'))
+  await page.reload()
+  await page.goto('/app/#/explorer?dept=MATH&level=upper&mine=not-taken')
+  for (let i = 0; i < 23; i++) await page.getByRole('button', { name: /^Save MATH .* to wishlist/ }).first().click()
+  await page.goto('/app/#/discover?list=want')
+  const rows = page.getByRole('region', { name: 'Your list' }).locator('.rank-row')
+  const codes = () => rows.locator('.course-code').allInnerTexts()
+  await expect(rows).toHaveCount(30)
+  const before = await codes()
+  await page.getByLabel(`Position of ${before[29]}`, { exact: true }).fill('2')
+  await page.keyboard.press('Enter')
+  await expect(rows.nth(1)).toContainText(before[29])
+
+  await rows.nth(0).scrollIntoViewIfNeeded()
+  const from = (await rows.nth(0).locator('.rank-handle').boundingBox())!
+  const to = (await rows.nth(3).boundingBox())!
+  await page.mouse.move(from.x + 8, from.y + 10)
+  await page.mouse.down()
+  await page.mouse.move(to.x + 12, to.y + to.height / 2 + 4, { steps: 12 })
+  await page.mouse.up()
+  await expect(rows.nth(3)).toContainText(before[0])
+  const after = await codes()
+  await page.waitForTimeout(500)
+  await page.reload()
+  await expect(rows).toHaveCount(30)
+  expect(await codes()).toEqual(after)
 })

@@ -6,7 +6,8 @@ import { CalendarCheck, Compass, Lightbulb } from 'lucide-react'
 import { useMemo } from 'react'
 import { href, openCourse, setQuery, useRoute } from '../app/router'
 import { CourseCard } from '../components/courses/CourseCard'
-import { StarRating } from '../components/courses/StarRating'
+import { RankedCourses } from '../components/courses/RankedCourses'
+import { historyStatus } from '../state/profileActions'
 import { EligibilityBadge, TermPicker } from '../components/courses/eligibility'
 import { Badge, Empty, PageHeader, Segmented } from '../components/common/ui'
 import { useData } from '../data/DataContext'
@@ -54,7 +55,9 @@ export function Discover() {
     (l !== 'required' || !program || r.requirementHits.some((h) => h.programId === program && !h.aggregate))
   const counts = Object.fromEntries(LISTS.map(({ id }) => [id, recs.filter((r) => visible(r, id)).length])) as Record<ListName, number>
   const shown = recs.filter((r) => visible(r, list))
-  const rating = (id: string) => profile.wishlist.find((w) => w.courseId === id)?.rating ?? 0
+  // Want to take: the student's own list is always complete, whatever the filters.
+  const recById = new Map(recs.map((r) => [r.course.id, r]))
+  const wanted = list === 'want' ? profile.wishlist.map((w) => w.courseId).filter((id) => !['completed', 'in-progress'].includes(historyStatus(profile, id) ?? '')) : []
   // Required: courses with a core requirement first, then those that only fill electives or GE.
   const isCore = (r: Recommendation) => r.requirementHits.some((h) => !h.aggregate && !h.elective && (!program || h.programId === program))
   const sections = list === 'required'
@@ -63,10 +66,7 @@ export function Discover() {
         { title: 'Electives', hint: 'Courses you pick from a longer list, including general education.', recs: shown.filter((r) => !isCore(r)) },
       ].filter((s) => s.recs.length > 0)
     : list === 'want'
-      ? [
-          { title: 'Your courses', hint: 'Give stars to the ones you want most. The highest rated come first.', recs: shown.filter((r) => r.wishlisted).sort((a, b) => rating(b.course.id) - rating(a.course.id)) },
-          { title: 'Suggestions', hint: 'Based on your interests. Giving one stars adds it to your courses.', recs: shown.filter((r) => !r.wishlisted) },
-        ].filter((s) => s.recs.length > 0)
+      ? [{ title: 'Suggestions', hint: 'Based on your interests. Use the bookmark to add one to your list.', recs: shown.filter((r) => !r.wishlisted) }].filter((s) => s.recs.length > 0)
       : [{ title: '', hint: '', recs: shown }]
   const hiddenAvoid = recs.filter((r) => r.lists.has(list) && r.hiddenByAvoid).length
   const strategic = [...derived.strategic(term).values()]
@@ -125,7 +125,17 @@ export function Discover() {
 
       <div className={list === 'want' && strategic.length ? 'discover-layout' : undefined}>
         <div>
-          {shown.length === 0 ? (
+          {wanted.length > 0 && (
+            <section className="discover-section" aria-label="Your list">
+              <header><h2>Your list <span className="tab-count">{wanted.length}</span></h2><p className="hint">Most wanted first. Drag a course, or type its new position.</p></header>
+              <RankedCourses ids={wanted} highlight={(id) => Boolean(recById.get(id)?.planned?.termId)} detail={(id) => {
+                const r = recById.get(id)
+                if (!r) return null
+                return <>{r.planned && <PlanBadge planned={r.planned} />}<EligibilityBadge eligibility={r.eligibility} />{r.offering === 'listed' && <Badge tone="info">Listed {termLabel(term)}</Badge>}</>
+              }} />
+            </section>
+          )}
+          {shown.length === 0 && wanted.length === 0 ? (
             <Empty icon={<Compass size={28} />} title={`Nothing in “${LISTS.find((l) => l.id === list)!.label}” with these filters`}>
               {avail === 'listed' ? <>Many courses have no published listing yet. Try <button type="button" className="link-button" onClick={() => setQuery({ avail: 'all' })}>all offering statuses</button>.</>
                 : list === 'want' ? <>Save courses or set interests on the <a href={href('/wishlist')}>Wishlist</a> page.</> : null}
@@ -137,7 +147,7 @@ export function Discover() {
                   {s.title && <header><h2>{s.title} <span className="tab-count">{s.recs.length}</span></h2><p className="hint">{s.hint}</p></header>}
                   <div className="card-grid">
                     {s.recs.slice(0, LIMIT).map((r) => (
-                      <CourseCard key={r.course.id} course={r.course} term={term} highlight={Boolean(r.planned?.termId)} extra={<RecommendationDetail rec={r} list={list} />} footer={list === 'want' ? <StarRating courseId={r.course.id} /> : undefined} />
+                      <CourseCard key={r.course.id} course={r.course} term={term} highlight={Boolean(r.planned?.termId)} extra={<RecommendationDetail rec={r} list={list} />} />
                     ))}
                   </div>
                 </section>
@@ -167,12 +177,16 @@ export function Discover() {
   )
 }
 
+function PlanBadge({ planned }: { planned: { termId: string | null } }) {
+  return <Badge tone={planned.termId ? 'accent' : 'neutral'} icon={<CalendarCheck size={13} />}>{planned.termId ? `In your plan: ${termLabel(planned.termId)}` : 'Might take'}</Badge>
+}
+
 function RecommendationDetail({ rec, list }: { rec: Recommendation; list: ListName }) {
   const reasons = rec.reasons.filter((r) => (r.kind !== 'offering' || list !== 'can') && (r.kind !== 'wishlist' || list !== 'want'))
   return (
     <div className="rec-detail">
       <div className="course-badges">
-        {rec.planned && <Badge tone={rec.planned.termId ? 'accent' : 'neutral'} icon={<CalendarCheck size={13} />}>{rec.planned.termId ? `In your plan: ${termLabel(rec.planned.termId)}` : 'Might take'}</Badge>}
+        {rec.planned && <PlanBadge planned={rec.planned} />}
         <EligibilityBadge eligibility={rec.eligibility} />
         {rec.mandatory && <Badge tone="accent">Mandatory course</Badge>}
       </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { emptyProfile } from '../../src/models/profile'
-import { addAttempt, historyStatus, rateCourse, removeAttempt, setCoursePreference, toggleWishlist, updateAttempt } from '../../src/state/profileActions'
+import { emptyProfile, migrate, Profile } from '../../src/models/profile'
+import { addAttempt, historyStatus, moveWishlist, removeAttempt, setCoursePreference, toggleWishlist, updateAttempt } from '../../src/state/profileActions'
 
 describe('profile actions', () => {
   it('turns a planned course into history in every plan when it is completed', () => {
@@ -48,14 +48,23 @@ describe('profile actions', () => {
   })
 })
 
-describe('rating courses', () => {
-  it('saves a rated course to the wishlist, and clearing the rating keeps it there', () => {
+describe('ordering the wishlist', () => {
+  const list = (p: { wishlist: { courseId: string }[] }) => p.wishlist.map((w) => w.courseId)
+  it('moves a course to another position, up or down, and adds new ones at the end', () => {
     const p = emptyProfile('personal')
-    rateCourse(p, 'MATH 114', 4)
-    expect(p.wishlist).toMatchObject([{ courseId: 'MATH 114', rating: 4 }])
-    rateCourse(p, 'MATH 114', null)
+    for (const id of ['MATH 1', 'MATH 2', 'MATH 3', 'MATH 4']) toggleWishlist(p, id)
+    moveWishlist(p, 'MATH 4', 'MATH 1')
+    expect(list(p)).toEqual(['MATH 4', 'MATH 1', 'MATH 2', 'MATH 3'])
+    moveWishlist(p, 'MATH 4', 'MATH 2')
+    expect(list(p)).toEqual(['MATH 1', 'MATH 2', 'MATH 4', 'MATH 3'])
+  })
+
+  it('turns earlier star ratings into the starting order', () => {
+    const old = JSON.parse(JSON.stringify(emptyProfile('personal')))
+    old.schemaVersion = 4
+    old.wishlist = [['MATH 1', undefined], ['MATH 2', 3], ['MATH 3', 5]].map(([courseId, rating]) => ({ courseId, addedAt: old.createdAt, rating }))
+    const p = Profile.parse(migrate(old)!.profile)
+    expect(list(p)).toEqual(['MATH 3', 'MATH 2', 'MATH 1'])
     expect(p.wishlist[0]).not.toHaveProperty('rating')
-    rateCourse(p, 'MATH 110', null)
-    expect(p.wishlist).toHaveLength(1)
   })
 })

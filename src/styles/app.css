@@ -634,7 +634,16 @@ div.history-main { cursor: default; }
 .course-card-footer { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 14px 10px; }
 .card-action { display: inline-flex; align-items: center; gap: 4px; padding: 3px 0; border: 0; background: none; font: inherit; font-size: 12px; color: var(--text-3); cursor: pointer; }
 .card-action:hover { color: var(--text); text-decoration: underline; }
-.stars { display: inline-flex; }
-.star { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; color: var(--text-3); cursor: pointer; border-radius: var(--radius-s); }
-.star:hover { background: var(--surface-hover); }
-.star.is-on { color: var(--warn); }
+.rank-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); }
+.rank-row { position: relative; display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-top: 1px solid var(--border); background: var(--surface); }
+.rank-row:first-child { border-top: 0; border-radius: var(--radius-m) var(--radius-m) 0 0; }
+.rank-row:last-child { border-radius: 0 0 var(--radius-m) var(--radius-m); }
+.rank-row.is-highlighted { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); box-shadow: inset 4px 0 0 var(--accent); }
+.rank-row.is-dragging { z-index: 2; box-shadow: var(--shadow); }
+.rank-handle { display: grid; place-items: center; width: 24px; height: 28px; padding: 0; border: 0; background: none; color: var(--text-3); cursor: grab; touch-action: none; }
+.rank-number { width: 38px; height: 28px; padding: 0; text-align: center; border: 1px solid transparent; border-radius: var(--radius-s); background: transparent; color: var(--text); font: inherit; font-weight: 650; font-variant-numeric: tabular-nums; }
+.rank-number:hover, .rank-number:focus { border-color: var(--border-strong); background: var(--surface); }
+.rank-course { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 4px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.rank-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.rank-detail { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+@media (max-width: 900px) { .rank-row { flex-wrap: wrap; } .rank-detail { order: 9; width: 100%; justify-content: flex-start; padding-left: 78px; } }

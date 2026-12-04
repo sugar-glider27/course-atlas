@@ -11,8 +11,9 @@
  */
 import { z } from 'zod'
 
-/** Version 2 added `plans[].slots`; version 3 added `chosenOptions`; version 4 added wishlist ratings. See migrate(). */
-export const PROFILE_SCHEMA_VERSION = 4
+/** Version 2 added `plans[].slots`; version 3 added `chosenOptions`; version 4 had wishlist
+ *  ratings, which version 5 replaced with the order of the wishlist itself. See migrate(). */
+export const PROFILE_SCHEMA_VERSION = 5
 
 const termId = z.string().regex(/^\d{4}-(FA|WI|SP|S1|S2|S3)$/, 'Use a term like 2026-FA')
 const courseId = z.string().regex(/^[A-Z]{2,7} \d{1,3}[A-Z]{0,3}$/)
@@ -131,9 +132,8 @@ export const Profile = z.object({
     departments: z.record(z.string(), PreferenceLevel),
     topics: z.record(z.string(), PreferenceLevel),
   }),
-  wishlist: z.array(z.object({ courseId: courseId, addedAt: z.string(), targetTermId: termId.nullable().optional(),
-    /** How much the student wants to take it, 1–5. */
-    rating: z.number().int().min(1).max(5).optional() })),
+  /** In order: the course the student wants most comes first. */
+  wishlist: z.array(z.object({ courseId: courseId, addedAt: z.string(), targetTermId: termId.nullable().optional() })),
   notes: z.record(courseId, z.string().max(4000)),
   workload: z.object({ preferredUnits: z.number().min(0).max(40) }),
   plans: z.array(Plan).min(1),
@@ -141,6 +141,8 @@ export const Profile = z.object({
   settings: z.object({
     theme: z.enum(['system', 'light', 'dark']),
     sidebarCollapsed: z.boolean(),
+    /** Explorer: leave out completed and in-progress courses. */
+    hideTaken: z.boolean().optional(),
     lastBackupAt: z.string().nullable(),
   }),
   /** Sequences the student picked where a requirement offers several. They narrow suggestions, never credit. */
@@ -203,7 +205,13 @@ export function migrate(raw: unknown): { profile: unknown; migratedFrom?: number
   }
   // 2 → 3: no sequences chosen yet.
   if (profile.schemaVersion === 2) profile = { ...profile, schemaVersion: 3, chosenOptions: [] }
-  // 3 → 4: ratings are optional, so nothing needs filling in.
-  if (profile.schemaVersion === 3) profile = { ...profile, schemaVersion: 4 }
+  // 3 or 4 → 5: the wishlist is ordered, most wanted first. Version 4 ratings give the starting order.
+  if (profile.schemaVersion === 3 || profile.schemaVersion === 4) {
+    const list = profile.wishlist as { rating?: number }[] | undefined
+    profile = {
+      ...profile, schemaVersion: 5,
+      wishlist: Array.isArray(list) ? [...list].sort((a, b) => (b?.rating ?? 0) - (a?.rating ?? 0)).map((w) => (w && typeof w === 'object' ? { ...w, rating: undefined } : w)) : list,
+    }
+  }
   return version === PROFILE_SCHEMA_VERSION ? { profile } : { profile, migratedFrom: typeof version === 'number' ? version : undefined }
 }
