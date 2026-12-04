@@ -99,7 +99,8 @@ export function validatePlan(input: ValidationInput): PlanIssue[] {
       issues.push({ ...at, severity: 'warning', kind: 'past-term', message: `${p.courseId} is planned for ${termLabel(termId)}, which has already passed. Record it in My Courses if you took it.` })
     }
     if (!course || course.catalogStatus === 'not-in-catalog') {
-      issues.push({ ...at, severity: 'warning', kind: 'not-in-catalog', message: `${p.courseId} has no entry in the 2026-27 catalog, so its prerequisites and units are unknown.` })
+      if (course?.title) issues.push({ ...at, severity: 'info', kind: 'not-in-catalog', message: `${p.courseId} isn't in the 2026-27 catalog yet. Its details come from the department.` })
+      else issues.push({ ...at, severity: 'warning', kind: 'not-in-catalog', message: `${p.courseId} has no entry in the 2026-27 catalog, so its prerequisites and units are unknown.` })
       if (!course) continue
     }
     const repeatable = isRepeatable(course)

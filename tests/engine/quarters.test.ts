@@ -54,10 +54,10 @@ describe('recording any course', () => {
     expect(p.attempts[0]).toEqual({ id: 'x', courseId: 'A 1', termId: null, status: 'completed', credit: 'transfer', units: 4, source: 'A 1 · College algebra' })
   })
 
-  it('finds courses known only by name when adding, but not in the Explorer', () => {
-    const index = buildIndex(courses, [], [['CHIN 10AN', 'First-Year Chinese', 5, 'lower', false]])
+  it('finds courses outside the main dataset when adding, but not in the Explorer', () => {
+    const index = buildIndex(courses, [], [['CHIN 10AN', 'First-Year Chinese', 5, 'lower', false, { type: 'none' }, 'auto-parsed', null]])
     expect(index.search('chin 10an')).toEqual([])
-    expect(index.searchAll('chin 10an')[0]).toMatchObject({ id: 'CHIN 10AN', units: 5, prerequisites: { type: 'unknown' } })
+    expect(index.searchAll('chin 10an')[0]).toMatchObject({ id: 'CHIN 10AN', units: 5 })
     expect(index.byId.has('CHIN 10AN')).toBe(true)
   })
 })

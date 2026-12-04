@@ -17,7 +17,7 @@ export type ListName = 'required' | 'want' | 'can'
 export type OfferingFit = 'listed' | 'unknown'
 
 export interface Reason {
-  kind: 'requirement' | 'wishlist' | 'interest' | 'eligibility' | 'offering' | 'unlocks' | 'last-listing' | 'planned' | 'low-interest' | 'graduate' | 'data'
+  kind: 'requirement' | 'wishlist' | 'interest' | 'eligibility' | 'offering' | 'unlocks' | 'last-listing' | 'low-interest' | 'graduate' | 'data'
   text: string
   weight: number
 }
@@ -32,6 +32,8 @@ export interface Recommendation {
   wishlisted: boolean
   interest: { level: PreferenceLevel; because: string } | null
   hiddenByAvoid: boolean
+  /** Where the course sits in the active plan (termId null: the Might take list), or null. */
+  planned: { termId: string | null } | null
   reasons: Reason[]
   score: number
 }
@@ -134,7 +136,6 @@ export function discover(input: DiscoverInput): Recommendation[] {
     if (strategic?.unlocks.length) add('unlocks', `Would make ${strategic.unlocks.join(', ')} on your wishlist eligible`, Math.min(24, 8 * strategic.unlocks.length))
     else if (strategic?.closer.length) add('unlocks', `Brings ${strategic.closer.join(', ')} on your wishlist closer`, Math.min(10, 4 * strategic.closer.length))
     const placement = plan?.placements.find((p) => p.courseId === course.id)
-    if (placement) add('planned', placement.termId ? `Already in your plan for ${termLabel(placement.termId)}` : 'On your Might take list', -5)
     if (course.level === 'graduate') add('graduate', 'Graduate course: meeting prerequisites does not mean an undergraduate may enroll', 0)
 
     const lists = new Set<ListName>()
@@ -145,7 +146,8 @@ export function discover(input: DiscoverInput): Recommendation[] {
     const hiddenByAvoid = interest?.level === 'avoid' && !lists.has('required') && !wishlisted
     out.push({
       course, eligibility, offering, lists, requirementHits: hits, mandatory, wishlisted, interest, hiddenByAvoid,
-      reasons: reasons.sort((a, b) => b.weight - a.weight), score: reasons.reduce((s, r) => s + r.weight, badgeWeight),
+      reasons: reasons.sort((a, b) => b.weight - a.weight), score: reasons.reduce((s, r) => s + r.weight, badgeWeight - (placement ? 5 : 0)),
+      planned: placement ? { termId: placement.termId } : null,
     })
   }
   return out.sort((a, b) => b.score - a.score || a.course.id.localeCompare(b.course.id))

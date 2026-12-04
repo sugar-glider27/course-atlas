@@ -3,6 +3,7 @@
 Inputs (all committed):
   data/catalog/generated/catalog-2026-27.json   every catalog course (collect_catalog.py)
   data/catalog/overrides/reviews.json          reviewed prerequisite trees, summaries and tags
+  data/catalog/overrides/department-courses.json  reviewed department entries for courses not in the catalog
   data/offerings/generated/offerings.json      department offerings (collect_offerings.py)
   data/ge/generated/seventh-first-year.json    Seventh College GE lists (collect_ge.py)
   data/programs/programs.json                  hand-encoded program rules
@@ -217,9 +218,36 @@ def load_programs(ge: dict, everything: dict) -> tuple[list[dict], set[str], lis
     return programs, referenced, errors
 
 
+PREVIOUS = re.compile(r"^previous course or (?P<other>department approval through placement interview|consent of instructor)\.")
+
+
+def previous_course(cid: str, everything: dict) -> str | None:
+    """The course before this one in its lettered sequence: CHIN 100CN -> CHIN 100BN, CHIN 100AN -> CHIN 20CN."""
+    dept, number = cid.split()
+    m = re.fullmatch(r"(\d+)([A-Z])([A-Z]?)", number)
+    if not m:
+        return None
+    key, stream = (int(m[1]), m[2]), m[3]
+    earlier = [((int(x[1]), x[2]), other) for other in everything
+               if other.split()[0] == dept and (x := re.fullmatch(r"(\d+)([A-Z])([A-Z]?)", other.split()[1])) and x[3] == stream and (int(x[1]), x[2]) < key]
+    return max(earlier)[1] if earlier else None
+
+
+def parse_course(cid: str, everything: dict) -> tuple[dict, str, list[str]]:
+    """Parse a course's prerequisites, resolving "previous course" in language sequences."""
+    text = everything[cid]["prerequisiteText"]
+    m = PREVIOUS.match(text or "")
+    before = previous_course(cid, everything) if m else None
+    if not before:
+        return parse(text)
+    expr = {"type": "any", "children": [{"type": "course", "courseId": before}, {"type": "permission", "description": m["other"]}]}
+    return expr, "needs-review", [f'"previous course" is read as {before}']
+
+
 def build() -> tuple[dict, dict, list[str]]:
     catalog = load("data/catalog/generated/catalog-2026-27.json")
     reviews = load("data/catalog/overrides/reviews.json")
+    department_courses = load("data/catalog/overrides/department-courses.json")
     offerings = load("data/offerings/generated/offerings.json")
     ge = load("data/ge/generated/seventh-first-year.json")
     everything = {c["id"]: c for c in catalog["courses"]}
@@ -234,20 +262,22 @@ def build() -> tuple[dict, dict, list[str]]:
     program_ids = program_refs
     offered_ids = {o["courseId"] for o in offerings["offerings"]}
     wanted |= ge_ids | program_ids | offered_ids
+    for entry in department_courses.values():
+        wanted |= {x for x in course_refs(entry["prerequisites"]) if x in everything}
     parsed = {}
     for cid in list(wanted):
         if cid in everything:
-            parsed[cid] = parse(everything[cid]["prerequisiteText"])
+            parsed[cid] = parse_course(cid, everything)
             wanted |= {x for x in course_refs(parsed[cid][0]) if x in everything}
     for cid in wanted:
         if cid in everything and cid not in parsed:
-            parsed[cid] = parse(everything[cid]["prerequisiteText"])
+            parsed[cid] = parse_course(cid, everything)
     for cid in list(wanted):  # keep cross-listed twins together so credit rules can see them
         if cid in everything:
             wanted |= {x for x in everything[cid]["crossListedIds"] if x in everything}
     for cid in wanted:
         if cid in everything and cid not in parsed:
-            parsed[cid] = parse(everything[cid]["prerequisiteText"])
+            parsed[cid] = parse_course(cid, everything)
 
     # 2. Merge reviews and assemble published records.
     queue, disagreements, stale = [], [], []
@@ -265,6 +295,12 @@ def build() -> tuple[dict, dict, list[str]]:
                 "referencedBy": sorted(k for k, ids in (("ge", ge_ids), ("program", program_ids), ("offering", offered_ids)) if cid in ids),
                 "sources": [],
             })
+            # Reviewed details from a department page, for courses the catalog doesn't list yet.
+            if extra := department_courses.get(cid):
+                published[-1].update(
+                    title=extra["title"], units=extra["units"], prerequisites=extra["prerequisites"], prerequisiteText=extra["prerequisiteText"],
+                    prerequisiteVerification="verified", prerequisiteNotes=extra["notes"], topics=tag(cid.split()[0], extra["title"]),
+                    tier="core" if cid.split()[0] in CORE else "referenced", sources=[extra["source"]])
             continue
         expr, status, notes = parsed[cid]
         record = {
@@ -298,6 +334,9 @@ def build() -> tuple[dict, dict, list[str]]:
         published.append(record)
 
     # 3. Validate.
+    for cid in department_courses:
+        if cid in everything:
+            errors.append(f"{cid} is now in the catalog; remove it from department-courses.json")
     ids = [c["id"] for c in published]
     if len(ids) != len(set(ids)):
         errors.append("duplicate published course IDs")
@@ -355,9 +394,9 @@ def build() -> tuple[dict, dict, list[str]]:
         "catalog.json": {"schemaVersion": 1, "catalogYear": catalog["catalogYear"], "courses": published},
         "offerings.json": {"schemaVersion": 1, "sources": offerings["sources"], "offerings": offerings["offerings"]},
         "ge.json": ge,
-        # Every other undergraduate course: enough to record it in a history or a plan, without prerequisites.
+        # Every other undergraduate course: enough to record and plan it. These stay out of the Explorer.
         "names.json": {"schemaVersion": 1, "catalogYear": catalog["catalogYear"], "courses": [
-            [cid, c["title"], c["units"], c["level"], bool(c["repeatableText"])]
+            [cid, c["title"], c["units"], c["level"], bool(c["repeatableText"]), *parse_course(cid, everything)[:2], c["prerequisiteText"]]
             for cid, c in sorted(everything.items()) if cid not in known and c["level"] in ("lower", "upper") and COURSE_ID.match(cid)]},
         "programs.json": {"schemaVersion": 2, "programs": programs, "policies": load("data/programs/policies.json")},
         "metadata.json": metadata,

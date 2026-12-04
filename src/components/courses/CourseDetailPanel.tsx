@@ -73,7 +73,7 @@ function CourseDetail({ course }: { course: Course }) {
         <p className="detail-meta">{unitsLabel(course.units)} units · {levelLabel(course.level)} · {course.department}</p>
         <div className="detail-badges">
           <HistoryBadge status={historyStatus(profile, course.id)} />
-          {course.catalogStatus === 'not-in-catalog' && <Badge tone="warn">Provisional: listed by a department or program but not in the catalog</Badge>}
+          {course.catalogStatus === 'not-in-catalog' && <Badge tone="warn">{course.title ? 'Not in the General Catalog yet: details come from the department' : 'Provisional: listed by a department or program but not in the catalog'}</Badge>}
           {course.level === 'graduate' && <Badge tone="info" title="Meeting academic prerequisites does not mean an undergraduate may enroll">Graduate course</Badge>}
           {course.tags.map((t) => <Badge key={t}>{t}</Badge>)}
         </div>

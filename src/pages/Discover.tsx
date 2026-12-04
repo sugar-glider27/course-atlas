@@ -2,7 +2,7 @@
  * Discover: for a chosen quarter, what you need (Required), what you'd like (Want to take) and
  * what you can take (Can take). The lists overlap, and every course explains why it is there.
  */
-import { Compass, Lightbulb } from 'lucide-react'
+import { CalendarCheck, Compass, Lightbulb } from 'lucide-react'
 import { useMemo } from 'react'
 import { href, openCourse, setQuery, useRoute } from '../app/router'
 import { CourseCard } from '../components/courses/CourseCard'
@@ -119,7 +119,7 @@ export function Discover() {
             <>
               <div className="card-grid">
                 {shown.slice(0, LIMIT).map((r) => (
-                  <CourseCard key={r.course.id} course={r.course} term={term} extra={<RecommendationDetail rec={r} list={list} />} />
+                  <CourseCard key={r.course.id} course={r.course} term={term} highlight={Boolean(r.planned?.termId)} extra={<RecommendationDetail rec={r} list={list} />} />
                 ))}
               </div>
               {shown.length > LIMIT && <p className="hint">Showing the top {LIMIT} of {shown.length}. Use the <a href={href('/explorer', { term })}>Explorer</a> for the full list.</p>}
@@ -152,6 +152,7 @@ function RecommendationDetail({ rec, list }: { rec: Recommendation; list: ListNa
   return (
     <div className="rec-detail">
       <div className="course-badges">
+        {rec.planned && <Badge tone={rec.planned.termId ? 'accent' : 'neutral'} icon={<CalendarCheck size={13} />}>{rec.planned.termId ? `In your plan: ${termLabel(rec.planned.termId)}` : 'Might take'}</Badge>}
         <EligibilityBadge eligibility={rec.eligibility} />
         {rec.mandatory && <Badge tone="accent">Mandatory course</Badge>}
         {rec.wishlisted && list === 'want' && <Badge tone="accent">Saved by you</Badge>}

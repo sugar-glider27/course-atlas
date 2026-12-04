@@ -1988,6 +1988,15 @@
    "CHEM 43A",
    "CHEM 43AM"
   ],
+  "CHIN 10AD": [
+   "CHIN 10BD"
+  ],
+  "CHIN 10AM": [
+   "CHIN 10BM"
+  ],
+  "CHIN 10AN": [
+   "CHIN 10BN"
+  ],
   "COGS 102B": [
    "COGS 102C"
   ],
@@ -2124,6 +2133,9 @@
   ],
   "ICAM 102": [
    "VIS 145B"
+  ],
+  "JAPN 10A": [
+   "JAPN 10B"
   ],
   "LIAB 1A": [
    "LIAB 1B",

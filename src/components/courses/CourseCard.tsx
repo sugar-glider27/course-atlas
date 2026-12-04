@@ -10,7 +10,7 @@ import { Badge, cx, DeptMark } from '../common/ui'
 import { HistoryBadge, levelLabel, OfferingBadge } from './badges'
 import { PreferenceBadge } from './preferences'
 
-export function CourseCard({ course, term, extra, dense }: { course: Course; term?: string; extra?: ReactNode; dense?: boolean }) {
+export function CourseCard({ course, term, extra, dense, highlight }: { course: Course; term?: string; extra?: ReactNode; dense?: boolean; highlight?: boolean }) {
   const { index } = useData()
   const profile = useApp((s) => s.profile)
   const update = useApp((s) => s.update)
@@ -18,7 +18,7 @@ export function CourseCard({ course, term, extra, dense }: { course: Course; ter
   const status = historyStatus(profile, course.id)
   const preference = profile.preferences.courses[course.id]
   return (
-    <article className={cx('course-card', dense && 'is-dense')}>
+    <article className={cx('course-card', dense && 'is-dense', highlight && 'is-highlighted')}>
       <button type="button" className="course-card-main" onClick={() => openCourse(course.id)} aria-label={`${course.id}: ${course.title ?? 'untitled'}. Open details`}>
         <div className="course-card-head">
           <DeptMark department={course.department} />
@@ -31,7 +31,7 @@ export function CourseCard({ course, term, extra, dense }: { course: Course; ter
             <HistoryBadge status={status} />
             <OfferingBadge offerings={index.offeringsByCourse.get(course.id)} fromTerm={profile.currentTerm} term={term} />
             {preference && <PreferenceBadge level={preference} />}
-            {course.catalogStatus === 'not-in-catalog' && <Badge tone="warn">Provisional entry</Badge>}
+            {course.catalogStatus === 'not-in-catalog' && <Badge tone="warn">{course.title ? 'Not in the catalog yet' : 'Provisional entry'}</Badge>}
           </div>
         )}
         {extra}

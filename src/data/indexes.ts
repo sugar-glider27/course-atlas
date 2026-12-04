@@ -13,18 +13,17 @@ export interface CatalogIndex {
   departments: string[]
   terms: string[]
   search: (query: string) => Course[]
-  /** Like search, plus courses that are only known by name. For recording and planning courses. */
+  /** Like search, plus courses outside the main dataset. For recording and planning courses. */
   searchAll: (query: string) => Course[]
 }
 
 type Names = z.infer<typeof NamesFile>['courses']
 
-/** A course known only by name: it can be recorded and planned, and its prerequisites are unknown. */
-function nameOnly([id, title, units, level, repeatable]: Names[number]): Course {
+/** A course outside the main dataset: it can be recorded and planned, but is not in the Explorer. */
+function nameOnly([id, title, units, level, repeatable, prerequisites, prerequisiteVerification, prerequisiteText]: Names[number]): Course {
   return {
     id, department: id.split(' ')[0], number: id.split(' ')[1], title, units, level, catalogStatus: 'listed',
-    prerequisites: { type: 'unknown', rawText: 'CourseAtlas has no prerequisite data for this course. Check the catalog.' },
-    prerequisiteVerification: 'unknown', prerequisiteNotes: [], prerequisiteText: null, crossListedIds: [], sequenceIds: [],
+    prerequisites, prerequisiteVerification, prerequisiteNotes: [], prerequisiteText, crossListedIds: [], sequenceIds: [],
     restrictionText: [], creditExclusionText: [], repeatableText: repeatable ? ['May be repeated for credit; see the catalog.'] : [],
     tags: [], topics: [], tier: 'referenced', sources: [],
   }

@@ -1,0 +1,137 @@
+{
+  "DSC 1": {
+    "reason": "Offered by the Data Science department but has no entry in the 2026-27 General Catalog.",
+    "title": "Introduction to AI",
+    "units": null,
+    "prerequisites": {
+      "type": "none"
+    },
+    "prerequisiteText": "None",
+    "notes": [
+      "The department page does not state the units."
+    ],
+    "source": {
+      "url": "https://datascience.ucsd.edu/current-students/course-descriptions-and-prerequisites/",
+      "sourceType": "department",
+      "retrievedAt": "2026-12-03"
+    }
+  },
+  "DSC 152": {
+    "reason": "Offered by the Data Science department but has no entry in the 2026-27 General Catalog.",
+    "title": "Applied Statistical Data Analysis and Inference",
+    "units": 4,
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80R"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "SE 125"
+            },
+            {
+              "type": "course",
+              "courseId": "ECE 109"
+            },
+            {
+              "type": "course",
+              "courseId": "ECON 120A"
+            },
+            {
+              "type": "course",
+              "courseId": "MAE 108"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 180A"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 183"
+            },
+            {
+              "type": "course",
+              "courseId": "MATH 186"
+            }
+          ]
+        }
+      ]
+    },
+    "prerequisiteText": "DSC 80 or DSC 80R; and SE 125 or ECE 109 or ECON 120A or MAE 108 or MATH 180A or MATH 183 or MATH 186",
+    "notes": [
+      "Units from the department's statement that DSC courses for the minor are 4 units (https://datascience.ucsd.edu/minor-requirements)."
+    ],
+    "source": {
+      "url": "https://datascience.ucsd.edu/current-students/course-descriptions-and-prerequisites/",
+      "sourceType": "department",
+      "retrievedAt": "2026-12-03"
+    }
+  },
+  "DSC 176": {
+    "reason": "Offered by the Data Science department but has no entry in the 2026-27 General Catalog.",
+    "title": "Internet of Things and Sensors",
+    "units": 4,
+    "prerequisites": {
+      "type": "all",
+      "children": [
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 40B"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 40BR"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 12"
+            }
+          ]
+        },
+        {
+          "type": "any",
+          "children": [
+            {
+              "type": "course",
+              "courseId": "DSC 80"
+            },
+            {
+              "type": "course",
+              "courseId": "DSC 80R"
+            },
+            {
+              "type": "course",
+              "courseId": "CSE 29"
+            }
+          ]
+        }
+      ]
+    },
+    "prerequisiteText": "DSC 40BR or CSE 12 or DSC 40B; and DSC 80R or CSE 29 or DSC 80",
+    "notes": [
+      "Units from the department's statement that DSC courses for the minor are 4 units (https://datascience.ucsd.edu/minor-requirements)."
+    ],
+    "source": {
+      "url": "https://datascience.ucsd.edu/current-students/course-descriptions-and-prerequisites/",
+      "sourceType": "department",
+      "retrievedAt": "2026-12-03"
+    }
+  }
+}
