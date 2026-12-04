@@ -82,7 +82,7 @@ export function ComparePlans() {
             ))}
             {row('Offering uncertainty', (m) => <span>{m.listed} of {m.scheduled} scheduled courses listed for their quarter{m.unlisted ? <span className="muted small block">{m.unlisted} with no published listing (unknown, not unavailable)</span> : null}</span>)}
             {row('Wishlist courses included', (m) => <>{m.wishlistIncluded} of {m.wishlistTotal}</>)}
-            {row('Unscheduled courses', (m) => <>{m.unscheduled}</>)}
+            {row('Might take', (m) => <>{m.unscheduled}</>)}
             {row('Placeholders and choices', (m) => m.openSlots.placeholders + m.openSlots.choices === 0 ? <span className="muted">None</span>
               : <>{m.openSlots.placeholders} placeholder{m.openSlots.placeholders === 1 ? '' : 's'} · {m.openSlots.choices} either/or</>, 'Not counted toward requirements until a course is chosen')}
           </tbody>

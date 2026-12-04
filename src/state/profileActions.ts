@@ -24,6 +24,22 @@ export function updateAttempt(p: Profile, id: string, changes: Partial<AttemptIn
   for (const key of Object.keys(a) as (keyof Attempt)[]) if (a[key] === undefined) delete a[key]
 }
 
+/** Turn custom credit into credit for a UC San Diego course, keeping its units and where it came from. */
+export function countAsCourse(p: Profile, attemptId: string, courseId: string): void {
+  const a = p.attempts.find((x) => x.id === attemptId)
+  if (!a?.custom) return
+  const source = [a.source, a.custom.code, a.custom.title].filter(Boolean).join(' · ').slice(0, 200)
+  updateAttempt(p, attemptId, { courseId, custom: undefined, units: a.units ?? a.custom.units, source })
+}
+
+/** Choose or unchoose one option of a requirement that offers several. */
+export function toggleOption(p: Profile, programId: string, requirementId: string, option: string): void {
+  const entry = p.chosenOptions.find((c) => c.programId === programId && c.requirementId === requirementId)
+  const options = entry?.options.includes(option) ? entry.options.filter((o) => o !== option) : [...(entry?.options ?? []), option]
+  p.chosenOptions = p.chosenOptions.filter((c) => c !== entry)
+  if (options.length) p.chosenOptions.push({ programId, requirementId, options })
+}
+
 export function removeAttempt(p: Profile, id: string): void {
   p.attempts = p.attempts.filter((x) => x.id !== id)
 }

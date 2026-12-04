@@ -16,7 +16,7 @@ import { historyStatus, isWishlisted } from '../state/profileActions'
 import { useApp } from '../state/store'
 import { useDerived } from '../state/derived'
 import { EligibilityBadge } from '../components/courses/eligibility'
-import { requirementMatcher } from '../engine/requirements/evaluate'
+import { chosenRequirement, requirementMatcher } from '../engine/requirements/evaluate'
 
 const PAGE = 60
 const FILTER_KEYS = ['q', 'dept', 'level', 'units', 'term', 'avail', 'mine', 'wish', 'ver', 'pref', 'elig', 'req'] as const
@@ -37,8 +37,8 @@ export function Explorer() {
     const [programId, year, reqId] = f.req.split('|')
     const program = derived.programs.find((p) => p.id === programId && p.catalogYear === year)
     const requirement = program?.requirements.find((r) => r.id === reqId)
-    return program && requirement ? { program, requirement, match: requirementMatcher(requirement, index.byId) } : null
-  }, [f.req, derived, index])
+    return program && requirement ? { program, requirement, match: requirementMatcher(chosenRequirement(requirement, program.id, profile), index.byId) } : null
+  }, [f.req, derived, index, profile])
   const activeFilters = FILTER_KEYS.filter((k) => k !== 'q' && query.get(k)).length
 
   const results = useMemo(() => {

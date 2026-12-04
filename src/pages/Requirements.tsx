@@ -10,9 +10,11 @@ import type { Credit, DisplayState, ProgramView, RequirementView } from '../engi
 import { termLabel } from '../models/terms'
 import { useDerived } from '../state/derived'
 import { useApp } from '../state/store'
+import { toggleOption } from '../state/profileActions'
+import { UnmatchedCredit } from '../components/courses/UnmatchedCredit'
 import { useData } from '../data/DataContext'
 import { analyzeOverlap, type OverlapStatus } from '../engine/requirements/overlap'
-import { AlertTriangle, Info, Printer } from 'lucide-react'
+import { AlertTriangle, Printer } from 'lucide-react'
 
 const STATE: Record<DisplayState, { label: string; tone: Tone; icon: ReactNode }> = {
   completed: { label: 'Completed', tone: 'ok', icon: <CheckCircle2 size={14} /> },
@@ -35,7 +37,7 @@ function useSlotNotes(): SlotNotes {
   const plan = profile.plans.find((p) => p.id === profile.activePlanId) ?? profile.plans[0]
   const hits = derived.requirementHits('completed')
   return (programId, catalogYear, requirementId) => (plan?.slots ?? []).flatMap((s) => {
-    const when = s.termId ? termLabel(s.termId) : 'your unscheduled tray'
+    const when = s.termId ? termLabel(s.termId) : 'your Might take list'
     if (s.kind === 'placeholder') {
       const r = s.requirement
       return r && r.programId === programId && r.catalogYear === catalogYear && r.requirementId === requirementId
@@ -64,6 +66,7 @@ export function Requirements() {
           Choose your majors, minors and college in <a href={href('/settings')}>Profile & Settings</a>.
         </Empty>
       )}
+      <UnmatchedCredit />
       <OverlapSection />
       {views.map((v) => v.missing
         ? <div key={`${v.programId}-${v.catalogYear}`} className="callout">Rules for {v.programId} ({v.catalogYear} catalog) are not encoded yet. Choose another catalog year in Profile & Settings.</div>
@@ -142,6 +145,7 @@ function RequirementRow({ rv, view, slotNotes }: { rv: RequirementView; view: Pr
           )}
           {planned.options.length > 0 && <div className="small muted">Using: {planned.options.join('; ')}</div>}
           {remaining && <div className="req-remaining">{remaining}</div>}
+          {remaining && r.rule.type === 'sequences' && r.rule.options.length > r.rule.choose && <OptionPicker programId={view.program.id} requirementId={r.id} rule={r.rule} />}
           {uncertain.length > 0 && <ul className="notes">{uncertain.map((u) => <li key={u}>{u}</li>)}</ul>}
           {slotNotes.length > 0 && !['completed', 'exception', 'needs-verification'].includes(rv.state) && (
             <ul className="notes slot-notes" aria-label="Planned but not counted">{slotNotes.map((n) => <li key={n}>{n}</li>)}</ul>
@@ -164,6 +168,29 @@ function RequirementRow({ rv, view, slotNotes }: { rv: RequirementView; view: Pr
   )
 }
 
+/** Pick which sequences you want. Once enough are picked, the others stop being suggested. */
+function OptionPicker({ programId, requirementId, rule }: { programId: string; requirementId: string; rule: Extract<RequirementView['requirement']['rule'], { type: 'sequences' }> }) {
+  const chosen = useApp((s) => s.profile.chosenOptions.find((c) => c.programId === programId && c.requirementId === requirementId)?.options)
+  const update = useApp((s) => s.update)
+  const picked = rule.options.filter((o) => chosen?.includes(o.label))
+  const full = picked.length >= rule.choose
+  return (
+    <details className="option-picker">
+      <summary>{full ? `Your choice: ${picked.map((o) => o.label).join('; ')} (change)` : `Choose which ${rule.choose === 1 ? 'one' : rule.choose} you want${picked.length ? ` (${picked.length} chosen)` : ''}`}</summary>
+      {rule.options.map((o) => {
+        const on = picked.includes(o)
+        const sameArea = rule.distinctAreas && picked.some((p) => p !== o && p.area && p.area === o.area)
+        return (
+          <label key={o.label} className="check">
+            <input type="checkbox" checked={on} disabled={!on && (full || Boolean(sameArea))} onChange={() => update((p) => toggleOption(p, programId, requirementId, o.label))} /> {o.label}
+          </label>
+        )
+      })}
+      <p className="hint">The others are hidden from suggestions, but still count if you finish them.</p>
+    </details>
+  )
+}
+
 function CreditChip({ credit }: { credit: Credit }) {
   const label = credit.basis === 'completed' ? (credit.grade ? credit.grade : 'done') : credit.basis === 'in-progress' ? 'now' : credit.termId ? termLabel(credit.termId) : 'planned'
   return (
@@ -179,7 +206,6 @@ const OVERLAP_META: Record<OverlapStatus, { label: string; tone: Tone; icon: Rea
   violation: { label: 'Conflict', tone: 'danger', icon: <AlertTriangle size={14} /> },
   pending: { label: 'Not yet met', tone: 'warn', icon: <CircleDashed size={14} /> },
   review: { label: 'Needs review', tone: 'warn', icon: <CircleHelp size={14} /> },
-  info: { label: 'For information', tone: 'neutral', icon: <Info size={14} /> },
 }
 
 function OverlapSection() {
@@ -187,10 +213,10 @@ function OverlapSection() {
   const derived = useDerived()
   const selected = derived.programViews().filter((v) => !v.missing).map((v) => ({ view: v.view, hypothetical: v.hypothetical }))
   const academic = selected.filter((s) => s.view.program.type === 'major' || s.view.program.type === 'minor')
-  if (academic.length < 2 && !selected.some((s) => s.view.program.type === 'college')) return null
+  if (academic.length < 2) return null
   const report = analyzeOverlap(selected, programs.policies, index.byId, 'planned')
   const sources = programs.policies.sources
-  const order: OverlapStatus[] = ['violation', 'review', 'pending', 'ok', 'info']
+  const order: OverlapStatus[] = ['violation', 'review', 'pending', 'ok']
   return (
     <section className="program-section overlap" aria-label="Program overlap">
       <header className="program-header">

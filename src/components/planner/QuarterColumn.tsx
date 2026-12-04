@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react'
 import { useData } from '../../data/DataContext'
 import { cx } from '../common/ui'
 
-export function QuarterColumn({ id, title, subtitle, itemIds, children, footer, menu, tone, units }: {
+export function QuarterColumn({ id, title, subtitle, itemIds, children, footer, menu, tone, units, column }: {
   id: string
   title: string
   subtitle?: ReactNode
@@ -15,11 +15,13 @@ export function QuarterColumn({ id, title, subtitle, itemIds, children, footer, 
   menu?: { label: string; onSelect: () => void; danger?: boolean }[]
   tone?: 'current' | 'tray' | 'late'
   units?: { value: number; partial: boolean; preferred: number }
+  /** Column in the year row (Fall is 1). */
+  column?: number
 }) {
   const { setNodeRef, isOver } = useDroppable({ id, data: { type: 'container', container: id } })
   const [open, setOpen] = useState(false)
   return (
-    <section className={cx('quarter', tone && `is-${tone}`, isOver && 'is-over')} aria-label={title}>
+    <section className={cx('quarter', tone && `is-${tone}`, isOver && 'is-over')} style={column ? { gridColumn: column } : undefined} aria-label={title}>
       <header className="quarter-header">
         <div>
           <h2>{title}</h2>
@@ -54,7 +56,7 @@ export function AddToQuarter({ onAdd, label }: { onAdd: (courseId: string) => st
   const { index } = useData()
   const [q, setQ] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const results = q.trim().length >= 2 ? index.search(q).slice(0, 6) : []
+  const results = q.trim().length >= 2 ? index.searchAll(q).slice(0, 6) : []
   const pick = (id: string) => {
     const problem = onAdd(id)
     setError(problem)

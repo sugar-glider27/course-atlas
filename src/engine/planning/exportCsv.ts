@@ -31,7 +31,7 @@ export function planToCsv(args: {
       const prereq = issues.filter((i) => i.placementId === p.id && i.kind.startsWith('prerequisite')).map((i) => i.message)
       const reqs = (requirementHits.get(p.courseId) ?? []).map((h) => `${h.programName}: ${h.label} (preliminary)`)
       return [
-        p.termId ? termLabel(p.termId) : 'Unscheduled', p.termId ?? '', p.courseId, course?.title ?? '', course ? unitsLabel(course.units) : '',
+        p.termId ? termLabel(p.termId) : 'Might take', p.termId ?? '', p.courseId, course?.title ?? '', course ? unitsLabel(course.units) : '',
         reqs.join('; '), prereq.join(' '), p.termId ? (listed ? 'tentative listing' : 'no published listing') : '',
         [p.note, profile.notes[p.courseId]].filter(Boolean).join(' | '), 'course',
       ]
@@ -43,7 +43,7 @@ export function planToCsv(args: {
     .map((s) => {
       const u = slotUnits(s, byId)
       return [
-        s.termId ? termLabel(s.termId) : 'Unscheduled', s.termId ?? '', s.kind === 'choice' ? (s.options ?? []).join(' or ') : '',
+        s.termId ? termLabel(s.termId) : 'Might take', s.termId ?? '', s.kind === 'choice' ? (s.options ?? []).join(' or ') : '',
         s.kind === 'choice' ? (s.label || 'Either/or choice') : s.label, `${u.value}${u.exact ? '' : '+'}`,
         s.kind === 'placeholder' && s.requirement ? `${s.requirement.programId}: ${s.requirement.requirementId} (placeholder, not counted)` : '',
         issues.filter((i) => i.slotId === s.id).map((i) => i.message).join(' '), '', s.note ?? '', s.kind,

@@ -15,6 +15,7 @@ export function Home() {
   const { index, metadata } = useData()
   const profile = useApp((s) => s.profile)
   const kind = useApp((s) => s.kind)
+  const switchTo = useApp((s) => s.switchTo)
   const totals = useMemo(() => computeUnitTotals(profile, index.byId), [profile, index])
   const derived = useDerived()
   const unlockedNext = useMemo(() => {
@@ -37,6 +38,12 @@ export function Home() {
           ? 'You are exploring a fictional Applied Mathematics and Data Science student. Nothing here is a real record, and your own profile is untouched.'
           : `${termLabel(profile.currentTerm)} · ${programNames.length ? programNames.join(' + ') : 'No programs selected yet'}`} />
 
+      {kind === 'personal' && profile.attempts.length === 0 && (
+        <div className="callout callout-action">
+          <span>Start by adding your courses in <a href={href('/courses')}>My Courses</a>. Your data stays in this browser.</span>
+          <Button size="s" onClick={() => switchTo('demo')}>Explore the demo profile</Button>
+        </div>
+      )}
       <div className="dash-grid">
         <section className="panel">
           <h2 className="panel-title">Academic progress</h2>

@@ -355,6 +355,10 @@ def build() -> tuple[dict, dict, list[str]]:
         "catalog.json": {"schemaVersion": 1, "catalogYear": catalog["catalogYear"], "courses": published},
         "offerings.json": {"schemaVersion": 1, "sources": offerings["sources"], "offerings": offerings["offerings"]},
         "ge.json": ge,
+        # Every other undergraduate course: enough to record it in a history or a plan, without prerequisites.
+        "names.json": {"schemaVersion": 1, "catalogYear": catalog["catalogYear"], "courses": [
+            [cid, c["title"], c["units"], c["level"], bool(c["repeatableText"])]
+            for cid, c in sorted(everything.items()) if cid not in known and c["level"] in ("lower", "upper") and COURSE_ID.match(cid)]},
         "programs.json": {"schemaVersion": 2, "programs": programs, "policies": load("data/programs/policies.json")},
         "metadata.json": metadata,
     }

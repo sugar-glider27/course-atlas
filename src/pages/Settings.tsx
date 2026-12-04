@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { Badge, Button, Field, Modal, PageHeader, Segmented } from '../components/common/ui'
 import { useData } from '../data/DataContext'
 import { ProgramPicker } from '../components/requirements/ProgramPicker'
-import { emptyProfile, type Profile } from '../models/profile'
+import { newProfile } from '../state/newProfile'
+import { type Profile } from '../models/profile'
 import { isTermId, termLabel, termRange } from '../models/terms'
 import { createDemoProfile } from '../state/demoProfile'
 import { useApp } from '../state/store'
@@ -177,7 +178,7 @@ function ResetDialog({ open, onClose }: { open: boolean; onClose: () => void }) 
     <Modal open={open} onClose={close} title={`Clear the ${kind === 'demo' ? 'demo' : 'personal'} profile?`}
       footer={<>
         <Button variant="ghost" onClick={close}>Cancel</Button>
-        <Button variant="danger" disabled={text !== 'clear'} onClick={() => { replace(kind === 'demo' ? createDemoProfile() : emptyProfile('personal'), 'Clear profile'); close() }}>Clear profile</Button>
+        <Button variant="danger" disabled={text !== 'clear'} onClick={() => { replace(kind === 'demo' ? createDemoProfile() : newProfile(), 'Clear profile'); close() }}>Clear profile</Button>
       </>}>
       <p>This erases courses, plans, wishlist, notes and settings for this profile in this browser. An automatic backup is kept, and you can restore it from Backup and restore.</p>
       <Field label='Type "clear" to confirm'><input className="input" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" /></Field>

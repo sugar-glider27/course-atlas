@@ -6,7 +6,7 @@
  *   either in total across all majors or per major, as the policy's scope says.
  * - Incompatible combinations are flagged; a rule documented only for another catalog year is
  *   flagged for review rather than applied silently.
- * College and university requirements may overlap freely (stated by the sources) and are only reported.
+ * College and university requirements may overlap freely (stated by the sources), so they are not checked.
  * A course that could count for several programs is assigned to fewer of them when that leaves every
  * program just as complete (see assignShared). This affects only these checks, not the requirement rows.
  * "violation" means no assignment can satisfy the rule. When none was found but one might exist, the
@@ -17,7 +17,7 @@ import type { OverlapPolicies } from '../../models/programs'
 import type { Horizon, ProgramResult, ProgramView } from './evaluate'
 
 /** 'pending': not met yet, but the programs are not fully covered, so later courses may still fix it. */
-export type OverlapStatus = 'ok' | 'violation' | 'pending' | 'review' | 'info'
+export type OverlapStatus = 'ok' | 'violation' | 'pending' | 'review'
 
 export interface OverlapCheck {
   id: string
@@ -196,15 +196,6 @@ export function analyzeOverlap(selected: Selected[], policies: OverlapPolicies, 
       id: `incompatible-${rule.programs.join('-')}`, status: applies ? 'violation' : 'review', title: `${label(pair[0])} with ${label(pair[1])}`,
       message: applies ? rule.text : `${rule.text} This is stated in the ${rule.catalogYears.join(', ')} catalog; confirm whether it applies to your catalog year.`,
       courses: [], sourceIds: rule.sourceIds,
-    })
-  }
-
-  for (const s of selected.filter((x) => x.view.program.type === 'college')) {
-    const shared = used.get(s.view.program.id)!.filter((id) => [...majors, ...minors].some((p) => used.get(p.view.program.id)!.includes(id)))
-    if (shared.length) checks.push({
-      id: `college-${s.view.program.id}`, status: 'info', title: `${label(s)} overlap`,
-      message: `${shared.length} course${shared.length === 1 ? '' : 's'} also count toward a major or minor. ${s.view.program.overlap?.text ?? ''}`.trim(),
-      courses: shared, sourceIds: s.view.program.overlap?.sourceIds ?? [],
     })
   }
 

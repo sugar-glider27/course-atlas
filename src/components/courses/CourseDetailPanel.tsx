@@ -210,7 +210,7 @@ function AddToPlan({ course }: { course: Course }) {
   const placed = plan.placements.filter((p) => p.courseId === course.id)
   const [problem, setProblem] = useState<string | null>(null)
   const status = historyStatus(profile, course.id)
-  const options = [...plan.terms.map((t) => ({ value: t, label: termLabel(t) })), { value: 'none', label: 'Unscheduled' }]
+  const options = [...plan.terms.map((t) => ({ value: t, label: termLabel(t) })), { value: 'none', label: 'Might take' }]
   const edit = (label: string, recipe: (draft: typeof plan) => void) => updatePlan(label, (p) => { const d = p.plans.find((x) => x.id === plan.id); if (d) recipe(d) })
   return (
     <section className="detail-section is-boxed plan-box">

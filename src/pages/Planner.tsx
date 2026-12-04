@@ -1,5 +1,5 @@
 /**
- * My Plan: a multi-quarter board. Drag courses between quarters and the unscheduled tray, or use
+ * My Plan: a multi-quarter board. Drag courses between quarters and the Might take list, or use
  * each card's "Move to" menu. Nothing is ever rearranged automatically; problems are explained.
  */
 import {
@@ -21,7 +21,7 @@ import { planToCsv } from '../engine/planning/exportCsv'
 import { addPlacement, addSlot, addTerm, clearTerm, defaultTerms, duplicatePlan, fillSlot, movePlacement, moveSlot, nextQuarterToAdd, removePlacement, removeSlot, removeTerm, updateSlot } from '../engine/planning/plan'
 import { SEVERITY_ORDER, termSummaries, validatePlan, type PlanIssue } from '../engine/planning/validate'
 import { emptyProfile, type Placement, type Plan, type PlanSlot } from '../models/profile'
-import { compareTerms, nextTerm, termLabel } from '../models/terms'
+import { academicYear, compareTerms, nextTerm, parseTerm, termLabel } from '../models/terms'
 import { addAttempt } from '../state/profileActions'
 import { useDerived } from '../state/derived'
 import { useApp } from '../state/store'
@@ -106,7 +106,7 @@ export function Planner() {
   }
   const moveTargets = [
     ...plan.terms.map((t) => ({ value: containerOf(t), label: termLabel(t) })),
-    { value: TRAY, label: 'Unscheduled' },
+    { value: TRAY, label: 'Might take' },
   ]
   const itemsIn = (termId: string | null) => plan.placements.filter((p) => p.termId === termId)
   const slotsAt = (termId: string | null) => plan.slots.filter((s) => s.termId === termId)
@@ -144,6 +144,13 @@ export function Planner() {
   const counts = { error: issues.filter((i) => i.severity === 'error').length, warning: issues.filter((i) => i.severity === 'warning').length, info: issues.filter((i) => i.severity === 'info').length }
   const inProgress = profile.attempts.filter((a) => a.status === 'in-progress')
   const unplannedWishlist = profile.wishlist.filter((w) => !plan.placements.some((p) => p.courseId === w.courseId) && !derived.isDoneOrPlanned(w.courseId))
+
+  // One row per academic year, with each season in its own column.
+  const yearOf = (t: string) => academicYear(parseTerm(t)!)
+  const columnOf = (t: string) => ['FA', 'WI', 'SP', 'S1', 'S2', 'S3'].indexOf(t.slice(5)) + 1
+  const boardTerms = [...new Set([...(inProgress.length ? [profile.currentTerm] : []), ...plan.terms])]
+  const years = [...new Set(boardTerms.map(yearOf))].sort((a, b) => a - b)
+  const columns = Math.max(3, ...boardTerms.map(columnOf))
 
   const card = (p: Placement, container: string, overlay = false) => (
     <PlanCard key={p.id} placement={p} course={index.byId.get(p.courseId)} container={container} overlay={overlay}
@@ -213,8 +220,13 @@ export function Planner() {
           <IssueSummary issues={issues} counts={counts} />
           <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDragging(null)}>
             <div className="board" role="region" aria-label="Quarter board">
-              {inProgress.length > 0 && (
-                <section className="quarter is-current is-readonly" aria-label={`${termLabel(profile.currentTerm)}, in progress`}>
+              <div className="board-years">
+              {years.map((year) => (
+              <div key={year} className="year-row" role="group" aria-label={`${year}–${String(year + 1).slice(2)}`}>
+              <div className="year-title">{year}–{String(year + 1).slice(2)}</div>
+              <div className="year-grid" style={{ gridTemplateColumns: `repeat(${columns}, minmax(210px, 1fr))` }}>
+              {inProgress.length > 0 && yearOf(profile.currentTerm) === year && (
+                <section className="quarter is-current is-readonly" style={{ gridColumn: columnOf(profile.currentTerm) }} aria-label={`${termLabel(profile.currentTerm)}, in progress`}>
                   <header className="quarter-header"><div><h2>{termLabel(profile.currentTerm)}</h2><div className="quarter-sub">In progress · from My Courses</div></div></header>
                   <ul className="quarter-list">
                     {inProgress.map((a) => (
@@ -228,17 +240,17 @@ export function Planner() {
                   </ul>
                 </section>
               )}
-              {plan.terms.map((t) => {
+              {plan.terms.filter((t) => yearOf(t) === year).map((t) => {
                 const s = summaries.get(t)
                 const late = profile.graduationTerm ? compareTerms(t, profile.graduationTerm) > 0 : false
                 const items = itemsIn(t)
                 const slots = slotsAt(t)
                 return (
-                  <QuarterColumn key={t} id={containerOf(t)} title={termLabel(t)} itemIds={[...items.map((p) => p.id), ...slots.map((s) => s.id)]} tone={late ? 'late' : undefined}
+                  <QuarterColumn key={t} id={containerOf(t)} title={termLabel(t)} column={columnOf(t)} itemIds={[...items.map((p) => p.id), ...slots.map((s) => s.id)]} tone={late ? 'late' : undefined}
                     subtitle={late ? 'After graduation target' : /-S\d$/.test(t) ? 'Summer session' : undefined}
                     units={{ value: s?.units ?? 0, partial: s?.partial ?? false, preferred }}
                     menu={[
-                      { label: 'Move everything to Unscheduled', onSelect: () => edit(`Clear ${termLabel(t)}`, (d) => clearTerm(d, t)) },
+                      { label: 'Move everything to Might take', onSelect: () => edit(`Clear ${termLabel(t)}`, (d) => clearTerm(d, t)) },
                       { label: 'Remove this quarter', danger: true, onSelect: () => edit(`Remove ${termLabel(t)}`, (d) => removeTerm(d, t)) },
                     ]}
                     footer={<><AddToQuarter label={`Add a course to ${termLabel(t)}`} onAdd={(id) => add(id, t)} />{slotButtons(t)}</>}>
@@ -248,15 +260,19 @@ export function Planner() {
                   </QuarterColumn>
                 )
               })}
+              </div>
+              </div>
+              ))}
               <div className="add-quarter">
                 <Button icon={<CalendarPlus size={15} />} onClick={() => edit('Add quarter', (d) => addTerm(d, nextQuarterToAdd(d, profile.currentTerm)))}>Add {termLabel(nextQuarterToAdd(plan, profile.currentTerm))}</Button>
                 <SummerButton plan={plan} currentTerm={profile.currentTerm} onAdd={(t) => edit('Add summer session', (d) => addTerm(d, t))} />
               </div>
-              <QuarterColumn id={TRAY} title="Unscheduled" tone="tray" subtitle="Courses you intend to take, not yet placed" itemIds={[...itemsIn(null).map((p) => p.id), ...slotsAt(null).map((s) => s.id)]}
-                footer={<><AddToQuarter label="Add an unscheduled course" onAdd={(id) => add(id, null)} />{slotButtons(null)}</>}>
+              </div>
+              <QuarterColumn id={TRAY} title="Might take" tone="tray" subtitle="Courses you're considering. They don't count in your plan until you move them to a quarter." itemIds={[...itemsIn(null).map((p) => p.id), ...slotsAt(null).map((s) => s.id)]}
+                footer={<><AddToQuarter label="Add a course you might take" onAdd={(id) => add(id, null)} />{slotButtons(null)}</>}>
                 {itemsIn(null).map((p) => card(p, TRAY))}
                 {slotsAt(null).map((s) => slotCard(s, TRAY))}
-                {itemsIn(null).length === 0 && slotsAt(null).length === 0 && <li className="quarter-empty">Drop courses here to unschedule them</li>}
+                {itemsIn(null).length === 0 && slotsAt(null).length === 0 && <li className="quarter-empty">Add courses you might take, or drop them here</li>}
                 {unplannedWishlist.length > 0 && (
                   <li className="tray-wishlist">
                     <h3>Wishlist, not in this plan</h3>
@@ -282,7 +298,7 @@ export function Planner() {
       </>}
 
       <SlotDialog open={slotDialog !== null} kind={slotDialog?.kind ?? 'placeholder'} initial={slotDialog?.slot}
-        termLabelText={slotDialog?.termId ? termLabel(slotDialog.termId) : 'Unscheduled'} requirements={requirementOptions}
+        termLabelText={slotDialog?.termId ? termLabel(slotDialog.termId) : 'Might take'} requirements={requirementOptions}
         onClose={() => setSlotDialog(null)}
         onSave={(input) => {
           const d = slotDialog

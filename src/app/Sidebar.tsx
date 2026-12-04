@@ -1,6 +1,6 @@
 import {
   Bookmark, CalendarRange, CheckCircle2, CircleAlert, Compass, Database, GraduationCap, House, Layers, ListChecks, Loader2,
-  PanelLeftClose, PanelLeftOpen, Search, Settings as SettingsIcon, UserRound,
+  PanelLeftClose, PanelLeftOpen, Search, Settings as SettingsIcon, Table2, UserRound,
 } from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
 import { useApp } from '../state/store'
@@ -17,6 +17,7 @@ const MAIN: Item[] = [
   { path: '/minors', label: 'Minors', icon: <Layers size={ICON} /> },
   { path: '/explorer', label: 'Course Explorer', icon: <Search size={ICON} /> },
   { path: '/courses', label: 'My Courses', icon: <GraduationCap size={ICON} /> },
+  { path: '/quarters', label: 'Quarters', icon: <Table2 size={ICON} /> },
   { path: '/wishlist', label: 'Wishlist', icon: <Bookmark size={ICON} /> },
 ]
 const FOOTER: Item[] = [

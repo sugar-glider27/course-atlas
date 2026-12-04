@@ -115,9 +115,10 @@ export function discover(input: DiscoverInput): Recommendation[] {
       else if (s > 0) add('interest', `Matches your ${interest.level === 'strong' ? 'strong ' : ''}interest in ${interest.because}`, s === 2 ? 22 : 12)
       else add('low-interest', `${interest.level === 'avoid' ? 'You chose to avoid' : 'Lower interest:'} ${interest.because}`, s === -2 ? -40 : -15)
     }
+    // "Eligible now" and "Expected after this quarter" are badges on the card, so they affect ranking without a reason line.
+    const badgeWeight = eligibility.state === 'eligible-now' ? 10 : eligibility.state === 'expected' ? 8 : 0
     switch (eligibility.state) {
-      case 'eligible-now': add('eligibility', 'Prerequisites are met now', 10); break
-      case 'expected': add('eligibility', 'Prerequisites expected to be met after this quarter', 8); break
+      case 'eligible-now': case 'expected': break
       case 'per-plan': add('eligibility', 'Prerequisites met by courses in your plan', 4); break
       case 'needs-verification': add('eligibility', 'Eligibility needs verification (permission, exam or unclear prerequisites)', 0); break
       default: add('eligibility', 'Prerequisites not met yet', -10)
@@ -133,7 +134,7 @@ export function discover(input: DiscoverInput): Recommendation[] {
     if (strategic?.unlocks.length) add('unlocks', `Would make ${strategic.unlocks.join(', ')} on your wishlist eligible`, Math.min(24, 8 * strategic.unlocks.length))
     else if (strategic?.closer.length) add('unlocks', `Brings ${strategic.closer.join(', ')} on your wishlist closer`, Math.min(10, 4 * strategic.closer.length))
     const placement = plan?.placements.find((p) => p.courseId === course.id)
-    if (placement) add('planned', placement.termId ? `Already in your plan for ${termLabel(placement.termId)}` : 'Already in your plan (unscheduled)', -5)
+    if (placement) add('planned', placement.termId ? `Already in your plan for ${termLabel(placement.termId)}` : 'On your Might take list', -5)
     if (course.level === 'graduate') add('graduate', 'Graduate course: meeting prerequisites does not mean an undergraduate may enroll', 0)
 
     const lists = new Set<ListName>()
@@ -144,7 +145,7 @@ export function discover(input: DiscoverInput): Recommendation[] {
     const hiddenByAvoid = interest?.level === 'avoid' && !lists.has('required') && !wishlisted
     out.push({
       course, eligibility, offering, lists, requirementHits: hits, mandatory, wishlisted, interest, hiddenByAvoid,
-      reasons: reasons.sort((a, b) => b.weight - a.weight), score: reasons.reduce((s, r) => s + r.weight, 0),
+      reasons: reasons.sort((a, b) => b.weight - a.weight), score: reasons.reduce((s, r) => s + r.weight, badgeWeight),
     })
   }
   return out.sort((a, b) => b.score - a.score || a.course.id.localeCompare(b.course.id))

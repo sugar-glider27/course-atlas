@@ -6,7 +6,7 @@ import { useApp } from '../state/store'
 import { cx } from '../components/common/ui'
 import { navigate, useRoute } from './router'
 import { Sidebar } from './Sidebar'
-import { Onboarding } from '../pages/Onboarding'
+import { Quarters } from '../pages/Quarters'
 import { Home } from '../pages/Home'
 import { Explorer } from '../pages/Explorer'
 import { MyCourses } from '../pages/MyCourses'
@@ -24,6 +24,7 @@ const PAGES: Record<string, () => ReactNode> = {
   '/plan': () => <Planner />,
   '/requirements': () => <Requirements />,
   '/minors': () => <Minors />,
+  '/quarters': () => <Quarters />,
   '/explorer': () => <Explorer />,
   '/courses': () => <MyCourses />,
   '/wishlist': () => <Wishlist />,
@@ -56,7 +57,6 @@ function Shell() {
         <div className="workspace-inner">{page()}</div>
       </main>
       {courseId && <CourseDetailPanel courseId={courseId} />}
-      <Onboarding />
     </div>
   )
 }

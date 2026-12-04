@@ -135,3 +135,9 @@ export const MetadataFile = z.object({
 })
 export type MetadataFile = z.infer<typeof MetadataFile>
 
+
+/** Other undergraduate courses, as [id, title, units, level, repeatable]. Published without prerequisites. */
+export const NamesFile = z.object({
+  schemaVersion: z.literal(1), catalogYear: z.string(),
+  courses: z.array(z.tuple([z.string(), z.string().nullable(), Units.nullable(), z.enum(['lower', 'upper']), z.boolean()])),
+})

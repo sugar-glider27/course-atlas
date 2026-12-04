@@ -33,14 +33,14 @@ export function outstandingHits(views: { view: ProgramView; hypothetical: boolea
       if (res.state === 'complete' || res.state === 'manual' || res.state === 'exception' || res.state === 'not-applicable') return
       if (req.rule.type === 'aggregate' && req.rule.from.any) return // total units: every course counts
       const used = new Set([...res.allocated, ...res.counted].map((c) => c.courseId))
-      const match = requirementMatcher(req, byId)
-      const rule = req.rule
+      const match = requirementMatcher(rv.open, byId)
+      const rule = rv.open.rule
       const distinct = (ids: string[]) => new Set(ids.map((id) => byId.get(id)?.remoteVariantOf ?? id)).size
       for (const c of courses) {
         if (used.has(c.id) || !match(c.id)) continue
         let mandatory = false
         if (rule.type === 'choose' && rule.from.courses && !rule.from.ranges && !rule.from.geSection) mandatory = distinct(rule.from.courses) <= rule.count
-        if (rule.type === 'sequences' && rule.options.length === 1) mandatory = rule.options[0].parts.some((p) => 'all' in p && p.all.includes(c.id))
+        if (rule.type === 'sequences' && rule.options.length <= rule.choose) mandatory = rule.options.some((o) => o.parts.some((p) => 'all' in p && p.all.includes(c.id)))
         const list = hits.get(c.id) ?? []
         list.push({
           programId: view.program.id, programName: view.program.name, catalogYear: view.program.catalogYear, requirementId: req.id,

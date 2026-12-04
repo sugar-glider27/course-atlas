@@ -4,7 +4,7 @@
  * repository prefix alike.
  */
 import type { z } from 'zod'
-import { CatalogFile, GeFile, MetadataFile, OfferingsFile } from '../models/catalog'
+import { CatalogFile, GeFile, MetadataFile, NamesFile, OfferingsFile } from '../models/catalog'
 import { ProgramsFileV2 } from '../models/programs'
 
 export function dataUrl(name: string, base: string = window.location.href): string {
@@ -20,13 +20,14 @@ async function fetchJson<S extends z.ZodTypeAny>(name: string, schema: S): Promi
 }
 
 export async function loadPublicData() {
-  const [catalog, offerings, ge, metadata, programs] = await Promise.all([
+  const [catalog, offerings, ge, metadata, programs, names] = await Promise.all([
     fetchJson('catalog.json', CatalogFile),
     fetchJson('offerings.json', OfferingsFile),
     fetchJson('ge.json', GeFile),
     fetchJson('metadata.json', MetadataFile),
     fetchJson('programs.json', ProgramsFileV2),
+    fetchJson('names.json', NamesFile),
   ])
-  return { catalog, offerings, ge, metadata, programs }
+  return { catalog, offerings, ge, metadata, programs, names }
 }
 export type PublicData = Awaited<ReturnType<typeof loadPublicData>>

@@ -4,7 +4,8 @@
  * silently ignored.
  */
 import { create } from 'zustand'
-import { emptyProfile, type Profile } from '../models/profile'
+import type { Profile } from '../models/profile'
+import { newProfile } from './newProfile'
 import { ProfileStorage, type Backup, type LoadIssue, type ProfileKind } from '../storage/profileStorage'
 import { createDemoProfile } from './demoProfile'
 
@@ -63,7 +64,7 @@ function safeLocalStorage(): Storage {
 
 function initial(): Pick<AppState, 'kind' | 'profile' | 'fresh' | 'issue' | 'save'> {
   const kind = storage.activeKind()
-  const loaded = storage.load(kind, kind === 'demo' ? createDemoProfile : () => emptyProfile('personal'))
+  const loaded = storage.load(kind, kind === 'demo' ? createDemoProfile : newProfile)
   return {
     kind, profile: loaded.profile, fresh: loaded.fresh, issue: loaded.issue ?? null,
     save: loaded.issue?.blockSave ? { status: 'blocked', message: loaded.issue.message } : { status: 'saved', at: loaded.fresh ? null : loaded.profile.updatedAt },
@@ -135,7 +136,7 @@ export const useApp = create<AppState>((set, get) => {
       if (kind === get().kind) return
       get().flush()
       storage.setActiveKind(kind)
-      const loaded = storage.load(kind, kind === 'demo' ? createDemoProfile : () => emptyProfile('personal'))
+      const loaded = storage.load(kind, kind === 'demo' ? createDemoProfile : newProfile)
       set({ kind, profile: loaded.profile, fresh: loaded.fresh, issue: loaded.issue ?? null, planHistory: { past: [], future: [] },
         save: loaded.issue?.blockSave ? { status: 'blocked', message: loaded.issue.message } : { status: 'saved', at: loaded.profile.updatedAt } })
       if (loaded.fresh && !loaded.issue?.blockSave) schedule()

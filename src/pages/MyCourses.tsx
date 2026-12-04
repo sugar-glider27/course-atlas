@@ -9,9 +9,11 @@ import { unitsLabel } from '../data/indexes'
 import { attemptUnits, computeUnitTotals } from '../engine/units'
 import type { Attempt } from '../models/profile'
 import { compareTerms, termLabel, termRange } from '../models/terms'
-import { addAttempt, removeAttempt, updateAttempt, type AttemptInput } from '../state/profileActions'
+import { addAttempt, countAsCourse, removeAttempt, updateAttempt, type AttemptInput } from '../state/profileActions'
 import { useApp } from '../state/store'
 import { parseCourseList, parseHistoryCsv, type CsvRowResult } from '../storage/historyCsv'
+import { UnmatchedCredit } from '../components/courses/UnmatchedCredit'
+import { normalizeCourseId } from '../models/courseId'
 import { ExceptionsSection } from '../components/courses/ExceptionsSection'
 
 export function MyCourses() {
@@ -41,6 +43,7 @@ export function MyCourses() {
           <Button icon={<Plus size={16} />} onClick={() => setDialog('custom')}>Custom or exam credit</Button>
         </>} />
 
+      <UnmatchedCredit />
       <QuickAdd onPick={(id) => setDialog({ add: id })} />
 
       <section className="stat-row" aria-label="Unit totals">
@@ -133,7 +136,7 @@ function Stat({ label, value, partial, hint }: { label: string; value: number; p
 function QuickAdd({ onPick }: { onPick: (courseId: string) => void }) {
   const { index } = useData()
   const [q, setQ] = useState('')
-  const results = q.trim().length >= 2 ? index.search(q).slice(0, 8) : []
+  const results = q.trim().length >= 2 ? index.searchAll(q).slice(0, 8) : []
   return (
     <div className="quick-add">
       <input className="input" type="search" placeholder="Add a course: type a code or title, e.g. MATH 180A" value={q}
@@ -169,7 +172,12 @@ function BulkDialog({ open, onClose, suggestedTerms }: { open: boolean; onClose:
       footer={<>
         <Button variant="ghost" onClick={close}>Cancel</Button>
         <Button variant="primary" disabled={found.length === 0} onClick={() => {
-          update((p) => { for (const id of found) addAttempt(p, { courseId: id, termId: (term || null) as Attempt['termId'], status, credit: 'ucsd' }) })
+          update((p) => { for (const id of found) {
+            // A course already recorded without a quarter gets this one instead of being added twice.
+            const existing = term ? p.attempts.find((a) => a.courseId === id && !a.termId && a.status === status) : undefined
+            if (existing) existing.termId = term as Attempt['termId']
+            else addAttempt(p, { courseId: id, termId: (term || null) as Attempt['termId'], status, credit: 'ucsd' })
+          } })
           close()
         }}>Add {found.length} {found.length === 1 ? 'course' : 'courses'}</Button>
       </>}>
@@ -239,23 +247,37 @@ function CsvDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 function CustomDialog({ open, onClose, suggestedTerms }: { open: boolean; onClose: () => void; suggestedTerms: string[] }) {
+  const { index } = useData()
   const update = useApp((s) => s.update)
   const [code, setCode] = useState('')
   const [title, setTitle] = useState('')
   const [units, setUnits] = useState('4')
-  const close = () => { setCode(''); setTitle(''); setUnits('4'); onClose() }
-  const ok = code.trim() !== '' && Number(units) >= 0 && Number(units) <= 40
+  const [countsAs, setCountsAs] = useState<string | null>(null)
+  // Suggest the UCSD course when the code matches one; the student can clear or change it.
+  const typed = countsAs ?? normalizeCourseId(code) ?? ''
+  const match = normalizeCourseId(typed)
+  const courseId = match && index.byId.has(match) ? match : null
+  const close = () => { setCountsAs(null); setCode(''); setTitle(''); setUnits('4'); onClose() }
+  const ok = code.trim() !== '' && (courseId !== null || countsAs === null || countsAs.trim() === '') && Number(units) >= 0 && Number(units) <= 40
   return (
     <Modal open={open} onClose={close} title="Add custom, transfer or exam credit">
-      <p className="hint">Use this for AP or IB credit, transfer courses, or a UCSD course missing from the dataset. Custom entries count toward units but are not matched to requirements automatically.</p>
+      <p className="hint">Use this for AP or IB credit, transfer courses, or a UCSD course missing from the dataset. To count toward requirements, it needs the UC San Diego course it gives credit for.</p>
       <div className="form-grid">
         <Field label="Name or code"><input className="input" value={code} onChange={(e) => setCode(e.target.value)} maxLength={40} placeholder="AP Calculus BC" /></Field>
         <Field label="Description"><input className="input" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} placeholder="Score 5" /></Field>
         <Field label="Units"><input className="input" inputMode="decimal" value={units} onChange={(e) => setUnits(e.target.value)} /></Field>
+        <Field label="Counts as (UCSD course)" hint={courseId ? `Counts toward requirements as ${courseId}.` : typed.trim() && countsAs !== null ? 'Not a UC San Diego course code in the dataset.' : 'Leave blank if it only counts toward units.'}>
+          <input className="input" value={courseId && countsAs === null ? courseId : countsAs ?? ''} onChange={(e) => setCountsAs(e.target.value)} placeholder="MATH 20A" /></Field>
       </div>
       {ok && (
         <AttemptForm suggestedTerms={suggestedTerms} submitLabel="Add credit" initial={{ courseId: null, termId: null, status: 'completed', credit: 'exam' }}
-          onCancel={close} onSubmit={(v) => { update((p) => void addAttempt(p, { ...v, custom: { code: code.trim(), title: title.trim(), units: Number(units) } })); close() }} />
+          onCancel={close} onSubmit={(v) => {
+            update((p) => {
+              const id = addAttempt(p, { ...v, custom: { code: code.trim(), title: title.trim(), units: Number(units) } })
+              if (courseId) countAsCourse(p, id, courseId)
+            })
+            close()
+          }} />
       )}
     </Modal>
   )

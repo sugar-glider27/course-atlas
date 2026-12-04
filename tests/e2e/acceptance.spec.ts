@@ -21,31 +21,37 @@ test('a student can set up, discover, plan, back up and restore', async ({ page,
   page.on('pageerror', (e) => problems.push(e.message))
   page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()) })
 
-  await test.step('1–4: set up college, majors, graduation target and courses', async () => {
+  await test.step('1–4: open without setup, set the graduation target, and add courses', async () => {
     await page.goto('/app/')
-    const setup = page.getByRole('dialog')
-    const next = () => setup.getByRole('button', { name: 'Next' }).click()
-    await setup.getByRole('button', { name: 'Get started' }).click()
-    await setup.getByLabel('College').selectOption('seventh')
-    await setup.getByLabel('Admission').selectOption('first-year')
-    await next()
-    for (const major of ['Applied Mathematics', 'Data Science']) {
-      await setup.getByRole('checkbox', { name: major }).check()
-      await setup.getByLabel(`Catalog year for ${major}`).selectOption('2024-25')
+    await expect(page.getByRole('button', { name: 'Explore the demo profile' })).toBeVisible()
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await nav(page, 'Profile & Settings')
+    await page.getByLabel('Entered UC San Diego').selectOption('2024-FA')
+    await page.getByLabel('Current quarter').selectOption('2026-FA')
+    await page.getByLabel('Expected graduation').selectOption('2028-SP')
+    await nav(page, 'My Courses')
+    for (const [list, status] of [[COMPLETED, 'completed'], [CURRENT, 'in-progress']] as const) {
+      await page.getByRole('button', { name: 'Paste a list' }).click()
+      const dialog = page.getByRole('dialog')
+      await dialog.getByLabel('Course codes').fill(list)
+      await dialog.getByLabel('Status for all').selectOption(status)
+      if (status === 'in-progress') await dialog.getByLabel('Quarter for all').selectOption('2026-FA')
+      await dialog.getByRole('button', { name: /^Add \d+ courses/ }).click()
     }
-    await next()
-    await setup.getByLabel('Entered UC San Diego').selectOption('2024-FA')
-    await setup.getByLabel('Current quarter').selectOption('2026-FA')
-    await setup.getByLabel('Expected graduation').selectOption('2028-SP')
-    await next()
-    await setup.getByLabel('Completed courses').fill(COMPLETED)
-    await setup.getByLabel('In progress').fill(CURRENT)
-    await next()
-    await setup.getByRole('button', { name: 'Finish' }).click()
-    await expect(setup).toBeHidden()
+    await page.getByRole('button', { name: 'Explore the demo profile' }).waitFor({ state: 'hidden' })
+  })
+
+  await test.step('the quarter table shows courses, and several can be given a quarter at once', async () => {
+    await nav(page, 'Quarters')
+    await page.getByRole('button', { name: 'MATH 18', exact: true }).click()
+    await page.getByRole('button', { name: 'DSC 10', exact: true }).click()
+    await page.getByLabel('Quarter', { exact: true }).selectOption('2024-FA')
+    await page.getByRole('button', { name: 'Set quarter for 2 courses' }).click()
+    await expect(page.getByRole('row', { name: /MATH 18 / })).toContainText('DSC 10')
   })
 
   await test.step('5–6: Home and Requirements show progress', async () => {
+    await nav(page, 'Home')
     await expect(page.getByText('requirements completed').first()).toBeVisible()
     await nav(page, 'Requirements')
     await expect(page.getByRole('region', { name: 'Data Science' })).toContainText('DSC 10')
@@ -114,6 +120,27 @@ test('a student can set up, discover, plan, back up and restore', async ({ page,
     await expect(details(page, 'MATH 181A')).toContainText('Eligible now')
   })
 
+  await test.step('transfer credit recorded by name can be counted as the UCSD course', async () => {
+    await nav(page, 'My Courses')
+    await page.getByRole('button', { name: 'Custom or exam credit' }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabel('Name or code').fill('MATH 20E')
+    await expect(dialog.getByLabel('Counts as (UCSD course)')).toHaveValue('MATH 20E')
+    await dialog.getByLabel('Credit type').selectOption('transfer')
+    await dialog.getByRole('button', { name: 'Add credit' }).click()
+    await nav(page, 'Requirements')
+    await expect(page.getByRole('region', { name: 'Applied Mathematics' }).getByRole('button', { name: /MATH 20E/ }).first()).toBeVisible()
+  })
+
+  await test.step('choosing sequences hides the others', async () => {
+    const row = page.getByRole('region', { name: 'Applied Mathematics' }).getByRole('listitem').filter({ hasText: 'Two of the following sequences' })
+    await row.getByText(/^Choose which 2/).click()
+    await row.getByRole('checkbox', { name: 'Probability' }).check()
+    await row.getByRole('checkbox', { name: 'Statistics: MATH 181A-B' }).check()
+    await expect(row.locator('.req-remaining')).not.toContainText('Combinatorics')
+    await expect(row.getByText(/^Your choice: Probability; Statistics/)).toBeVisible()
+  })
+
   await test.step('26–28: back up, reload, and restore in a fresh browser', async () => {
     await nav(page, 'Profile & Settings')
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()])
@@ -124,7 +151,6 @@ test('a student can set up, discover, plan, back up and restore', async ({ page,
 
     const fresh = await (await browser.newContext()).newPage()
     await fresh.goto('/app/#/settings')
-    await fresh.getByRole('button', { name: 'Skip setup' }).click()
     await fresh.locator('input[type=file]').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer })
     await fresh.getByRole('button', { name: /^Replace the/ }).click()
     await nav(fresh, 'My Plan')

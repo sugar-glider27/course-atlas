@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyProfile, Profile } from '../../src/models/profile'
+import { emptyProfile, Profile, PROFILE_SCHEMA_VERSION } from '../../src/models/profile'
 import { ProfileStorage } from '../../src/storage/profileStorage'
 import { MemoryStorage } from '../memoryStorage'
 
@@ -27,11 +27,11 @@ describe('profile storage', () => {
     mem.setItem('courseatlas:v1:backups', JSON.stringify([{ savedAt: '2026-11-01T00:00:00.000Z', reason: 'test', profile: v1 }]))
     const loaded = s.load('personal')
     expect(loaded.issue).toBeUndefined()
-    expect(loaded.profile.schemaVersion).toBe(2)
+    expect(loaded.profile.schemaVersion).toBe(PROFILE_SCHEMA_VERSION)
     expect(loaded.profile.plans[0].slots).toEqual([])
     expect(loaded.profile.notes['MATH 18']).toBe('kept')
     expect(s.backups()).toHaveLength(1)
-    expect(s.backups()[0].profile.schemaVersion).toBe(2)
+    expect(s.backups()[0].profile.schemaVersion).toBe(PROFILE_SCHEMA_VERSION)
   })
 
   it('keeps personal and demo profiles separate', () => {

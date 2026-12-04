@@ -49,6 +49,9 @@
   --danger: #b4372f;   --danger-soft: #f8e3e1;
   --muted-soft: #ecebe6;
 
+  /* Quarter table headers. */
+  --season-fall: #f8e4d2; --season-winter: #d9e5f7; --season-spring: #ecdbe7; --season-summer: #f9f0cc;
+
   /* Department accents (user-adjustable later). */
   --dept-math: #3561b0;
   --dept-dsc: #1d7f74;
@@ -81,6 +84,7 @@
   --warn: #e0ad55;   --warn-soft: #3a2f1b;
   --danger: #ee8a82; --danger-soft: #3d2220;
   --muted-soft: #2a2c30;
+  --season-fall: #49331f; --season-winter: #22344f; --season-spring: #432c3d; --season-summer: #433c1d;
   --dept-math: #7ea2e6;
   --dept-dsc: #5cc2b4;
   --dept-cse: #b092e3;

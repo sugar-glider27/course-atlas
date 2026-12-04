@@ -14,7 +14,7 @@ export function DataProvider({ children, fallback }: { children: ReactNode; fall
     let cancelled = false
     loadPublicData()
       .then((data) => {
-        if (!cancelled) setState({ status: 'ready', value: { ...data, index: buildIndex(data.catalog.courses, data.offerings.offerings) } })
+        if (!cancelled) setState({ status: 'ready', value: { ...data, index: buildIndex(data.catalog.courses, data.offerings.offerings, data.names.courses) } })
       })
       .catch((error: unknown) => {
         if (!cancelled) setState({ status: 'error', message: error instanceof Error ? error.message : String(error) })

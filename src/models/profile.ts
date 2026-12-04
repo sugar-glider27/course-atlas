@@ -11,8 +11,8 @@
  */
 import { z } from 'zod'
 
-/** Version 2 added `plans[].slots`. See migrate(). */
-export const PROFILE_SCHEMA_VERSION = 2
+/** Version 2 added `plans[].slots`; version 3 added `chosenOptions`. See migrate(). */
+export const PROFILE_SCHEMA_VERSION = 3
 
 const termId = z.string().regex(/^\d{4}-(FA|WI|SP|S1|S2|S3)$/, 'Use a term like 2026-FA')
 const courseId = z.string().regex(/^[A-Z]{2,7} \d{1,3}[A-Z]{0,3}$/)
@@ -141,6 +141,8 @@ export const Profile = z.object({
     sidebarCollapsed: z.boolean(),
     lastBackupAt: z.string().nullable(),
   }),
+  /** Sequences the student picked where a requirement offers several. They narrow suggestions, never credit. */
+  chosenOptions: z.array(z.object({ programId: z.string(), requirementId: z.string(), options: z.array(z.string()) })),
   onboarding: z.object({ completedAt: z.string().nullable(), dismissed: z.boolean() }),
 })
 export type Profile = z.infer<typeof Profile>
@@ -175,6 +177,7 @@ export function emptyProfile(kind: 'personal' | 'demo' = 'personal', now = new D
     plans: [{ id: planId, name: 'Main plan', createdAt: stamp, terms: [], placements: [], slots: [], hypotheticalPrograms: [], pinnedAllocations: [] }],
     activePlanId: planId,
     settings: { theme: 'system', sidebarCollapsed: false, lastBackupAt: null },
+    chosenOptions: [],
     onboarding: { completedAt: null, dismissed: false },
   }
 }
@@ -196,5 +199,7 @@ export function migrate(raw: unknown): { profile: unknown; migratedFrom?: number
       plans: Array.isArray(plans) ? plans.map((p) => (p && typeof p === 'object' && !('slots' in p) ? { ...p, slots: [] } : p)) : plans,
     }
   }
+  // 2 → 3: no sequences chosen yet.
+  if (profile.schemaVersion === 2) profile = { ...profile, schemaVersion: 3, chosenOptions: [] }
   return version === PROFILE_SCHEMA_VERSION ? { profile } : { profile, migratedFrom: typeof version === 'number' ? version : undefined }
 }

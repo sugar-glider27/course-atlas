@@ -81,7 +81,7 @@ Academic correctness is the top priority. A smaller correct feature beats a larg
 - Derived state (eligibility, requirement progress, allocations, warnings) is computed from the public
   data and the profile. It is never persisted as an editable copy.
 - Personal data lives in `localStorage` under `courseatlas:v1:*` keys (the prefix names the storage layout; the
-  profile document carries its own `schemaVersion`, now 2). It is a Zod-validated, versioned document with explicit
+  profile document carries its own `schemaVersion`, now 3). It is a Zod-validated, versioned document with explicit
   migrations in `migrate()` (`src/models/profile.ts`); stored backups are migrated too. Malformed or newer data is never silently discarded:
   keep the raw copy and tell the user.
 - Treat imported files as untrusted. Validate them with Zod, preview them before applying, back up
@@ -136,7 +136,7 @@ app/index.html             the application page (theme resolved before first pai
 src/
   app/                     shell, sidebar, hash router
   pages/                   Home, Discover, Planner (My Plan), Requirements, Minors, Explorer, MyCourses,
-                           Wishlist, Settings, DataCoverage (About the data), Onboarding
+                           Quarters, Wishlist, Settings, DataCoverage (About the data)
   components/              common UI primitives, course cards and panels, planner, requirements
   engine/                  pure logic, no React:
     prerequisites/         context, evaluate (eligibility), unlocks

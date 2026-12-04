@@ -1,5 +1,6 @@
 /** Indexes over the public dataset, built once at load time. Pure functions, no React. */
-import type { Course, Offering, Prereq } from '../models/catalog'
+import type { z } from 'zod'
+import type { Course, NamesFile, Offering, Prereq } from '../models/catalog'
 import { compareCourseIds, normalizeCourseId } from '../models/courseId'
 import { compareTerms } from '../models/terms'
 
@@ -12,6 +13,21 @@ export interface CatalogIndex {
   departments: string[]
   terms: string[]
   search: (query: string) => Course[]
+  /** Like search, plus courses that are only known by name. For recording and planning courses. */
+  searchAll: (query: string) => Course[]
+}
+
+type Names = z.infer<typeof NamesFile>['courses']
+
+/** A course known only by name: it can be recorded and planned, and its prerequisites are unknown. */
+function nameOnly([id, title, units, level, repeatable]: Names[number]): Course {
+  return {
+    id, department: id.split(' ')[0], number: id.split(' ')[1], title, units, level, catalogStatus: 'listed',
+    prerequisites: { type: 'unknown', rawText: 'CourseAtlas has no prerequisite data for this course. Check the catalog.' },
+    prerequisiteVerification: 'unknown', prerequisiteNotes: [], prerequisiteText: null, crossListedIds: [], sequenceIds: [],
+    restrictionText: [], creditExclusionText: [], repeatableText: repeatable ? ['May be repeated for credit; see the catalog.'] : [],
+    tags: [], topics: [], tier: 'referenced', sources: [],
+  }
 }
 
 export function prereqCourseIds(expr: Prereq, out = new Set<string>()): Set<string> {
@@ -22,9 +38,10 @@ export function prereqCourseIds(expr: Prereq, out = new Set<string>()): Set<stri
 
 interface Entry { course: Course; code: string; compact: string; title: string; words: string[]; text: string }
 
-export function buildIndex(courses: Course[], offerings: Offering[]): CatalogIndex {
+export function buildIndex(courses: Course[], offerings: Offering[], names: Names = []): CatalogIndex {
   const sorted = [...courses].sort((a, b) => compareCourseIds(a.id, b.id))
-  const byId = new Map(sorted.map((c) => [c.id, c]))
+  const others = names.map(nameOnly)
+  const byId = new Map([...others, ...sorted].map((c) => [c.id, c]))
   const offeringsByCourse = new Map<string, Offering[]>()
   for (const o of offerings) {
     const list = offeringsByCourse.get(o.courseId) ?? []
@@ -76,11 +93,19 @@ export function buildIndex(courses: Course[], offerings: Offering[]): CatalogInd
     return scored.sort((a, b) => b.score - a.score || rank.get(a.course.id)! - rank.get(b.course.id)!).map((s) => s.course)
   }
 
+  const searchAll = (query: string): Course[] => {
+    const q = query.trim().toLowerCase()
+    if (!q) return search(query)
+    const compact = q.replace(/\s+/g, '')
+    const extra = others.filter((c) => c.id.replace(' ', '').toLowerCase().startsWith(compact) || (q.length > 3 && (c.title ?? '').toLowerCase().includes(q)))
+    return [...search(query), ...extra].sort((a, b) => Number(b.id.toLowerCase() === q) - Number(a.id.toLowerCase() === q))
+  }
+
   return {
     courses: sorted, byId, offeringsByCourse, mentionedBy,
     departments: [...new Set(sorted.map((c) => c.department))].sort(),
     terms: [...new Set(offerings.map((o) => o.termId))].sort(compareTerms),
-    search,
+    search, searchAll,
   }
 }
 

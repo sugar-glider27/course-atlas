@@ -17,7 +17,7 @@ export function isRepeatable(course: Course | undefined): boolean {
 export function addPlacement(plan: Plan, courseId: string, termId: string | null, course: Course | undefined, index?: number): AddResult {
   const existing = plan.placements.find((p) => p.courseId === courseId)
   if (existing && !isRepeatable(course)) {
-    return { ok: false, reason: `${courseId} is already in this plan${existing.termId ? ` (${existing.termId})` : ' (unscheduled)'}. Move it instead, or check the catalog if it can be repeated.` }
+    return { ok: false, reason: `${courseId} is already in this plan${existing.termId ? ` (${existing.termId})` : ' (Might take)'}. Move it instead, or check the catalog if it can be repeated.` }
   }
   if (termId && !plan.terms.includes(termId as Plan['terms'][number])) addTerm(plan, termId)
   const placement: Placement = { id: newId('plc'), courseId, termId: termId as Placement['termId'] }

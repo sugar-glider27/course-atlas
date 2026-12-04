@@ -63,6 +63,12 @@ milestone's details are under §6 "M… status".
    programs (`assignShared` in `overlap.ts`) when that leaves every program just as complete. Requirement rows are
    unchanged. "Conflict" is reported only when provable; otherwise the check says "Needs review".
 
+**Owner requests (2026-12-03), done:** no setup dialog (new profiles start with Applied Math + Data Science 2024-25 and
+Seventh College, `src/state/newProfile.ts`; no history is preset); the Quarters table; My Plan with one academic year per
+row and a Might take list; choosing sequences hides the others from suggestions (`chosenOptions`, profile schema 3, credit is
+never withheld); custom credit can be counted as a UCSD course; every undergraduate course can be recorded (`names.json`);
+no "Prerequisites are met now" reason and no college entry in Program overlap.
+
 **Owner answers (2026-11-30), now encoded and pinned by tests in `tests/data/rules-2024-25.test.ts`:**
 - The audit uses the **2024-25** catalog for both majors (the app's default).
 - MATH 31BH = MATH 20C and MATH 31CH = MATH 20E (also stated in the Mathematics catalog). AM's lower division
