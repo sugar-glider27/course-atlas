@@ -376,12 +376,25 @@ def level(number: str) -> str:
     return "lower" if n < 100 else "upper" if n < 200 else "graduate" if n < 300 else "other"
 
 
+def keep_build_date(files: dict, published: dict) -> None:
+    """Keep the published build date when nothing else changed, so a rebuild on a later day is identical."""
+    old = published.get("metadata.json")
+    if not old or "builtAt" not in old:
+        return
+    candidate = {**files, "metadata.json": {**files["metadata.json"], "builtAt": old["builtAt"]}}
+    if candidate == published:
+        files["metadata.json"]["builtAt"] = old["builtAt"]
+
+
 def main():
     files, report, errors = build()
     if errors:
         print(f"Validation failed with {len(errors)} errors; public/data/v1 was not changed.")
         print("\n".join(errors[:50]))
         sys.exit(1)
+    # Compare as JSON, because that is what gets written (tuples become lists, for example).
+    files = json.loads(json.dumps(files))
+    keep_build_date(files, {p.name: json.loads(p.read_text()) for p in OUT.glob("*.json")})
     tmp = OUT.with_name(OUT.name + ".tmp")
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
