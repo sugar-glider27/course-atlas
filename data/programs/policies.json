@@ -47,19 +47,5 @@
     ],
     "notes": "The Registrar's overlap page shows one budget across both majors; the project owner confirmed on 2026-11-30 that only two courses may overlap in total."
   },
-  "incompatible": [
-    {
-      "programs": [
-        "data-science",
-        "computer-science-minor"
-      ],
-      "catalogYears": [
-        "2026-27"
-      ],
-      "text": "Students majoring or minoring in computer science engineering programs (including CSE MN-001) may not double major or minor in data science.",
-      "sourceIds": [
-        "dsc-2026"
-      ]
-    }
-  ]
+  "incompatible": []
 }

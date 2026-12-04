@@ -103,7 +103,6 @@ def validate(dataset):
 
     # Regression checks against the reviewed 2026–27 sources. Re-review with any edition change.
     if dataset["catalogYear"] == "2026-27":
-        require({"data-science", "computer-science-minor"} in seen_pairs, "Missing DSC/CS minor restriction")
         require(policy["doubleMajorUniqueUpperUnits"] == 40 and policy["majorMinorMaxSharedUpperUnits"] == 8
                 and policy["majorMinorMaxSharedUpperCourses"] == 2, "Review upper-division overlap thresholds")
         require(policy["majorMinorLimitScope"] == "per-minor-across-all-majors" and policy["tripleUse"] == "requires-review",

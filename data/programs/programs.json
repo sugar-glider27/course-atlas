@@ -24,13 +24,6 @@
       "retrievedAt": "2026-11-29",
       "catalogYear": "2026-27"
     },
-    "cse": {
-      "title": "Computer Science minor, Catalog of Record",
-      "url": "https://catalog.ucsd.edu/archive/2026-27/curric/CSE-ug.html",
-      "sourceType": "catalog",
-      "retrievedAt": "2026-11-29",
-      "catalogYear": "2026-27"
-    },
     "seventh": {
       "title": "Seventh College, Catalog of Record",
       "url": "https://catalog.ucsd.edu/archive/2026-27/undergraduate/colleges/seventh-college/index.html",
@@ -900,139 +893,6 @@
       ]
     },
     {
-      "id": "computer-science-minor",
-      "name": "Computer Science",
-      "type": "minor",
-      "catalogYear": "2026-27",
-      "coverage": "partial",
-      "sourceIds": [
-        "cse"
-      ],
-      "summary": "Eight courses totaling 32 units. UCSD prohibits pairing this minor with Data Science or a Jacobs School major.",
-      "requirements": [
-        {
-          "id": "computer-science-minor-programming",
-          "label": "Introductory programming",
-          "group": "Core courses",
-          "courseIds": [
-            "CSE 8B",
-            "CSE 11"
-          ],
-          "sourceIds": [
-            "cse"
-          ],
-          "letterGradeOnly": true,
-          "count": 1
-        },
-        {
-          "id": "computer-science-minor-structures",
-          "label": "Data structures",
-          "group": "Core courses",
-          "courseIds": [
-            "CSE 12"
-          ],
-          "sourceIds": [
-            "cse"
-          ],
-          "letterGradeOnly": true,
-          "count": 1
-        },
-        {
-          "id": "computer-science-minor-discrete",
-          "label": "Discrete mathematics",
-          "group": "Core courses",
-          "courseIds": [
-            "CSE 20",
-            "MATH 15A",
-            "MATH 31CH",
-            "MATH 109"
-          ],
-          "sourceIds": [
-            "cse"
-          ],
-          "letterGradeOnly": true,
-          "count": 1
-        },
-        {
-          "id": "computer-science-minor-algorithms",
-          "label": "Mathematics for algorithms",
-          "group": "Core courses",
-          "courseIds": [
-            "CSE 21",
-            "MATH 154",
-            "MATH 184"
-          ],
-          "sourceIds": [
-            "cse"
-          ],
-          "letterGradeOnly": true,
-          "count": 1
-        },
-        {
-          "id": "computer-science-minor-advanced",
-          "label": "Advanced data structures",
-          "group": "Core courses",
-          "courseIds": [
-            "CSE 100"
-          ],
-          "sourceIds": [
-            "cse"
-          ],
-          "letterGradeOnly": true,
-          "count": 1
-        },
-        {
-          "id": "computer-science-minor-electives",
-          "label": "Three additional CSE electives",
-          "group": "Upper division",
-          "courseIds": [
-            "CSE 101",
-            "CSE 105",
-            "CSE 110",
-            "CSE 112",
-            "CSE 120",
-            "CSE 121",
-            "CSE 124",
-            "CSE 125",
-            "CSE 127",
-            "CSE 130",
-            "CSE 131",
-            "CSE 132A",
-            "CSE 132B",
-            "CSE 140",
-            "CSE 141",
-            "CSE 150A",
-            "CSE 151A",
-            "CSE 151B",
-            "CSE 152A",
-            "CSE 152B",
-            "CSE 156",
-            "CSE 158",
-            "CSE 160",
-            "CSE 166",
-            "CSE 167",
-            "CSE 170"
-          ],
-          "sourceIds": [
-            "cse"
-          ],
-          "count": 3,
-          "letterGradeOnly": true,
-          "notes": "Review eligible upper-division CSE electives beyond this list. The three elective courses must total 12 units."
-        },
-        {
-          "id": "computer-science-minor-gpa",
-          "label": "Grade and unit review",
-          "group": "Department review",
-          "courseIds": [],
-          "sourceIds": [
-            "cse"
-          ],
-          "manual": "Verify 32 total minor units, including 16 upper-division units, and a 2.0 upper-division minor GPA. All eight courses require letter grades."
-        }
-      ]
-    },
-    {
       "id": "seventh",
       "name": "Seventh College",
       "type": "college",
@@ -1451,17 +1311,11 @@
     "tripleUse": "requires-review",
     "lowerDivisionMajorOverlapAllowed": true,
     "doubleMinorMaxSharedUpperUnits": 0,
-    "incompatiblePairs": [
-      [
-        "data-science",
-        "computer-science-minor"
-      ]
-    ],
+    "incompatiblePairs": [],
     "sourceIds": [
       "senate-600",
       "registrar-overlap",
       "minor-overlap",
-      "cse",
       "hdsi",
       "seventh"
     ],
