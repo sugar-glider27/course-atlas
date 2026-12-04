@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { evaluateProgram, evaluateProgramView } from '../../src/engine/requirements/evaluate'
+import { outstandingHits } from '../../src/engine/requirements/hits'
 import { analyzeOverlap } from '../../src/engine/requirements/overlap'
 import { CatalogFile } from '../../src/models/catalog'
 import { emptyProfile, type Attempt } from '../../src/models/profile'
@@ -47,6 +48,37 @@ describe('2024-25 Applied Mathematics (owner-confirmed readings)', () => {
     const r = evaluate('applied-math', [['MATH 18'], ['MATH 20A'], ['MATH 20B'], ['MATH 31BH'], ['MATH 31CH']])
     expect(r['lower-calculus'].state).toBe('partial')
     expect(r['lower-calculus'].remaining).toMatch(/MATH 20D/)
+  })
+})
+
+describe('suggestions for the 2024-25 majors', () => {
+  const hits = (history: [string, Attempt['status']][]) => {
+    const p = emptyProfile('personal', new Date('2026-12-03T12:00:00'))
+    p.currentTerm = '2026-FA'
+    p.attempts = history.map(([courseId, status], i) => ({ id: `a${i}`, courseId, termId: status === 'in-progress' ? '2026-FA' : '2026-SP', status, credit: 'ucsd', ...(status === 'completed' ? { grade: 'A' as const } : {}) }))
+    const views = ['applied-math', 'data-science'].map((id) => ({ view: evaluateProgramView(program(id), p, p.plans[0], byId), hypothetical: false }))
+    return outstandingHits(views, [...byId.values()], byId, 'completed')
+  }
+
+  it('stops requiring other sequences while MATH 180C finishes Probability and Statistics', () => {
+    const h = hits([...['MATH 180A', 'MATH 180B', 'MATH 181A', 'MATH 181B'].map((c): [string, Attempt['status']] => [c, 'completed']), ['MATH 180C', 'in-progress']])
+    for (const id of ['MATH 110', 'MATH 130', 'MATH 158']) expect((h.get(id) ?? []).filter((x) => !x.aggregate)).toEqual([])
+  })
+
+  it('sticks with an analysis sequence that has been started, and counts this quarter as done', () => {
+    const h = hits([['MATH 140A', 'completed'], ['MATH 180A', 'in-progress']])
+    const reqs = (id: string) => (h.get(id) ?? []).filter((x) => x.programId === 'applied-math' && !x.aggregate).map((x) => x.requirementId)
+    expect(reqs('MATH 140B')).toContain('upper-analysis')
+    expect(reqs('MATH 142A')).toEqual([])
+    expect(reqs('MATH 183')).toEqual([])
+  })
+
+  it('tells core requirements from electives', () => {
+    const h = hits([])
+    const kind = (id: string, requirement: string) => h.get(id)!.find((x) => x.requirementId === requirement)!.elective
+    expect(kind('DSC 102', 'ud-102')).toBe(false)
+    expect(kind('DSC 148', 'ud-mining')).toBe(false)
+    expect(kind('DSC 148', 'ud-electives')).toBe(true)
   })
 })
 

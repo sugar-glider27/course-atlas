@@ -5,6 +5,7 @@
  * Requirements page.
  */
 import type { Course } from '../../models/catalog'
+import type { Requirement } from '../../models/programs'
 import { requirementMatcher, type Horizon, type ProgramView } from './evaluate'
 
 export type CoverageMode = 'completed' | 'plan'
@@ -18,13 +19,24 @@ export interface RequirementHit {
   group: string
   /** A specific course the program requires, not one option among several. */
   mandatory: boolean
+  /** The student picks from a long list or a range (electives, GE), rather than a specific course or short choice. */
+  elective: boolean
   /** The requirement is a running total (e.g. thirteen upper-division courses). */
   aggregate: boolean
   hypothetical: boolean
 }
 
+/** Lists at least this long are a free choice, not a core requirement. */
+const LONG_LIST = 8
+
+function isElective(rule: Requirement['rule']): boolean {
+  if (rule.type === 'units') return true
+  return rule.type === 'choose' && Boolean(rule.from.ranges?.length || rule.from.geSection || rule.from.any || (rule.from.courses?.length ?? 0) >= LONG_LIST)
+}
+
 export function outstandingHits(views: { view: ProgramView; hypothetical: boolean }[], courses: Course[], byId: Map<string, Course>, mode: CoverageMode): Map<string, RequirementHit[]> {
-  const horizon: Horizon = mode === 'completed' ? 'completed' : 'planned'
+  // Suggestions are for later quarters, so this quarter's courses count as done.
+  const horizon: Horizon = mode === 'completed' ? 'in-progress' : 'planned'
   const hits = new Map<string, RequirementHit[]>()
   for (const { view, hypothetical } of views) {
     view.requirements.forEach((rv) => {
@@ -44,7 +56,7 @@ export function outstandingHits(views: { view: ProgramView; hypothetical: boolea
         const list = hits.get(c.id) ?? []
         list.push({
           programId: view.program.id, programName: view.program.name, catalogYear: view.program.catalogYear, requirementId: req.id,
-          label: req.label, group: req.group, mandatory, aggregate: rule.type === 'aggregate', hypothetical,
+          label: req.label, group: req.group, mandatory, elective: isElective(rule), aggregate: rule.type === 'aggregate', hypothetical,
         })
         hits.set(c.id, list)
       }

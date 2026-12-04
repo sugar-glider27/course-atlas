@@ -625,3 +625,8 @@ div.history-main { cursor: default; }
 .option-picker { font-size: 13px; }
 .option-picker summary { cursor: pointer; color: var(--accent); }
 .option-picker .check { display: flex; padding: 2px 0 2px 14px; }
+
+.discover-section { display: flex; flex-direction: column; gap: 10px; }
+.discover-section + .discover-section { margin-top: 28px; }
+.discover-section header h2 { font-size: 17px; font-weight: 650; margin: 0; }
+.discover-section header .hint { margin: 2px 0 0; }

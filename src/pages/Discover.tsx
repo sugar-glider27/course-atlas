@@ -53,6 +53,14 @@ export function Discover() {
     (l !== 'required' || !program || r.requirementHits.some((h) => h.programId === program && !h.aggregate))
   const counts = Object.fromEntries(LISTS.map(({ id }) => [id, recs.filter((r) => visible(r, id)).length])) as Record<ListName, number>
   const shown = recs.filter((r) => visible(r, list))
+  // Required: courses with a core requirement first, then those that only fill electives or GE.
+  const isCore = (r: Recommendation) => r.requirementHits.some((h) => !h.aggregate && !h.elective && (!program || h.programId === program))
+  const sections = list === 'required'
+    ? [
+        { title: 'Core courses', hint: 'Specific courses your programs require, and the sequences you chose.', recs: shown.filter(isCore) },
+        { title: 'Electives', hint: 'Courses you pick from a longer list, including general education.', recs: shown.filter((r) => !isCore(r)) },
+      ].filter((s) => s.recs.length > 0)
+    : [{ title: '', hint: '', recs: shown }]
   const hiddenAvoid = recs.filter((r) => r.lists.has(list) && r.hiddenByAvoid).length
   const strategic = [...derived.strategic(term).values()]
   const noPrograms = profile.programs.length === 0
@@ -104,7 +112,7 @@ export function Discover() {
         <div className="callout">
           {noPrograms
             ? <>Choose your majors and minors in <a href={href('/settings')}>Profile & Settings</a> to see requirement options.</>
-            : <>Courses that could satisfy a requirement that is not yet {mode === 'plan' ? 'covered by your plan' : 'complete'}, using the catalog year chosen for each program. Overlap limits between programs are not applied yet. See <a href={href('/requirements')}>Requirements</a> for how your courses are allocated.</>}
+            : <>Courses that could satisfy a requirement that is not yet {mode === 'plan' ? 'covered by your plan' : 'complete, counting this quarter’s courses'}, using the catalog year chosen for each program. See <a href={href('/requirements')}>Requirements</a> for how your courses are allocated.</>}
         </div>
       )}
 
@@ -117,12 +125,17 @@ export function Discover() {
             </Empty>
           ) : (
             <>
-              <div className="card-grid">
-                {shown.slice(0, LIMIT).map((r) => (
-                  <CourseCard key={r.course.id} course={r.course} term={term} highlight={Boolean(r.planned?.termId)} extra={<RecommendationDetail rec={r} list={list} />} />
-                ))}
-              </div>
-              {shown.length > LIMIT && <p className="hint">Showing the top {LIMIT} of {shown.length}. Use the <a href={href('/explorer', { term })}>Explorer</a> for the full list.</p>}
+              {sections.map((s) => (
+                <section key={s.title} className="discover-section" aria-label={s.title || undefined}>
+                  {s.title && <header><h2>{s.title} <span className="tab-count">{s.recs.length}</span></h2><p className="hint">{s.hint}</p></header>}
+                  <div className="card-grid">
+                    {s.recs.slice(0, LIMIT).map((r) => (
+                      <CourseCard key={r.course.id} course={r.course} term={term} highlight={Boolean(r.planned?.termId)} extra={<RecommendationDetail rec={r} list={list} />} />
+                    ))}
+                  </div>
+                </section>
+              ))}
+              {sections.some((s) => s.recs.length > LIMIT) && <p className="hint">Showing the top {LIMIT} of each list. Use the <a href={href('/explorer', { term })}>Explorer</a> for the full list.</p>}
             </>
           )}
         </div>

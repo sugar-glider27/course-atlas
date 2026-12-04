@@ -39,6 +39,13 @@ describe('chosen sequences', () => {
     expect(view(pick('A', 'B')).byHorizon.completed.requirements[0].remaining).toBe('Complete A and B.')
   })
 
+  it('works out the sequences from courses in progress when none were chosen', () => {
+    const p = student([['A 1', 'completed', 'A'], ['A 2', 'completed', 'A'], ['B 1', 'completed', 'A'], ['B 2', 'in-progress']])
+    expect(suggested(p)).toEqual([]) // B 2 finishes this quarter, so nothing is left to suggest
+    // With only one sequence under way, the second is still open.
+    expect(suggested(student([['A 1', 'completed', 'A'], ['A 2', 'in-progress']]))).toContain('C 1')
+  })
+
   it('still gives credit for finishing a sequence that was not chosen', () => {
     const p = student(['A 1', 'A 2', 'C 1', 'C 2'].map((id) => [id, 'completed', 'A']))
     toggleOption(p, 'demo', 'seq', 'A'); toggleOption(p, 'demo', 'seq', 'B')

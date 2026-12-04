@@ -338,6 +338,20 @@ export function chosenRequirement(req: Requirement, programId: string, profile: 
   return areas >= rule.choose ? { ...req, rule: { ...rule, options } } : req
 }
 
+/**
+ * What is still open for suggestions: the sequences the student chose, or else the ones their current
+ * courses or plan complete, or (when only one is needed) the ones they have already started.
+ */
+function openRequirement(req: Requirement, programId: string, profile: Profile, later: RequirementResult[], taken: ReadonlySet<string>): Requirement {
+  const chosen = chosenRequirement(req, programId, profile)
+  if (chosen !== req || req.rule.type !== 'sequences') return chosen
+  const rule = req.rule
+  const finished = later.find((r) => r.state === 'complete')
+  const started = rule.options.filter((o) => o.parts.some((p) => ('all' in p ? p.all : p.from).some((id) => taken.has(id))))
+  const options = finished ? rule.options.filter((o) => finished.options.includes(o.label)) : rule.choose === 1 ? started : []
+  return options.length ? { ...req, rule: { ...rule, options } } : req
+}
+
 /** Every course ID a requirement could use (explicit lists and sequence parts; ranges via matcher). */
 export function requirementMatcher(req: Requirement, byId: Map<string, Course>): (courseId: string) => boolean {
   const rule = req.rule
@@ -537,7 +551,7 @@ export type DisplayState = 'completed' | 'in-progress' | 'planned' | 'partial' |
 
 export interface RequirementView {
   requirement: Requirement
-  /** The requirement as it guides suggestions: only the chosen sequences, if enough were chosen. */
+  /** The requirement as it guides suggestions: only the sequences the student chose or is finishing. */
   open: Requirement
   state: DisplayState
   byHorizon: Record<Horizon, RequirementResult>
@@ -555,6 +569,7 @@ export interface ProgramView {
 
 export function evaluateProgramView(program: ProgramV2, profile: Profile, plan: Plan | undefined, byId: Map<string, Course>, opts: EvaluateOptions = {}): ProgramView {
   const byHorizon = Object.fromEntries(HORIZONS.map((h) => [h, evaluateProgram(program, profile, plan, byId, h, opts)])) as Record<Horizon, ProgramResult>
+  const taken = new Set(byHorizon['in-progress'].eligible)
   const requirements = program.requirements.map((requirement, i): RequirementView => {
     const r = (h: Horizon) => byHorizon[h].requirements[i]
     const c = r('completed')
@@ -567,7 +582,7 @@ export function evaluateProgramView(program: ProgramV2, profile: Profile, plan: 
     else if (r('planned').state === 'complete') state = 'planned'
     else if (r('planned').state === 'partial' || c.state === 'partial') state = 'partial'
     else state = 'unsatisfied'
-    return { requirement, open: chosenRequirement(requirement, program.id, profile), state, byHorizon: { completed: c, 'in-progress': r('in-progress'), planned: r('planned') } }
+    return { requirement, open: openRequirement(requirement, program.id, profile, [r('in-progress'), r('planned')], taken), state, byHorizon: { completed: c, 'in-progress': r('in-progress'), planned: r('planned') } }
   })
   const counts = Object.fromEntries((['completed', 'in-progress', 'planned', 'partial', 'unsatisfied', 'needs-verification', 'exception', 'manual', 'not-applicable'] as DisplayState[])
     .map((s) => [s, requirements.filter((r) => r.state === s).length])) as Record<DisplayState, number>
