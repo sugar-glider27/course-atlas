@@ -142,7 +142,7 @@ src/
     prerequisites/         context, evaluate (eligibility), unlocks
     requirements/          courseSet, evaluate (allocation, horizons), hits, divide (courses between majors), overlap,
                            minorFit (minor comparison)
-    recommendations/       discover (Required / Want / Can take with reasons)
+    recommendations/       discover (core courses, electives and ranking, with reasons)
     planning/              plan operations, validation, CSV export
     units.ts               unit totals
   models/                  Zod schemas: catalog, programs (v2), profile, terms, course IDs

@@ -92,7 +92,7 @@ export function Home() {
 
         <section className="panel span-2">
           <div className="panel-title-row"><h2 className="panel-title">Available after this quarter</h2>
-            <a className="link-button" href={href('/discover', { list: 'can', elig: 'expected', avail: 'all' })}>See all in Discover <ArrowRight size={14} /></a></div>
+            <a className="link-button" href={href('/explorer', { elig: 'expected', mine: 'not-taken' })}>See all in the Explorer <ArrowRight size={14} /></a></div>
           {unlockedNext.length === 0 ? (
             <p className="muted">{current.length === 0 ? 'Record in-progress courses to see what finishing them opens up.' : 'No additional MATH, DSC, CSE or wishlist course depends only on your current courses.'}</p>
           ) : (

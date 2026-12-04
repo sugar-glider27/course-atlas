@@ -1,5 +1,5 @@
 /**
- * Discover: three overlapping lists for a chosen quarter (Required, Want to take, Can take).
+ * Discover: which courses are required, wanted or possible to take in a chosen quarter.
  *
  * Hard filters decide what can appear (completed non-repeatable courses never do; graduate
  * courses only on request; courses marked "avoid" are hidden unless revealed, except required

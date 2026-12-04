@@ -59,7 +59,7 @@ test('a student can set up, discover, plan, back up and restore', async ({ page,
 
   await test.step('7–9: Discover lists courses for the next quarter', async () => {
     await nav(page, 'Discover')
-    for (const list of ['Required', 'Want to take', 'Can take']) {
+    for (const list of ['Ranking', 'Electives', 'Core courses']) {
       await page.getByRole('tab', { name: new RegExp(list) }).click()
       await expect(page.getByRole('tab', { name: new RegExp(list) })).toHaveAttribute('aria-selected', 'true')
     }
@@ -207,13 +207,24 @@ test('courses can be hidden for now or for good, and shown again', async ({ page
 
 })
 
+test('an elective can be hidden in Discover and shown again from the hidden section', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('courseatlas:v1:active', 'demo'))
+  await page.goto('/app/#/discover?list=electives')
+  await page.getByRole('button', { name: 'Hide COGS 108', exact: true }).click()
+  await expect(page.getByRole('region', { name: 'Electives' }).getByText('COGS 108', { exact: true })).toHaveCount(0)
+  await page.getByText('Hidden electives (1)').click()
+  await page.getByRole('button', { name: 'Show COGS 108 again' }).click()
+  await expect(page.getByRole('button', { name: 'Hide COGS 108', exact: true })).toBeVisible()
+  await expect(page.getByText(/^Hidden electives/)).toHaveCount(0)
+})
+
 test('thirty wanted courses can be put in order by dragging or by typing a position', async ({ page }) => {
   await page.goto('/app/#/wishlist')
   await page.evaluate(() => localStorage.setItem('courseatlas:v1:active', 'demo'))
   await page.reload()
   await page.goto('/app/#/explorer?dept=MATH&level=upper&mine=not-taken')
   for (let i = 0; i < 23; i++) await page.getByRole('button', { name: /^Save MATH .* to wishlist/ }).first().click()
-  await page.goto('/app/#/discover?list=want')
+  await page.goto('/app/#/discover?list=ranking')
   const rows = page.getByRole('region', { name: 'Your list' }).locator('.rank-row')
   const codes = () => rows.locator('.course-code').allInnerTexts()
   await expect(rows).toHaveCount(30)

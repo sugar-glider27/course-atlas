@@ -307,7 +307,7 @@ Done:
 - **Prerequisite engine:** quarter-relative, three-valued, with an explanation for every condition and the five eligibility states.
 - **Unlocks:** a before/after comparison, a cycle-safe missing-prerequisite path, and strategic prerequisites for the wishlist.
 - **Topic tags:** from `data/catalog/topic-rules.json`.
-- **Discover:** Required, Want to take and Can take with itemized reasons.
+- **Discover:** Core courses, Electives and Ranking with itemized reasons.
 - **Eligibility in the app:** in the detail panel, as an Explorer filter, and in Home's "available after this quarter".
 - **Tests:** 80 Vitest tests, including the spec's prerequisite, unlock and recommendation cases.
 

@@ -628,6 +628,8 @@ div.history-main { cursor: default; }
 
 .discover-section { display: flex; flex-direction: column; gap: 10px; }
 .discover-section + .discover-section { margin-top: 28px; }
+.discover-hidden { margin-top: 28px; }
+.discover-hidden .card-grid { margin-top: 10px; }
 .discover-section header h2 { font-size: 17px; font-weight: 650; margin: 0; }
 .discover-section header .hint { margin: 2px 0 0; }
 
