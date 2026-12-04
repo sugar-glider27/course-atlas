@@ -6,11 +6,10 @@
  */
 import type { Course, Offering } from '../../models/catalog'
 import type { Plan, Profile } from '../../models/profile'
-import type { ProgramV2 } from '../../models/programs'
+import type { OverlapPolicies, ProgramV2 } from '../../models/programs'
 import { compareTerms, sortTerms } from '../../models/terms'
 import { buildContext } from '../prerequisites/context'
-import { evaluateProgramView } from '../requirements/evaluate'
-import { selectedPrograms } from '../requirements/selections'
+import { evaluateSelections } from '../requirements/divide'
 import { termSummaries, validatePlan } from './validate'
 
 export interface ProgramCoverage {
@@ -55,6 +54,7 @@ export interface CompareInput {
   byId: Map<string, Course>
   offeringsByCourse: Map<string, Offering[]>
   programs: ProgramV2[]
+  policies?: OverlapPolicies
   offeringTerms: string[]
 }
 
@@ -68,10 +68,9 @@ export function planMetrics(plan: Plan, input: CompareInput): PlanMetrics {
   const scheduled = plan.placements.filter((p) => p.termId)
   const listed = scheduled.filter((p) => (offeringsByCourse.get(p.courseId) ?? []).some((o) => o.termId === p.termId && o.status !== 'not-offered')).length
 
-  const selections = selectedPrograms(profile, plan, input.programs)
+  const selections = evaluateSelections(profile, plan, input.programs, byId, input.policies)
   const programs: ProgramCoverage[] = selections.filter((s) => s.program).map((s) => {
-    const pins = plan.pinnedAllocations.filter((x) => x.programId === s.programId).map((x) => ({ courseId: x.courseId, requirementId: x.requirementId }))
-    const view = evaluateProgramView(s.program!, profile, plan, byId, { pins })
+    const view = s.view!
     const relevant = view.requirements.filter((r) => !['manual', 'exception', 'not-applicable'].includes(r.state))
     const completed = relevant.filter((r) => r.state === 'completed' || r.state === 'needs-verification').length
     const covered = relevant.filter((r) => ['completed', 'needs-verification', 'in-progress', 'planned'].includes(r.state)).length

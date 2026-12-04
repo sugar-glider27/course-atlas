@@ -6,6 +6,7 @@
   "degree": "BS",
   "code": "DS25",
   "catalogYear": "2024-25",
+  "upperDivisionUnits": 60,
   "coverage": "partial",
   "summary": "All course requirements of the 2024-25 Data Science BS are encoded. The subject-domain elective petition is a manual check. The two ambiguous catalog phrases were resolved with the project owner.",
   "sources": {

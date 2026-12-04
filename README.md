@@ -50,7 +50,7 @@ Open <http://127.0.0.1:5173/app/>. The documentation page is at `/`. There is no
 courses in **My Courses**, or choose **Explore the demo profile** on Home.
 
 ```bash
-npm test            # 215 Vitest tests: engines, storage, data contract
+npm test            # 217 Vitest tests: engines, storage, data contract
 npm run test:py     # Python tests for the data pipeline
 npm run test:e2e    # browser tests of the main workflow (builds first; needs Playwright's Chromium)
 npm run build       # strict typecheck and production build in dist/
@@ -107,9 +107,8 @@ To add or correct a program, see "Adding or correcting academic rules" in [AGENT
 
 ## Known limitations
 
-- Requirement lists evaluate one program at a time, so a course can appear under several. The overlap checks
-  divide shared courses between programs. If they can't find a division that works but can't rule one out, they
-  say *Needs review* instead of *Conflict*.
+- Courses that could count for both majors are divided automatically, and the student can change each one. The
+  degree audit may divide them differently.
 - About 530 courses have prerequisite logic that needs review. These results carry an asterisk and a note.
 - An interactive prerequisite graph and automatic schedule generation are not built.
 - Offering data exists only for MATH, DSC and CSE.

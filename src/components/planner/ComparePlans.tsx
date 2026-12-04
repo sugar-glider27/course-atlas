@@ -16,7 +16,7 @@ export function ComparePlans() {
   const profile = useApp((s) => s.profile)
   const updatePlan = useApp((s) => s.updatePlan)
   const metrics = useMemo(() => comparePlans({
-    profile, byId: index.byId, offeringsByCourse: index.offeringsByCourse, programs: programs.programs, offeringTerms: metadata.coverage.offeringTerms,
+    profile, byId: index.byId, offeringsByCourse: index.offeringsByCourse, programs: programs.programs, policies: programs.policies, offeringTerms: metadata.coverage.offeringTerms,
   }), [profile, index, programs, metadata])
   const programKeys = [...new Map(metrics.flatMap((m) => m.programs.map((p) => [`${p.programId}|${p.catalogYear}`, p] as const))).values()]
 

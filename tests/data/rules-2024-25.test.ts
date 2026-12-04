@@ -7,8 +7,9 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { evaluateProgram, evaluateProgramView } from '../../src/engine/requirements/evaluate'
+import { evaluateSelections } from '../../src/engine/requirements/divide'
 import { outstandingHits } from '../../src/engine/requirements/hits'
-import { analyzeOverlap } from '../../src/engine/requirements/overlap'
+import { analyzeOverlap, coursesUsed } from '../../src/engine/requirements/overlap'
 import { CatalogFile } from '../../src/models/catalog'
 import { emptyProfile, type Attempt } from '../../src/models/profile'
 import { ProgramsFileV2 } from '../../src/models/programs'
@@ -159,6 +160,35 @@ describe('2024-25 Economics minor', () => {
     const r = evaluate('economics-minor', [['ECON 1'], ['ECON 100A'], ['ECON 3'], ['ECON 120A'], ['ECON 120B'], ['ECON 120C'], ['ECON 173A']])
     expect(r['micro'].state).toBe('complete')
     expect(r['upper']).toMatchObject({ state: 'partial', have: 4, need: 5 })
+  })
+})
+
+// Applied Math takes 52 upper-division units and 40 must not be shared, so 12 units (three courses) can be.
+describe('dividing courses between Applied Math and Data Science', () => {
+  const divide = (countsToward: Record<string, string[]> = {}) => {
+    const p = emptyProfile('personal', new Date('2026-12-03T12:00:00'))
+    p.programs = ['applied-math', 'data-science'].map((programId) => ({ programId, catalogYear: '2024-25' }))
+    p.attempts = ['MATH 140A', 'MATH 140B', 'MATH 170A', 'MATH 180A', 'MATH 180B', 'MATH 180C', 'MATH 181A', 'MATH 181B', 'MATH 173A', 'DSC 100']
+      .map((courseId, i) => ({ id: `a${i}`, courseId, termId: null, status: 'completed', grade: 'A', credit: 'ucsd' }))
+    p.countsToward = countsToward
+    const views = evaluateSelections(p, p.plans[0], programs.programs, byId, programs.policies)
+    const used = (id: string) => coursesUsed(views.find((v) => v.programId === id)!.view!, 'planned')
+    return { math: used('applied-math'), dsc: used('data-science') }
+  }
+
+  it('shares three courses, and does not use MATH 180C as a Data Science elective', () => {
+    const { math, dsc } = divide()
+    expect(math.filter((id) => dsc.includes(id))).toHaveLength(3)
+    expect(math).toContain('MATH 180C')
+    expect(dsc).not.toContain('MATH 180C')
+    expect(dsc).toContain('MATH 181A') // a core requirement in both majors stays shared
+  })
+
+  it("follows the student's own choice", () => {
+    const { math, dsc } = divide({ 'MATH 181B': ['applied-math', 'data-science'], 'MATH 180B': ['applied-math'], 'MATH 173A': ['data-science'] })
+    expect(dsc).toEqual(expect.arrayContaining(['MATH 181B', 'MATH 173A']))
+    expect(dsc).not.toContain('MATH 180B')
+    expect(math).not.toContain('MATH 173A')
   })
 })
 

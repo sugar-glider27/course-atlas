@@ -29,7 +29,7 @@ export interface RequirementHit {
 /** Lists at least this long are a free choice, not a core requirement. */
 const LONG_LIST = 8
 
-function isElective(rule: Requirement['rule']): boolean {
+export function isElective(rule: Requirement['rule']): boolean {
   if (rule.type === 'units') return true
   return rule.type === 'choose' && Boolean(rule.from.ranges?.length || rule.from.geSection || rule.from.any || (rule.from.courses?.length ?? 0) >= LONG_LIST)
 }
@@ -49,7 +49,7 @@ export function outstandingHits(views: { view: ProgramView; hypothetical: boolea
       const rule = rv.open.rule
       const distinct = (ids: string[]) => new Set(ids.map((id) => byId.get(id)?.remoteVariantOf ?? id)).size
       for (const c of courses) {
-        if (used.has(c.id) || !match(c.id)) continue
+        if (used.has(c.id) || view.excluded?.has(c.id) || !match(c.id)) continue
         let mandatory = false
         if (rule.type === 'choose' && rule.from.courses && !rule.from.ranges && !rule.from.geSection) mandatory = distinct(rule.from.courses) <= rule.count
         if (rule.type === 'sequences' && rule.options.length <= rule.choose) mandatory = rule.options.some((o) => o.parts.some((p) => 'all' in p && p.all.includes(c.id)))

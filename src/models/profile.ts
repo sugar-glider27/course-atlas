@@ -12,8 +12,9 @@
 import { z } from 'zod'
 
 /** Version 2 added `plans[].slots`; version 3 added `chosenOptions`; version 4 had wishlist
- *  ratings, which version 5 replaced with the order of the wishlist itself. See migrate(). */
-export const PROFILE_SCHEMA_VERSION = 5
+ *  ratings, which version 5 replaced with the order of the wishlist itself. Version 6 added
+ *  `countsToward`. See migrate(). */
+export const PROFILE_SCHEMA_VERSION = 6
 
 const termId = z.string().regex(/^\d{4}-(FA|WI|SP|S1|S2|S3)$/, 'Use a term like 2026-FA')
 const courseId = z.string().regex(/^[A-Z]{2,7} \d{1,3}[A-Z]{0,3}$/)
@@ -143,6 +144,8 @@ export const Profile = z.object({
     sidebarCollapsed: z.boolean(),
     lastBackupAt: z.string().nullable(),
   }),
+  /** Courses the student wants to count toward particular majors (program IDs). Others are divided automatically. */
+  countsToward: z.record(courseId, z.array(z.string()).min(1)),
   /** Sequences the student picked where a requirement offers several. They narrow suggestions, never credit. */
   chosenOptions: z.array(z.object({ programId: z.string(), requirementId: z.string(), options: z.array(z.string()) })),
   onboarding: z.object({ completedAt: z.string().nullable(), dismissed: z.boolean() }),
@@ -179,7 +182,7 @@ export function emptyProfile(kind: 'personal' | 'demo' = 'personal', now = new D
     plans: [{ id: planId, name: 'Main plan', createdAt: stamp, terms: [], placements: [], slots: [], hypotheticalPrograms: [], pinnedAllocations: [] }],
     activePlanId: planId,
     settings: { theme: 'system', sidebarCollapsed: false, lastBackupAt: null },
-    chosenOptions: [],
+    countsToward: {}, chosenOptions: [],
     onboarding: { completedAt: null, dismissed: false },
   }
 }
@@ -211,5 +214,7 @@ export function migrate(raw: unknown): { profile: unknown; migratedFrom?: number
       wishlist: Array.isArray(list) ? [...list].sort((a, b) => (b?.rating ?? 0) - (a?.rating ?? 0)).map((w) => (w && typeof w === 'object' ? { ...w, rating: undefined } : w)) : list,
     }
   }
+  // 5 → 6: courses are divided between majors automatically.
+  if (profile.schemaVersion === 5) profile = { ...profile, schemaVersion: 6, countsToward: {} }
   return version === PROFILE_SCHEMA_VERSION ? { profile } : { profile, migratedFrom: typeof version === 'number' ? version : undefined }
 }

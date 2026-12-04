@@ -41,7 +41,7 @@ export function coursesUsed(view: ProgramView, horizon: Horizon): string[] {
   return usedIn(view.byHorizon[horizon])
 }
 
-function usedIn(result: ProgramResult): string[] {
+export function usedIn(result: ProgramResult): string[] {
   const out = new Set<string>()
   for (const r of result.requirements) {
     if (r.requirement.rule.type === 'aggregate' && r.requirement.rule.from.any) continue
@@ -51,7 +51,7 @@ function usedIn(result: ProgramResult): string[] {
 }
 
 /** True when `next` leaves some requirement less complete than `base`. */
-function weaker(next: ProgramResult, base: ProgramResult): boolean {
+export function weaker(next: ProgramResult, base: ProgramResult): boolean {
   return next.requirements.some((r, i) => {
     const b = base.requirements[i]
     return (b.state === 'complete' && r.state !== 'complete') || (b.state !== 'complete' && r.have < b.have - 1e-6)
@@ -132,6 +132,8 @@ export function analyzeOverlap(selected: Selected[], policies: OverlapPolicies, 
     original.get(from.view.program.id)!.includes(id) && !used.get(from.view.program.id)!.includes(id))
   // A search that stopped early can't prove that no other assignment works.
   const exact = (...list: Selected[]) => list.every((s) => s.view.search === 'optimal')
+  // Proofs must consider every course, including those already left to another major.
+  const whole = (s: Selected) => s.view.undivided ?? s.view
   const assignedNote = (to: Selected, froms: Selected[]) => {
     const list = [...new Set(froms.flatMap((f) => assigned(to, f)))]
     return list.length ? ` This counts ${list.join(', ')} toward ${label(to)} only.` : ''
@@ -152,8 +154,8 @@ export function analyzeOverlap(selected: Selected[], policies: OverlapPolicies, 
       const final = covered(a) && covered(b)
       // Proof of a real conflict: even every course this major could use, minus those the other cannot do without, is too few.
       const possible = () => {
-        const taken = necessary(b.view, horizon, original.get(b.view.program.id)!)
-        return units(upper(a.view.byHorizon[horizon].eligible).filter((id) => !taken.has(id)))
+        const taken = necessary(whole(b), horizon, coursesUsed(whole(b), horizon))
+        return units(upper(whole(a).byHorizon[horizon].eligible).filter((id) => !taken.has(id)))
       }
       const status: OverlapStatus = u >= need ? 'ok' : !final ? 'pending' : exact(a, b) && possible() < need ? 'violation' : 'review'
       checks.push({
@@ -175,7 +177,7 @@ export function analyzeOverlap(selected: Selected[], policies: OverlapPolicies, 
       const names = group.map(label).join(' and ')
       // Proof of a real conflict: the minor and the majors cannot do without more shared courses than allowed.
       const definite = () => {
-        const forced = [...necessary(m.view, horizon, shared)].filter((id) => group.some((a) => necessary(a.view, horizon, [id]).has(id)))
+        const forced = [...necessary(m.view, horizon, shared)].filter((id) => group.some((a) => necessary(whole(a), horizon, [id]).has(id)))
         return forced.length > mm.maxSharedUpperCourses || units(forced) > mm.maxSharedUpperUnits
       }
       const status: OverlapStatus = !over ? 'ok' : exact(m, ...group) && definite() ? 'violation' : 'review'

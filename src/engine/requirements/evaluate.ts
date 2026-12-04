@@ -563,7 +563,10 @@ export interface ProgramView {
   byHorizon: Record<Horizon, ProgramResult>
   counts: Record<DisplayState, number>
   search: 'optimal' | 'best-found'
-  /** The same evaluation with some courses left to other programs. Results are cached. */
+  /** Courses left to another major, and the view before they were (see divide.ts). */
+  excluded?: ReadonlySet<string>
+  undivided?: ProgramView
+  /** The same evaluation with some more courses left to other programs. Results are cached. */
   without: (horizon: Horizon, exclude: ReadonlySet<string>) => ProgramResult
 }
 
@@ -590,10 +593,10 @@ export function evaluateProgramView(program: ProgramV2, profile: Profile, plan: 
   const cache = new Map<string, ProgramResult>()
   const without = (horizon: Horizon, exclude: ReadonlySet<string>) => {
     const key = `${horizon}|${[...exclude].sort().join(',')}`
-    if (!cache.has(key)) cache.set(key, exclude.size ? evaluateProgram(program, profile, plan, byId, horizon, { ...opts, exclude }) : byHorizon[horizon])
+    if (!cache.has(key)) cache.set(key, exclude.size ? evaluateProgram(program, profile, plan, byId, horizon, { ...opts, exclude: new Set([...(opts.exclude ?? []), ...exclude]) }) : byHorizon[horizon])
     return cache.get(key)!
   }
-  return { program, requirements, byHorizon, counts, search, without }
+  return { program, requirements, byHorizon, counts, search, without, excluded: opts.exclude }
 }
 
 export { courseNumber }

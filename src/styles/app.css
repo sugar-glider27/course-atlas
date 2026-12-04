@@ -647,3 +647,13 @@ div.history-main { cursor: default; }
 .rank-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
 .rank-detail { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
 @media (max-width: 900px) { .rank-row { flex-wrap: wrap; } .rank-detail { order: 9; width: 100%; justify-content: flex-start; padding-left: 78px; } }
+
+.division { font-size: 13.5px; }
+.division summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.division summary .muted { font-weight: 400; }
+.division ul { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-m); }
+.division li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 10px; border-top: 1px solid var(--border); }
+.division li:first-child { border-top: 0; }
+.division .link-button { text-align: left; }
+.division-title { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 720px) { .division li { grid-template-columns: 84px minmax(0, 1fr); } .division .select { grid-column: 1 / -1; width: 100%; } }

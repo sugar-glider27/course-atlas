@@ -10,7 +10,7 @@ import type { Plan, Profile } from '../../models/profile'
 import type { OverlapPolicies, ProgramV2 } from '../../models/programs'
 import { evaluateProgramView, type CoursesNeeded, type Horizon, type ProgramResult, type ProgramView } from './evaluate'
 import { analyzeOverlap, coursesUsed, type OverlapCheck } from './overlap'
-import { selectedPrograms } from './selections'
+import { evaluateSelections } from './divide'
 
 export interface MinorFit {
   program: ProgramV2
@@ -70,9 +70,8 @@ function yearFor(id: string, profile: Profile, programs: ProgramV2[]): ProgramV2
 
 export function compareMinors({ profile, plan, programs, policies, byId }: Inputs): MinorFit[] {
   const ids = [...new Set(programs.filter((p) => p.type === 'minor').map((p) => p.id))]
-  const majors = selectedPrograms(profile, plan, programs)
-    .filter((s) => s.program?.type === 'major' && !s.hypothetical)
-    .map((s) => ({ view: evaluateProgramView(s.program!, profile, plan, byId), hypothetical: false }))
+  const majors = evaluateSelections(profile, plan, programs, byId, policies)
+    .flatMap((s) => (s.view?.program.type === 'major' && !s.hypothetical ? [{ view: s.view, hypothetical: false }] : []))
   const horizon: Horizon = 'planned'
 
   return ids.flatMap((id) => {

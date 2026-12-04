@@ -10,10 +10,13 @@ import type { Credit, DisplayState, ProgramView, RequirementView } from '../engi
 import { termLabel } from '../models/terms'
 import { useDerived } from '../state/derived'
 import { useApp } from '../state/store'
-import { toggleOption } from '../state/profileActions'
+import { setCountsToward, toggleOption } from '../state/profileActions'
+import { sharedLimit } from '../engine/requirements/divide'
 import { UnmatchedCredit } from '../components/courses/UnmatchedCredit'
 import { useData } from '../data/DataContext'
-import { analyzeOverlap, type OverlapStatus } from '../engine/requirements/overlap'
+import { compareCourseIds } from '../models/courseId'
+import { nominalUnits } from '../data/indexes'
+import { analyzeOverlap, coursesUsed, type OverlapStatus } from '../engine/requirements/overlap'
 import { AlertTriangle, Printer } from 'lucide-react'
 
 const STATE: Record<DisplayState, { label: string; tone: Tone; icon: ReactNode }> = {
@@ -208,6 +211,48 @@ const OVERLAP_META: Record<OverlapStatus, { label: string; tone: Tone; icon: Rea
   review: { label: 'Needs review', tone: 'warn', icon: <CircleHelp size={14} /> },
 }
 
+/** Which major each course counts toward, when it could count for both. */
+function MajorDivision({ majors }: { majors: ProgramView[] }) {
+  const { index, programs } = useData()
+  const chosen = useApp((s) => s.profile.countsToward)
+  const update = useApp((s) => s.update)
+  if (majors.length !== 2) return null
+  const [a, b] = majors
+  const isUpper = (id: string) => index.byId.get(id)?.level === 'upper'
+  const eligible = (v: ProgramView) => (v.undivided ?? v).byHorizon.planned.eligible.filter(isUpper)
+  const usedBy = majors.map((v) => new Set(coursesUsed(v, 'planned').filter(isUpper)))
+  const courses = eligible(a).filter((id) => eligible(b).includes(id)).sort(compareCourseIds)
+  if (courses.length === 0) return null
+  const units = (ids: Iterable<string>) => [...ids].reduce((n, id) => n + nominalUnits(index.byId.get(id)?.units ?? null).value, 0)
+  const shared = courses.filter((id) => usedBy.every((u) => u.has(id)))
+  const limit = sharedLimit(majors, (v) => units(usedBy[majors.indexOf(v)]), programs.policies)
+  const both = `${a.program.id}+${b.program.id}`
+  return (
+    <details className="division">
+      <summary>Choose which major each course counts toward <span className="muted">({units(shared)}{limit < Infinity ? ` of ${limit}` : ''} shared units used)</span></summary>
+      {limit < Infinity && <p className="hint">Each major needs {programs.policies.doubleMajor.uniqueUpperUnits} upper-division units the other doesn't use, so you can share {limit} units for now. CourseAtlas divides the rest; change any course to match your degree audit.</p>}
+      <ul>
+        {courses.map((id) => {
+          const now = usedBy.every((u) => u.has(id)) ? both : usedBy[0].has(id) ? a.program.id : usedBy[1].has(id) ? b.program.id : ''
+          return (
+            <li key={id}>
+              <button type="button" className="link-button mono" onClick={() => openCourse(id)}>{id}</button>
+              <span className="division-title">{index.byId.get(id)?.title}</span>
+              <select className="select inline-select" aria-label={`${id} counts toward`} value={chosen[id] ? (chosen[id].length > 1 ? both : chosen[id][0]) : 'auto'}
+                onChange={(e) => update((p) => setCountsToward(p, id, e.target.value === 'auto' ? null : e.target.value.split('+')))}>
+                <option value="auto">Automatic: {now === both ? 'both majors' : now === a.program.id ? a.program.name : now === b.program.id ? b.program.name : 'not used'}</option>
+                <option value={a.program.id}>{a.program.name} only</option>
+                <option value={b.program.id}>{b.program.name} only</option>
+                <option value={both}>Both majors</option>
+              </select>
+            </li>
+          )
+        })}
+      </ul>
+    </details>
+  )
+}
+
 function OverlapSection() {
   const { index, programs } = useData()
   const derived = useDerived()
@@ -220,7 +265,7 @@ function OverlapSection() {
   return (
     <section className="program-section overlap" aria-label="Program overlap">
       <header className="program-header">
-        <div><h2>Program overlap</h2><p className="hint">Checked according to your plan, dividing shared courses between programs when the rules need it. The requirement lists below show each program on its own, so a course can appear in more than one.</p></div>
+        <div><h2>Program overlap</h2><p className="hint">Checked according to your plan, with each course counted toward the majors shown here.</p></div>
       </header>
       {report.upperByProgram.length > 1 && (
         <div className="overlap-grid">
@@ -229,6 +274,7 @@ function OverlapSection() {
           ))}
         </div>
       )}
+      <MajorDivision majors={selected.filter((s) => s.view.program.type === 'major' && !s.hypothetical).map((s) => s.view)} />
       <ul className="req-list">
         {[...report.checks].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((c) => {
           const meta = OVERLAP_META[c.status]

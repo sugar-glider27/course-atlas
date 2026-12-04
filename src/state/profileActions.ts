@@ -35,6 +35,12 @@ export function moveWishlist(p: Profile, courseId: string, targetId: string): vo
   p.wishlist.splice(to, 0, moving)
 }
 
+/** Count a course toward these majors only, or let CourseAtlas decide again with null. */
+export function setCountsToward(p: Profile, courseId: string, programIds: string[] | null): void {
+  if (programIds === null || programIds.length === 0) delete p.countsToward[courseId]
+  else p.countsToward[courseId] = programIds
+}
+
 /** Turn custom credit into credit for a UC San Diego course, keeping its units and where it came from. */
 export function countAsCourse(p: Profile, attemptId: string, courseId: string): void {
   const a = p.attempts.find((x) => x.id === attemptId)

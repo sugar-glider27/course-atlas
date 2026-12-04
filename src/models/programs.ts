@@ -65,6 +65,8 @@ export const ProgramV2 = z.object({
   catalogYear: z.string(),
   coverage: z.enum(['partial', 'full']),
   summary: z.string(),
+  /** Upper-division units the major takes in all, as the catalog states. Limits sharing in a double major. */
+  upperDivisionUnits: z.number().optional(),
   sources: z.record(z.string(), z.object({ title: z.string(), url: z.string(), sourceType: z.string(), retrievedAt: z.string().optional(), catalogYear: z.string().optional() })),
   defaults: z.object({ minimumGrade: z.string().optional(), letterGrade: z.boolean().optional(), sourceIds: z.array(z.string()).optional() }).optional(),
   overlap: z.object({ withOtherPrograms: z.enum(['allowed', 'restricted']), text: z.string(), sourceIds: z.array(z.string()) }).optional(),
