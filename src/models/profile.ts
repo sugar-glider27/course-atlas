@@ -141,8 +141,6 @@ export const Profile = z.object({
   settings: z.object({
     theme: z.enum(['system', 'light', 'dark']),
     sidebarCollapsed: z.boolean(),
-    /** Explorer: leave out completed and in-progress courses. */
-    hideTaken: z.boolean().optional(),
     lastBackupAt: z.string().nullable(),
   }),
   /** Sequences the student picked where a requirement offers several. They narrow suggestions, never credit. */

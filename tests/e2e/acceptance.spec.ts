@@ -207,19 +207,6 @@ test('courses can be hidden for now or for good, and shown again', async ({ page
 
 })
 
-test('courses already taken can be left out of the Explorer, and the choice sticks', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('courseatlas:v1:active', 'demo'))
-  await page.goto('/app/#/explorer?q=MATH%20109')
-  const card = page.getByRole('button', { name: /^MATH 109:/ })
-  await expect(card).toBeVisible()
-  await page.getByLabel("Hide courses I've already taken").check()
-  await expect(card).toHaveCount(0)
-  await page.waitForTimeout(500)
-  await page.reload()
-  await expect(page.getByLabel("Hide courses I've already taken")).toBeChecked()
-  await expect(card).toHaveCount(0)
-})
-
 test('thirty wanted courses can be put in order by dragging or by typing a position', async ({ page }) => {
   await page.goto('/app/#/wishlist')
   await page.evaluate(() => localStorage.setItem('courseatlas:v1:active', 'demo'))
