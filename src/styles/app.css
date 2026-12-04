@@ -510,6 +510,7 @@ div.history-main { cursor: default; }
 .exceptions .group-title { display: flex; align-items: center; gap: 6px; }
 
 .whatif { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-m); font-size: 13px; }
+.whatif .select { max-width: 100%; min-width: 0; }
 .whatif-label { font-weight: 600; color: var(--text-2); }
 .whatif-chip { display: inline-flex; align-items: center; gap: 2px; }
 
@@ -522,8 +523,14 @@ div.history-main { cursor: default; }
   .shell { display: block; height: auto; }
   .workspace { overflow: visible; }
   .workspace-inner { padding: 0; }
-  .program-section, .req-row, .issue-bar { break-inside: avoid; }
-  .program-section { border: 0; padding: 0 0 12px; }
+  @page { margin: 14mm; }
+  .req-row, .issue-bar, .program-header { break-inside: avoid; }
+  /* Block layout keeps headings with the rows they introduce; flex columns fragment unreliably. */
+  .program-section, .req-group { display: block; }
+  .program-section { border: 0; padding: 0 0 12px; margin-top: 18px; }
+  .program-header, .req-group-title { break-after: avoid; }
+  .req-group-title { margin: 12px 0 4px; }
+  .slot-add, .slot-actions, .slot-pick { display: none !important; }
   .req-main { grid-template-columns: 130px minmax(0, 1fr); }
   .req-details { margin-left: 0; }
   .req-details summary { display: none; }

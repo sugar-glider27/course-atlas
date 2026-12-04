@@ -31,7 +31,7 @@
   --border-strong: #cfccc4;
   --text: #1f2328;
   --text-2: #55595f;
-  --text-3: #80848a;
+  --text-3: #62666c;
   --shadow: 0 1px 2px rgb(20 20 15 / 6%), 0 6px 24px rgb(20 20 15 / 8%);
   --overlay: rgb(20 20 15 / 28%);
 
@@ -45,7 +45,7 @@
   /* Status colors. Always paired with text or an icon, never used alone. */
   --ok: #2c7a3f;       --ok-soft: #e3f1e5;
   --info: #2b62b8;     --info-soft: #e4ecf8;
-  --warn: #9a6400;     --warn-soft: #f8ecd4;
+  --warn: #875700;     --warn-soft: #f8ecd4;
   --danger: #b4372f;   --danger-soft: #f8e3e1;
   --muted-soft: #ecebe6;
 
@@ -68,7 +68,7 @@
   --border-strong: #45484e;
   --text: #ececea;
   --text-2: #b2b4b7;
-  --text-3: #85888d;
+  --text-3: #a0a3a8;
   --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 28px rgb(0 0 0 / 45%);
   --overlay: rgb(0 0 0 / 50%);
   --accent: #5fbf9f;

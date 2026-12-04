@@ -49,8 +49,9 @@ Open <http://127.0.0.1:5173/app/>. The documentation page is at `/`. On first la
 up your profile or choose **Explore the demo profile**.
 
 ```bash
-npm test            # 155 Vitest tests: engines, storage, data contract
-npm run test:py     # Python tests for the prerequisite parser
+npm test            # 195 Vitest tests: engines, storage, data contract
+npm run test:py     # Python tests for the data pipeline
+npm run test:e2e    # browser tests of the main workflow (builds first; needs Playwright's Chromium)
 npm run build       # strict typecheck and production build in dist/
 ```
 
@@ -105,11 +106,10 @@ To add or correct a program, see "Adding or correcting academic rules" in [AGENT
 
 ## Known limitations
 
-- The allocation search considers one program at a time. Overlap rules are checked afterwards and
-  explained; courses are not automatically re-allocated across programs.
+- The allocation search considers one program at a time. Overlap rules are checked afterwards, so the
+  double-major check can report a **Conflict** that a different choice of electives would avoid.
 - About 530 courses have prerequisite logic that needs review. These results carry an asterisk and a note.
 - An interactive prerequisite graph and automatic schedule generation are not built.
-  The printable requirement summary exists, but its print layout has not been checked on paper yet.
 - Offering data exists only for MATH, DSC and CSE.
 
 ## Project documents

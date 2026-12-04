@@ -160,6 +160,7 @@ tests/                     Vitest (engine, storage, state, data contract) and Py
 npm run dev            dev server (use 127.0.0.1:5173; open /app/)
 npm test               Vitest
 npm run test:py        Python tests (prerequisite parser)
+npm run test:e2e       Playwright: acceptance workflow, keyboard dragging, phone width (builds first)
 npm run build          strict typecheck + production build
 npm run data:fetch     download official pages into data/raw (polite, cached, gitignored)
 npm run data:collect   catalog, offerings and GE lists → data/**/generated

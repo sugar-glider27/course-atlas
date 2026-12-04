@@ -2,7 +2,7 @@ import {
   Bookmark, CalendarRange, CheckCircle2, CircleAlert, Compass, Database, GraduationCap, House, Layers, ListChecks, Loader2,
   PanelLeftClose, PanelLeftOpen, Search, Settings as SettingsIcon, UserRound,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useApp } from '../state/store'
 import { cx } from '../components/common/ui'
 import { href, useRoute } from './router'
@@ -31,6 +31,8 @@ export function Sidebar() {
   const wishlistCount = useApp((s) => s.profile.wishlist.length)
   const update = useApp((s) => s.update)
   const course = route.query.get('course')
+  // On narrow screens the sidebar is a scrolling strip: keep the current page's icon in view.
+  useEffect(() => { document.querySelector('.nav-link.is-active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [route.path])
   const link = (item: Item) => {
     const active = route.path === item.path
     return (
