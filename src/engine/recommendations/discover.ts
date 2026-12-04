@@ -143,7 +143,8 @@ export function discover(input: DiscoverInput): Recommendation[] {
     if (wishlisted || (interest && LEVEL_SCORE[interest.level] > 0) || strategic?.unlocks.length) lists.add('want')
     if (ELIGIBLE.includes(eligibility.state)) lists.add('can')
     if (lists.size === 0) continue
-    const hiddenByAvoid = interest?.level === 'avoid' && !lists.has('required') && !wishlisted
+    const own = profile.preferences.courses[course.id]
+    const hiddenByAvoid = (interest?.level === 'avoid' || own === 'low') && !lists.has('required') && !wishlisted
     out.push({
       course, eligibility, offering, lists, requirementHits: hits, mandatory, wishlisted, interest, hiddenByAvoid,
       reasons: reasons.sort((a, b) => b.weight - a.weight), score: reasons.reduce((s, r) => s + r.weight, badgeWeight - (placement ? 5 : 0)),

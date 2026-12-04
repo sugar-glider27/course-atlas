@@ -6,6 +6,7 @@ import { CalendarCheck, Compass, Lightbulb } from 'lucide-react'
 import { useMemo } from 'react'
 import { href, openCourse, setQuery, useRoute } from '../app/router'
 import { CourseCard } from '../components/courses/CourseCard'
+import { StarRating } from '../components/courses/StarRating'
 import { EligibilityBadge, TermPicker } from '../components/courses/eligibility'
 import { Badge, Empty, PageHeader, Segmented } from '../components/common/ui'
 import { useData } from '../data/DataContext'
@@ -53,6 +54,7 @@ export function Discover() {
     (l !== 'required' || !program || r.requirementHits.some((h) => h.programId === program && !h.aggregate))
   const counts = Object.fromEntries(LISTS.map(({ id }) => [id, recs.filter((r) => visible(r, id)).length])) as Record<ListName, number>
   const shown = recs.filter((r) => visible(r, list))
+  const rating = (id: string) => profile.wishlist.find((w) => w.courseId === id)?.rating ?? 0
   // Required: courses with a core requirement first, then those that only fill electives or GE.
   const isCore = (r: Recommendation) => r.requirementHits.some((h) => !h.aggregate && !h.elective && (!program || h.programId === program))
   const sections = list === 'required'
@@ -60,7 +62,12 @@ export function Discover() {
         { title: 'Core courses', hint: 'Specific courses your programs require, and the sequences you chose.', recs: shown.filter(isCore) },
         { title: 'Electives', hint: 'Courses you pick from a longer list, including general education.', recs: shown.filter((r) => !isCore(r)) },
       ].filter((s) => s.recs.length > 0)
-    : [{ title: '', hint: '', recs: shown }]
+    : list === 'want'
+      ? [
+          { title: 'Your courses', hint: 'Give stars to the ones you want most. The highest rated come first.', recs: shown.filter((r) => r.wishlisted).sort((a, b) => rating(b.course.id) - rating(a.course.id)) },
+          { title: 'Suggestions', hint: 'Based on your interests. Giving one stars adds it to your courses.', recs: shown.filter((r) => !r.wishlisted) },
+        ].filter((s) => s.recs.length > 0)
+      : [{ title: '', hint: '', recs: shown }]
   const hiddenAvoid = recs.filter((r) => r.lists.has(list) && r.hiddenByAvoid).length
   const strategic = [...derived.strategic(term).values()]
   const noPrograms = profile.programs.length === 0
@@ -99,7 +106,7 @@ export function Discover() {
             options={[{ value: 'completed', label: 'Not yet completed' }, { value: 'plan', label: 'Not covered by my plan' }]} />
         )}
         <label className="check"><input type="checkbox" checked={grad} onChange={(e) => setQuery({ grad: e.target.checked ? '1' : null })} /> Include graduate courses</label>
-        {hiddenAvoid > 0 && <label className="check"><input type="checkbox" checked={reveal} onChange={(e) => setQuery({ reveal: e.target.checked ? '1' : null })} /> Show {hiddenAvoid} course{hiddenAvoid === 1 ? '' : 's'} you avoid</label>}
+        {hiddenAvoid > 0 && <label className="check"><input type="checkbox" checked={reveal} onChange={(e) => setQuery({ reveal: e.target.checked ? '1' : null })} /> Show {hiddenAvoid} course{hiddenAvoid === 1 ? '' : 's'} you hid</label>}
       </div>
 
       <p className="hint legend">* Based on prerequisite data that needs review. “Tentative” means listed in a department's planned schedule; “unknown” means no listing is published, not that the course won't be offered.</p>
@@ -130,7 +137,7 @@ export function Discover() {
                   {s.title && <header><h2>{s.title} <span className="tab-count">{s.recs.length}</span></h2><p className="hint">{s.hint}</p></header>}
                   <div className="card-grid">
                     {s.recs.slice(0, LIMIT).map((r) => (
-                      <CourseCard key={r.course.id} course={r.course} term={term} highlight={Boolean(r.planned?.termId)} extra={<RecommendationDetail rec={r} list={list} />} />
+                      <CourseCard key={r.course.id} course={r.course} term={term} highlight={Boolean(r.planned?.termId)} extra={<RecommendationDetail rec={r} list={list} />} footer={list === 'want' ? <StarRating courseId={r.course.id} /> : undefined} />
                     ))}
                   </div>
                 </section>
@@ -161,15 +168,13 @@ export function Discover() {
 }
 
 function RecommendationDetail({ rec, list }: { rec: Recommendation; list: ListName }) {
-  const reasons = rec.reasons.filter((r) => r.kind !== 'offering' || list !== 'can')
+  const reasons = rec.reasons.filter((r) => (r.kind !== 'offering' || list !== 'can') && (r.kind !== 'wishlist' || list !== 'want'))
   return (
     <div className="rec-detail">
       <div className="course-badges">
         {rec.planned && <Badge tone={rec.planned.termId ? 'accent' : 'neutral'} icon={<CalendarCheck size={13} />}>{rec.planned.termId ? `In your plan: ${termLabel(rec.planned.termId)}` : 'Might take'}</Badge>}
         <EligibilityBadge eligibility={rec.eligibility} />
         {rec.mandatory && <Badge tone="accent">Mandatory course</Badge>}
-        {rec.wishlisted && list === 'want' && <Badge tone="accent">Saved by you</Badge>}
-        {!rec.wishlisted && list === 'want' && <Badge>Suggested</Badge>}
       </div>
       <ul className="reasons" aria-label="Why this course appears">
         {reasons.slice(0, 4).map((r, i) => <li key={i} className={r.weight < 0 ? 'is-negative' : undefined}>{r.text}</li>)}

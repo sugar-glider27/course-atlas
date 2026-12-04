@@ -11,8 +11,8 @@
  */
 import { z } from 'zod'
 
-/** Version 2 added `plans[].slots`; version 3 added `chosenOptions`. See migrate(). */
-export const PROFILE_SCHEMA_VERSION = 3
+/** Version 2 added `plans[].slots`; version 3 added `chosenOptions`; version 4 added wishlist ratings. See migrate(). */
+export const PROFILE_SCHEMA_VERSION = 4
 
 const termId = z.string().regex(/^\d{4}-(FA|WI|SP|S1|S2|S3)$/, 'Use a term like 2026-FA')
 const courseId = z.string().regex(/^[A-Z]{2,7} \d{1,3}[A-Z]{0,3}$/)
@@ -131,7 +131,9 @@ export const Profile = z.object({
     departments: z.record(z.string(), PreferenceLevel),
     topics: z.record(z.string(), PreferenceLevel),
   }),
-  wishlist: z.array(z.object({ courseId: courseId, addedAt: z.string(), targetTermId: termId.nullable().optional() })),
+  wishlist: z.array(z.object({ courseId: courseId, addedAt: z.string(), targetTermId: termId.nullable().optional(),
+    /** How much the student wants to take it, 1–5. */
+    rating: z.number().int().min(1).max(5).optional() })),
   notes: z.record(courseId, z.string().max(4000)),
   workload: z.object({ preferredUnits: z.number().min(0).max(40) }),
   plans: z.array(Plan).min(1),
@@ -201,5 +203,7 @@ export function migrate(raw: unknown): { profile: unknown; migratedFrom?: number
   }
   // 2 → 3: no sequences chosen yet.
   if (profile.schemaVersion === 2) profile = { ...profile, schemaVersion: 3, chosenOptions: [] }
+  // 3 → 4: ratings are optional, so nothing needs filling in.
+  if (profile.schemaVersion === 3) profile = { ...profile, schemaVersion: 4 }
   return version === PROFILE_SCHEMA_VERSION ? { profile } : { profile, migratedFrom: typeof version === 'number' ? version : undefined }
 }

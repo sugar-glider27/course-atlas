@@ -144,6 +144,7 @@ export function Planner() {
   const counts = { error: issues.filter((i) => i.severity === 'error').length, warning: issues.filter((i) => i.severity === 'warning').length, info: issues.filter((i) => i.severity === 'info').length }
   const inProgress = profile.attempts.filter((a) => a.status === 'in-progress')
   const unplannedWishlist = profile.wishlist.filter((w) => !plan.placements.some((p) => p.courseId === w.courseId) && !derived.isDoneOrPlanned(w.courseId))
+    .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
 
   // One row per academic year, with each season in its own column.
   const yearOf = (t: string) => academicYear(parseTerm(t)!)
@@ -280,6 +281,7 @@ export function Planner() {
                       {unplannedWishlist.map((w) => (
                         <li key={w.courseId}>
                           <button type="button" className="link-button mono" onClick={() => openCourse(w.courseId)}>{w.courseId}</button>
+                          {w.rating && <span className="small muted" aria-label={`Rated ${w.rating} of 5`}>{w.rating}★</span>}
                           <button type="button" className="link-button small" onClick={() => { const problem = add(w.courseId, null); if (problem) setMessage(problem) }}>+ Add</button>
                         </li>
                       ))}

@@ -1,4 +1,4 @@
-import { Ban, Heart, HeartOff, Sparkles, Minus } from 'lucide-react'
+import { Clock, EyeOff, Heart, Sparkles, Minus } from 'lucide-react'
 import type { PreferenceLevel } from '../../models/profile'
 import type { ReactElement } from 'react'
 import { Badge, type Tone } from '../common/ui'
@@ -7,8 +7,8 @@ export const PREFERENCE_META: Record<PreferenceLevel, { label: string; tone: Ton
   strong: { label: 'Strong interest', tone: 'accent', icon: <Sparkles size={13} /> },
   interested: { label: 'Interested', tone: 'accent', icon: <Heart size={13} /> },
   neutral: { label: 'Neutral', tone: 'neutral', icon: <Minus size={13} /> },
-  low: { label: 'Low interest', tone: 'neutral', icon: <HeartOff size={13} /> },
-  avoid: { label: 'Avoid', tone: 'warn', icon: <Ban size={13} /> },
+  low: { label: 'Maybe later', tone: 'neutral', icon: <Clock size={13} /> },
+  avoid: { label: 'Not interested', tone: 'warn', icon: <EyeOff size={13} /> },
 }
 
 export function PreferenceBadge({ level }: { level: PreferenceLevel }) {

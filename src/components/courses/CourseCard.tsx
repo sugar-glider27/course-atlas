@@ -10,7 +10,7 @@ import { Badge, cx, DeptMark } from '../common/ui'
 import { HistoryBadge, levelLabel, OfferingBadge } from './badges'
 import { PreferenceBadge } from './preferences'
 
-export function CourseCard({ course, term, extra, dense, highlight }: { course: Course; term?: string; extra?: ReactNode; dense?: boolean; highlight?: boolean }) {
+export function CourseCard({ course, term, extra, dense, highlight, footer }: { course: Course; term?: string; extra?: ReactNode; dense?: boolean; highlight?: boolean; footer?: ReactNode }) {
   const { index } = useData()
   const profile = useApp((s) => s.profile)
   const update = useApp((s) => s.update)
@@ -42,6 +42,7 @@ export function CourseCard({ course, term, extra, dense, highlight }: { course: 
         onClick={() => update((p) => void toggleWishlist(p, course.id))}>
         {saved ? <BookmarkCheck size={17} /> : <Bookmark size={17} />}
       </button>
+      {footer && <div className="course-card-footer">{footer}</div>}
     </article>
   )
 }

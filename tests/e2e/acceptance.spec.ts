@@ -190,3 +190,26 @@ test('on a phone, the current page stays visible in the navigation and nothing o
   const select = (await page.getByLabel('Program to explore').boundingBox())!
   expect(select.x + select.width).toBeLessThanOrEqual(box.x + box.width)
 })
+
+test('courses can be hidden for now or for good, and rated by how much you want them', async ({ page }) => {
+  await page.addInitScript(() => { if (!localStorage.getItem('courseatlas:v1:active')) localStorage.setItem('courseatlas:v1:active', 'demo') })
+  await page.goto('/app/#/explorer?q=MATH%20110')
+  const card = page.locator('.course-card').filter({ hasText: 'MATH 110' })
+  await page.getByRole('button', { name: 'Not interested: hide MATH 110' }).click()
+  await expect(card).toHaveCount(0)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(card).toHaveCount(1)
+  await page.getByRole('button', { name: 'Maybe later: hide MATH 110 for now' }).click()
+  await page.getByText(/^Maybe later \(\d\)/).click()
+  await page.getByRole('button', { name: 'Show MATH 110 again' }).click()
+  await page.getByText('Courses', { exact: true }).click()
+  await expect(card).toHaveCount(1)
+
+  await page.goto('/app/#/discover?list=want')
+  const first = page.getByRole('region', { name: 'Your courses' }).locator('.course-code').first()
+  await page.getByRole('button', { name: 'Rate COGS 108 5 of 5' }).click()
+  await expect(first).toHaveText('COGS 108')
+  await page.waitForTimeout(500)
+  await page.reload()
+  await expect(first).toHaveText('COGS 108')
+})

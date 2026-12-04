@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyProfile } from '../../src/models/profile'
-import { addAttempt, historyStatus, removeAttempt, setCoursePreference, toggleWishlist, updateAttempt } from '../../src/state/profileActions'
+import { addAttempt, historyStatus, rateCourse, removeAttempt, setCoursePreference, toggleWishlist, updateAttempt } from '../../src/state/profileActions'
 
 describe('profile actions', () => {
   it('turns a planned course into history in every plan when it is completed', () => {
@@ -45,5 +45,17 @@ describe('profile actions', () => {
     setCoursePreference(p, 'CHEM 6A', 'avoid')
     setCoursePreference(p, 'MUS 6', 'neutral')
     expect(p.preferences.courses).toEqual({ 'CHEM 6A': 'avoid' })
+  })
+})
+
+describe('rating courses', () => {
+  it('saves a rated course to the wishlist, and clearing the rating keeps it there', () => {
+    const p = emptyProfile('personal')
+    rateCourse(p, 'MATH 114', 4)
+    expect(p.wishlist).toMatchObject([{ courseId: 'MATH 114', rating: 4 }])
+    rateCourse(p, 'MATH 114', null)
+    expect(p.wishlist[0]).not.toHaveProperty('rating')
+    rateCourse(p, 'MATH 110', null)
+    expect(p.wishlist).toHaveLength(1)
   })
 })

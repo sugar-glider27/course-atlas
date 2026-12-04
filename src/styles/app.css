@@ -149,7 +149,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: 
 .form-course { font-weight: 600; margin: 0; }
 .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 
-.segmented { display: inline-flex; padding: 2px; border-radius: var(--radius-s); background: var(--surface-2); border: 1px solid var(--border); }
+.segmented { align-self: flex-start; display: inline-flex; padding: 2px; border-radius: var(--radius-s); background: var(--surface-2); border: 1px solid var(--border); }
 .segment { border: 0; background: transparent; padding: 4px 12px; border-radius: 5px; font: inherit; font-size: 13px; color: var(--text-2); cursor: pointer; }
 .segment.is-active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 10%); font-weight: 550; }
 
@@ -182,7 +182,7 @@ code, .mono { font-family: var(--font-mono); font-size: 0.92em; letter-spacing: 
 .load-more { display: flex; justify-content: center; }
 
 .course-card {
-  position: relative; display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m);
+  position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m);
   transition: border-color 100ms, box-shadow 100ms;
 }
 .course-card:hover { border-color: var(--border-strong); box-shadow: 0 1px 3px rgb(0 0 0 / 6%); }
@@ -630,3 +630,11 @@ div.history-main { cursor: default; }
 .discover-section + .discover-section { margin-top: 28px; }
 .discover-section header h2 { font-size: 17px; font-weight: 650; margin: 0; }
 .discover-section header .hint { margin: 2px 0 0; }
+
+.course-card-footer { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 14px 10px; }
+.card-action { display: inline-flex; align-items: center; gap: 4px; padding: 3px 0; border: 0; background: none; font: inherit; font-size: 12px; color: var(--text-3); cursor: pointer; }
+.card-action:hover { color: var(--text); text-decoration: underline; }
+.stars { display: inline-flex; }
+.star { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; color: var(--text-3); cursor: pointer; border-radius: var(--radius-s); }
+.star:hover { background: var(--surface-hover); }
+.star.is-on { color: var(--warn); }
