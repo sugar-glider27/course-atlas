@@ -20,10 +20,10 @@ export interface CatalogIndex {
 type Names = z.infer<typeof NamesFile>['courses']
 
 /** A course outside the main dataset: it can be recorded and planned, but is not in the Explorer. */
-function nameOnly([id, title, units, level, repeatable, prerequisites, prerequisiteVerification, prerequisiteText]: Names[number]): Course {
+function nameOnly([id, title, units, level, repeatable, prerequisites, prerequisiteVerification, prerequisiteText, remoteVariantOf]: Names[number]): Course {
   return {
     id, department: id.split(' ')[0], number: id.split(' ')[1], title, units, level, catalogStatus: 'listed',
-    prerequisites, prerequisiteVerification, prerequisiteNotes: [], prerequisiteText, crossListedIds: [], sequenceIds: [],
+    prerequisites, prerequisiteVerification, prerequisiteNotes: [], prerequisiteText, remoteVariantOf, crossListedIds: [], sequenceIds: [],
     restrictionText: [], creditExclusionText: [], repeatableText: repeatable ? ['May be repeated for credit; see the catalog.'] : [],
     tags: [], topics: [], tier: 'referenced', sources: [],
   }
@@ -33,6 +33,13 @@ export function prereqCourseIds(expr: Prereq, out = new Set<string>()): Set<stri
   if (expr.type === 'course') out.add(expr.courseId)
   else if (expr.type === 'all' || expr.type === 'any') for (const c of expr.children) prereqCourseIds(c, out)
   return out
+}
+
+/** A course together with its remote or original version ("CSE 158" and "CSE 158R"), as linked in the data. */
+export function versionsOf(id: string, byId: Map<string, Course>): string[] {
+  const original = byId.get(id)?.remoteVariantOf
+  if (original) return [id, original]
+  return byId.get(`${id}R`)?.remoteVariantOf === id ? [id, `${id}R`] : [id]
 }
 
 interface Entry { course: Course; code: string; compact: string; title: string; words: string[]; text: string }

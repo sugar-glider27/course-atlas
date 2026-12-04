@@ -72,7 +72,7 @@ function CourseDetail({ course }: { course: Course }) {
         <h2>{course.title ?? 'Not in the 2026-27 catalog'}</h2>
         <p className="detail-meta">{unitsLabel(course.units)} units · {levelLabel(course.level)} · {course.department}</p>
         <div className="detail-badges">
-          <HistoryBadge status={historyStatus(profile, course.id)} />
+          <HistoryBadge status={historyStatus(profile, course.id, index.byId)} />
           {course.catalogStatus === 'not-in-catalog' && <Badge tone="warn">{course.title ? 'Not in the General Catalog yet: details come from the department' : 'Provisional: listed by a department or program but not in the catalog'}</Badge>}
           {course.level === 'graduate' && <Badge tone="info" title="Meeting academic prerequisites does not mean an undergraduate may enroll">Graduate course</Badge>}
           {course.tags.map((t) => <Badge key={t}>{t}</Badge>)}
@@ -140,7 +140,7 @@ function CourseDetail({ course }: { course: Course }) {
 
       <section className="detail-section">
         <div className="section-title-row"><h3>Prerequisites as listed</h3><VerificationBadge course={course} /></div>
-        <PrereqTree expr={course.prerequisites} known={(id) => index.byId.has(id)} statusOf={(id) => historyStatus(profile, id)} />
+        <PrereqTree expr={course.prerequisites} known={(id) => index.byId.has(id)} statusOf={(id) => historyStatus(profile, id, index.byId)} />
         {course.prerequisiteText && (
           <details className="disclosure">
             <summary>Catalog wording and parsing notes</summary>
@@ -209,7 +209,7 @@ function AddToPlan({ course }: { course: Course }) {
   const plan = profile.plans.find((p) => p.id === profile.activePlanId) ?? profile.plans[0]
   const placed = plan.placements.filter((p) => p.courseId === course.id)
   const [problem, setProblem] = useState<string | null>(null)
-  const status = historyStatus(profile, course.id)
+  const status = historyStatus(profile, course.id, index.byId)
   const options = [...plan.terms.map((t) => ({ value: t, label: termLabel(t) })), { value: 'none', label: 'Might take' }]
   const edit = (label: string, recipe: (draft: typeof plan) => void) => updatePlan(label, (p) => { const d = p.plans.find((x) => x.id === plan.id); if (d) recipe(d) })
   return (

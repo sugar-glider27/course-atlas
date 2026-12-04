@@ -2,6 +2,8 @@
  * Profile mutations as plain functions on a draft copy. The store clones the profile, applies
  * one of these, stamps updatedAt and saves. Keeping them pure makes them unit-testable.
  */
+import { versionsOf } from '../data/indexes'
+import type { Course } from '../models/catalog'
 import { newId, type Attempt, type PreferenceLevel, type Profile, type ProgramSelection } from '../models/profile'
 
 export type AttemptInput = Omit<Attempt, 'id'>
@@ -93,8 +95,9 @@ export function attemptsFor(p: Profile, courseId: string): Attempt[] {
 export type HistoryStatus = 'completed' | 'in-progress' | 'failed' | 'withdrawn' | null
 
 /** The most meaningful status of a course in the student's history: completed > in progress > failed > withdrawn. */
-export function historyStatus(p: Profile, courseId: string): HistoryStatus {
-  const statuses = new Set(attemptsFor(p, courseId).map((a) => a.status))
+/** Whether a course was taken. Its remote or original version counts as the same course. */
+export function historyStatus(p: Profile, courseId: string, byId: Map<string, Course>): HistoryStatus {
+  const statuses = new Set(versionsOf(courseId, byId).flatMap((id) => attemptsFor(p, id)).map((a) => a.status))
   for (const s of ['completed', 'in-progress', 'failed', 'withdrawn'] as const) if (statuses.has(s)) return s
   return null
 }

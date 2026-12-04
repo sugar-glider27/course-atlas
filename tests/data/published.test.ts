@@ -6,6 +6,7 @@ import { buildIndex } from '../../src/data/indexes'
 import { buildContext } from '../../src/engine/prerequisites/context'
 import { evaluateCourseEligibility } from '../../src/engine/prerequisites/evaluate'
 import { emptyProfile } from '../../src/models/profile'
+import { historyStatus } from '../../src/state/profileActions'
 import { CatalogFile, GeFile, MetadataFile, NamesFile, OfferingsFile } from '../../src/models/catalog'
 import { ProgramsFileV2 } from '../../src/models/programs'
 import { isTermId, sortTerms } from '../../src/models/terms'
@@ -84,4 +85,13 @@ it('asks for no check on CHIN 100CN when CHIN 100BN is planned the quarter befor
   }
   expect(check([['CHIN 100BN', '2027-WI']])).toBe('per-plan')
   expect(check([])).toBe('needs-verification') // department approval is still possible
+})
+
+it('treats a remote course as taken when the original was taken, but not a different course with an R', () => {
+  const index = buildIndex(CatalogFile.parse(read('catalog.json')).courses, [], NamesFile.parse(read('names.json')).courses)
+  const p = emptyProfile('personal')
+  p.attempts = ['CSE 158', 'DSC 80R', 'MUS 132'].map((courseId, i) => ({ id: `a${i}`, courseId, termId: null, status: 'completed', credit: 'ucsd' }))
+  expect(historyStatus(p, 'CSE 158R', index.byId)).toBe('completed')
+  expect(historyStatus(p, 'DSC 80', index.byId)).toBe('completed')
+  expect(historyStatus(p, 'MUS 132R', index.byId)).toBeNull()
 })

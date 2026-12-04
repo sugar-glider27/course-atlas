@@ -2,6 +2,7 @@
  * Derived academic results, computed from the public data and the profile and never stored.
  * Memoized per profile version so typing or opening panels doesn't recompute everything.
  */
+import { versionsOf } from '../data/indexes'
 import { useMemo } from 'react'
 import { useData } from '../data/DataContext'
 import { buildContext, type StudentContext } from '../engine/prerequisites/context'
@@ -38,7 +39,7 @@ export function useDerived(): Derived {
     const strategicCache = new Map<string, Map<string, StrategicSuggestion>>()
     const taken = new Set(profile.attempts.filter((a) => a.courseId && (a.status === 'completed' || a.status === 'in-progress')).map((a) => a.courseId!))
     const planned = new Set(plan?.placements.map((p) => p.courseId) ?? [])
-    const isDoneOrPlanned = (id: string) => taken.has(id) || planned.has(id)
+    const isDoneOrPlanned = (id: string) => versionsOf(id, index.byId).some((v) => taken.has(v) || planned.has(v))
     let views: ReturnType<Derived['programViews']> | null = null
     const programViews = () => {
       if (!views) {

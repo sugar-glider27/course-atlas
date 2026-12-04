@@ -15,7 +15,7 @@ export function CourseCard({ course, term, extra, dense, highlight, footer }: { 
   const profile = useApp((s) => s.profile)
   const update = useApp((s) => s.update)
   const saved = isWishlisted(profile, course.id)
-  const status = historyStatus(profile, course.id)
+  const status = historyStatus(profile, course.id, index.byId)
   const preference = profile.preferences.courses[course.id]
   return (
     <article className={cx('course-card', dense && 'is-dense', highlight && 'is-highlighted')}>

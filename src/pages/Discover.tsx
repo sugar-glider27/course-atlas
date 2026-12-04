@@ -57,7 +57,7 @@ export function Discover() {
   const shown = recs.filter((r) => visible(r, list))
   // Want to take: the student's own list is always complete, whatever the filters.
   const recById = new Map(recs.map((r) => [r.course.id, r]))
-  const wanted = list === 'want' ? profile.wishlist.map((w) => w.courseId).filter((id) => !['completed', 'in-progress'].includes(historyStatus(profile, id) ?? '')) : []
+  const wanted = list === 'want' ? profile.wishlist.map((w) => w.courseId).filter((id) => !['completed', 'in-progress'].includes(historyStatus(profile, id, index.byId) ?? '')) : []
   // Required: courses with a core requirement first, then those that only fill electives or GE.
   const isCore = (r: Recommendation) => r.requirementHits.some((h) => !h.aggregate && !h.elective && (!program || h.programId === program))
   const sections = list === 'required'

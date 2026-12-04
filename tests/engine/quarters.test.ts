@@ -62,7 +62,7 @@ describe('recording any course', () => {
   })
 
   it('finds courses outside the main dataset when adding, but not in the Explorer', () => {
-    const index = buildIndex(courses, [], [['CHIN 10AN', 'First-Year Chinese', 5, 'lower', false, { type: 'none' }, 'auto-parsed', null]])
+    const index = buildIndex(courses, [], [['CHIN 10AN', 'First-Year Chinese', 5, 'lower', false, { type: 'none' }, 'auto-parsed', null, null]])
     expect(index.search('chin 10an')).toEqual([])
     expect(index.searchAll('chin 10an')[0]).toMatchObject({ id: 'CHIN 10AN', units: 5 })
     expect(index.byId.has('CHIN 10AN')).toBe(true)

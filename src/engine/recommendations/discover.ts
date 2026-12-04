@@ -8,6 +8,7 @@
 import type { Course, Offering } from '../../models/catalog'
 import type { PreferenceLevel, Profile } from '../../models/profile'
 import { compareTerms, sortTerms, termLabel } from '../../models/terms'
+import { versionsOf } from '../../data/indexes'
 import type { StudentContext } from '../prerequisites/context'
 import { evaluateCourseEligibility, type Eligibility, type EligibilityState } from '../prerequisites/evaluate'
 import type { StrategicSuggestion } from '../prerequisites/unlocks'
@@ -71,8 +72,8 @@ export function interestFor(course: Course, profile: Profile): { level: Preferen
   return signals.sort((a, b) => LEVEL_SCORE[a.level] - LEVEL_SCORE[b.level])[0]
 }
 
-function historyOf(profile: Profile, id: string) {
-  return profile.attempts.filter((a) => a.courseId === id).map((a) => a.status)
+function historyOf(profile: Profile, ids: string[]) {
+  return profile.attempts.filter((a) => a.courseId && ids.includes(a.courseId)).map((a) => a.status)
 }
 
 export function discover(input: DiscoverInput): Recommendation[] {
@@ -83,8 +84,10 @@ export function discover(input: DiscoverInput): Recommendation[] {
   const latestDataTerm = dataTerms.length ? dataTerms[dataTerms.length - 1] : target
   const out: Recommendation[] = []
 
+  const byId = new Map(input.courses.map((c) => [c.id, c]))
+
   for (const course of input.courses) {
-    const history = historyOf(profile, course.id)
+    const history = historyOf(profile, versionsOf(course.id, byId))
     const repeatable = course.repeatableText.length > 0
     if (!repeatable && (history.includes('completed') || history.includes('in-progress'))) continue
     const wishlisted = wish.has(course.id)

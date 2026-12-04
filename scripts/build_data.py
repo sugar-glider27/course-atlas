@@ -218,6 +218,17 @@ def load_programs(ge: dict, everything: dict) -> tuple[list[dict], set[str], lis
     return programs, referenced, errors
 
 
+def remote_of(cid: str, everything: dict) -> str | None:
+    """The original of a remote course. An R suffix alone isn't enough: MUS 132R and MUS 132 are different courses."""
+    original = cid[:-1]
+    if not cid.endswith("R") or original not in everything:
+        return None
+
+    def title(i: str) -> str:
+        return re.sub(r"[^a-z0-9]+", " ", (everything[i]["title"] or "").lower()).strip()
+    return original if title(cid) and title(cid) == title(original) else None
+
+
 PREVIOUS = re.compile(r"^previous course or (?P<other>department approval through placement interview|consent of instructor)\.")
 
 
@@ -308,7 +319,7 @@ def build() -> tuple[dict, dict, list[str]]:
             "level": c["level"], "catalogStatus": "listed", "prerequisites": expr, "prerequisiteVerification": status,
             "prerequisiteNotes": notes, "prerequisiteText": c["prerequisiteText"],
             "crossListedIds": c["crossListedIds"], "sequenceIds": c.get("sequenceIds", []),
-            "remoteVariantOf": c.get("remoteVariantOf"),
+            "remoteVariantOf": remote_of(cid, everything),
             "restrictionText": c["restrictionText"], "creditExclusionText": c["creditExclusionText"],
             "repeatableText": c["repeatableText"], "tags": [], "topics": tag(c["department"], c["title"]),
             "tier": "core" if c["department"] in CORE else "referenced",
@@ -396,7 +407,7 @@ def build() -> tuple[dict, dict, list[str]]:
         "ge.json": ge,
         # Every other undergraduate course: enough to record and plan it. These stay out of the Explorer.
         "names.json": {"schemaVersion": 1, "catalogYear": catalog["catalogYear"], "courses": [
-            [cid, c["title"], c["units"], c["level"], bool(c["repeatableText"]), *parse_course(cid, everything)[:2], c["prerequisiteText"]]
+            [cid, c["title"], c["units"], c["level"], bool(c["repeatableText"]), *parse_course(cid, everything)[:2], c["prerequisiteText"], remote_of(cid, everything)]
             for cid, c in sorted(everything.items()) if cid not in known and c["level"] in ("lower", "upper") and COURSE_ID.match(cid)]},
         "programs.json": {"schemaVersion": 2, "programs": programs, "policies": load("data/programs/policies.json")},
         "metadata.json": metadata,

@@ -67,7 +67,7 @@ export function Explorer() {
       if (f.term && !(offerings ?? []).some((o) => o.termId === f.term && o.status !== 'not-offered')) return false
       if (f.avail === 'listed' && upcomingOfferings(offerings, profile.currentTerm).length === 0) return false
       if (f.avail === 'unknown' && upcomingOfferings(offerings, profile.currentTerm).length > 0) return false
-      const status = historyStatus(profile, c.id)
+      const status = historyStatus(profile, c.id, index.byId)
       if (f.mine === 'not-taken' && (status === 'completed' || status === 'in-progress')) return false
       if (f.mine === 'completed' && status !== 'completed') return false
       if (f.mine === 'in-progress' && status !== 'in-progress') return false

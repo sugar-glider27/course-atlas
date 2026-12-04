@@ -50,7 +50,7 @@ Open <http://127.0.0.1:5173/app/>. The documentation page is at `/`. There is no
 courses in **My Courses**, or choose **Explore the demo profile** on Home.
 
 ```bash
-npm test            # 214 Vitest tests: engines, storage, data contract
+npm test            # 215 Vitest tests: engines, storage, data contract
 npm run test:py     # Python tests for the data pipeline
 npm run test:e2e    # browser tests of the main workflow (builds first; needs Playwright's Chromium)
 npm run build       # strict typecheck and production build in dist/

@@ -9,7 +9,7 @@ describe('profile actions', () => {
     for (const plan of p.plans) plan.placements.push({ id: `x_${plan.id}`, courseId: 'MATH 180A', termId: '2027-WI' })
     addAttempt(p, { courseId: 'MATH 180A', termId: '2027-WI', status: 'completed', credit: 'ucsd' })
     expect(p.plans.every((plan) => plan.placements.length === 0)).toBe(true)
-    expect(historyStatus(p, 'MATH 180A')).toBe('completed')
+    expect(historyStatus(p, 'MATH 180A', new Map())).toBe('completed')
   })
 
   it('keeps a failed attempt without removing future plans', () => {
@@ -17,14 +17,14 @@ describe('profile actions', () => {
     p.plans[0].placements.push({ id: 'x', courseId: 'MATH 109', termId: '2027-SP' })
     addAttempt(p, { courseId: 'MATH 109', termId: '2026-FA', status: 'failed', grade: 'F', credit: 'ucsd' })
     expect(p.plans[0].placements).toHaveLength(1)
-    expect(historyStatus(p, 'MATH 109')).toBe('failed')
+    expect(historyStatus(p, 'MATH 109', new Map())).toBe('failed')
   })
 
   it('reports the strongest status across repeated attempts', () => {
     const p = emptyProfile('personal')
     const first = addAttempt(p, { courseId: 'MATH 20C', termId: '2025-FA', status: 'withdrawn', grade: 'W', credit: 'ucsd' })
     addAttempt(p, { courseId: 'MATH 20C', termId: '2026-WI', status: 'completed', grade: 'B', credit: 'ucsd' })
-    expect(historyStatus(p, 'MATH 20C')).toBe('completed')
+    expect(historyStatus(p, 'MATH 20C', new Map())).toBe('completed')
     removeAttempt(p, first)
     expect(p.attempts).toHaveLength(1)
   })

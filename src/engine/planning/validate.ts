@@ -5,7 +5,7 @@
  */
 import type { Course, Offering } from '../../models/catalog'
 import type { Plan, PlanSlot, Profile } from '../../models/profile'
-import { nominalUnits } from '../../data/indexes'
+import { nominalUnits, versionsOf } from '../../data/indexes'
 import { compareTerms, sortTerms, termLabel } from '../../models/terms'
 import type { StudentContext } from '../prerequisites/context'
 import { evaluateCourseEligibility, type EvalNode } from '../prerequisites/evaluate'
@@ -110,9 +110,7 @@ export function validatePlan(input: ValidationInput): PlanIssue[] {
     if (!repeatable && (counts.get(p.courseId) ?? 0) > 1) issues.push({ ...at, severity: 'error', kind: 'duplicate', message: `${p.courseId} is planned more than once.` })
 
     // Duplicate credit: cross-listed twins, remote twins and reviewed credit exclusions.
-    const twins = new Set([...course.crossListedIds, ...(course.reviewedCreditExclusions ?? [])])
-    if (course.remoteVariantOf) twins.add(course.remoteVariantOf)
-    if (byId.has(`${p.courseId}R`)) twins.add(`${p.courseId}R`)
+    const twins = new Set([...versionsOf(p.courseId, byId), ...course.crossListedIds, ...(course.reviewedCreditExclusions ?? [])])
     for (const twin of twins) {
       if (twin !== p.courseId && takenOrPlanned(twin)) {
         issues.push({ ...at, severity: 'error', kind: 'duplicate-credit', message: `${p.courseId} duplicates credit with ${twin}, which is ${history.get(twin)?.has('completed') ? 'completed' : history.get(twin)?.has('in-progress') ? 'in progress' : 'also planned'}.` })
