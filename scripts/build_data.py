@@ -218,6 +218,14 @@ def load_programs(ge: dict, everything: dict) -> tuple[list[dict], set[str], lis
     return programs, referenced, errors
 
 
+def seminar_repeats(course: dict) -> list[str]:
+    """First-year seminars (number 87) are one campus-wide program: students may complete up to four, none repeated.
+    Only some catalog entries say so (PHYS 87, ASTR 87, SIO 87), so the rule is applied to every first-year seminar."""
+    if course["repeatableText"] or course["number"] != "87" or not re.search(r"first-year.*seminar", course["title"], re.I):
+        return course["repeatableText"]
+    return ["Students may complete up to four first-year seminars, each on a different topic (stated in the PHYS 87, ASTR 87 and SIO 87 catalog entries)."]
+
+
 def remote_of(cid: str, everything: dict) -> str | None:
     """The original of a remote course. An R suffix alone isn't enough: MUS 132R and MUS 132 are different courses."""
     original = cid[:-1]
@@ -261,7 +269,7 @@ def build() -> tuple[dict, dict, list[str]]:
     department_courses = load("data/catalog/overrides/department-courses.json")
     offerings = load("data/offerings/generated/offerings.json")
     ge = load("data/ge/generated/seventh-first-year.json")
-    everything = {c["id"]: c for c in catalog["courses"]}
+    everything = {c["id"]: {**c, "repeatableText": seminar_repeats(c)} for c in catalog["courses"]}
     errors: list[str] = []
     tag = topic_tagger()
     programs, program_refs, program_errors = load_programs(ge, everything)

@@ -16,6 +16,12 @@
       "sourceType": "catalog",
       "catalogYear": "2024-25",
       "retrievedAt": "2026-11-29"
+    },
+    "department": {
+      "title": "Data Science Major Requirements, HDSI",
+      "url": "https://datascience.ucsd.edu/current-students/major-requirements/",
+      "sourceType": "department",
+      "retrievedAt": "2026-12-03"
     }
   },
   "defaults": {
@@ -28,7 +34,8 @@
   "notes": [
     "The major consists of 112 units: 52 lower-division and 60 upper-division.",
     "Lower-division courses must be taken for a letter grade with a C– or better. Upper-division courses need a letter grade unless offered P/NP only, and a C– or better.",
-    "Remote “R” versions of DSC courses are accepted here as the same course. Confirm with HDSI if unsure."
+    "Remote “R” versions are accepted: the department page says they may be substituted.",
+    "At most 12 units of courses offered only P/NP may count (department page). The app does not check this."
   ],
   "requirements": [
     {
@@ -258,7 +265,10 @@
                 "from": [
                   "POLI 5",
                   "POLI 5D",
-                  "ECON 5"
+                  "ECON 5",
+                  "POLI 5R",
+                  "POLI 5DR",
+                  "ECON 5R"
                 ]
               },
               {
@@ -286,7 +296,11 @@
       "notes": [
         "The Social Sciences option is read as one of POLI 5, POLI 5D or ECON 5, together with POLI 30 (or its D version, which the catalog also lists). The catalog sentence has no inner parentheses; the project owner confirmed this grouping on 2026-11-30."
       ],
-      "verification": "verified"
+      "verification": "verified",
+      "sourceIds": [
+        "catalog",
+        "department"
+      ]
     },
     {
       "id": "ud-statistics",
@@ -315,10 +329,18 @@
         "count": 1,
         "from": {
           "courses": [
-            "MATH 189"
+            "MATH 189",
+            "DSC 152"
           ]
         }
-      }
+      },
+      "sourceIds": [
+        "catalog",
+        "department"
+      ],
+      "notes": [
+        "The 2024-25 catalog lists only MATH 189. The department page, which sets no entry year for this, and the current catalog say “MATH 189 or DSC 152”. Check that your degree audit accepts DSC 152."
+      ]
     },
     {
       "id": "ud-100",
@@ -408,10 +430,15 @@
         "from": {
           "courses": [
             "DSC 148",
-            "CSE 158"
+            "CSE 158",
+            "CSE 158R"
           ]
         }
-      }
+      },
+      "sourceIds": [
+        "catalog",
+        "department"
+      ]
     },
     {
       "id": "ud-capstone",
@@ -488,12 +515,14 @@
             "MGT 153",
             "PHIL 174",
             "POLI 117",
+            "POLI 117R",
             "POLI 170A",
             "POLI 171",
             "POLI 172",
             "POLI 173",
             "PSYC 106",
             "SIO 109",
+            "SIO 109R",
             "SIO 132",
             "SOCI 102",
             "SOCI 103M",
@@ -512,12 +541,29 @@
             "USP 180"
           ],
           "exclude": [
+            "DSC 100",
+            "DSC 102",
+            "DSC 106",
+            "DSC 140A",
+            "DSC 140B",
+            "DSC 148",
+            "DSC 152",
+            "DSC 180A",
+            "DSC 180B",
             "DSC 197",
             "DSC 198",
             "DSC 199"
           ]
         }
-      }
+      },
+      "sourceIds": [
+        "catalog",
+        "department"
+      ],
+      "notes": [
+        "DSC courses listed for core requirements or the senior project cannot count as electives, even if you did not use them there (department page).",
+        "MATH 181A is both a core option and on the department's elective list. Confirm with HDSI before counting it as an elective after MATH 183 or ECON 120A."
+      ]
     },
     {
       "id": "review",

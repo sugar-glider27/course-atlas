@@ -79,13 +79,21 @@ describe('suggestions for the 2024-25 majors', () => {
     const kind = (id: string, requirement: string) => h.get(id)!.find((x) => x.requirementId === requirement)!.elective
     expect(kind('DSC 102', 'ud-102')).toBe(false)
     expect(kind('DSC 148', 'ud-mining')).toBe(false)
-    expect(kind('DSC 148', 'ud-electives')).toBe(true)
+    expect(kind('DSC 104', 'ud-electives')).toBe(true)
   })
 })
 
 describe('2024-25 Data Science (owner-confirmed readings)', () => {
   it('accepts MATH 31BH for multivariable calculus', () => {
     expect(evaluate('data-science', [['MATH 31BH']])['ld-calc-c'].state).toBe('complete')
+  })
+
+  // Source: datascience.ucsd.edu/current-students/major-requirements/ (retrieved 2026-12-03).
+  it('accepts DSC 152 in place of MATH 189, and no unused core option as an elective', () => {
+    expect(evaluate('data-science', [['DSC 152']])['ud-189'].state).toBe('complete')
+    const both = evaluate('data-science', [['MATH 189'], ['DSC 152'], ['DSC 140A'], ['CSE 150A']])
+    expect(both['ud-electives'].allocated).toEqual([])
+    expect(evaluate('data-science', [['POLI 117R']])['ud-electives'].allocated.map((c) => c.courseId)).toEqual(['POLI 117R'])
   })
 
   it('reads the Social Sciences domain as (POLI 5, 5D or ECON 5) and POLI 30', () => {

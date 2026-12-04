@@ -22,7 +22,7 @@ const LISTS: { id: ListName; label: string }[] = [
   { id: 'want', label: 'Want to take' },
   { id: 'can', label: 'Can take' },
 ]
-const LIMIT = 60
+const LIMIT = 100
 
 export function Discover() {
   const { index, metadata } = useData()
@@ -31,14 +31,15 @@ export function Discover() {
   const { query } = useRoute()
   const term = query.get('term') ?? derived.nextTerm
   const list = (query.get('list') as ListName) || 'can'
-  // Offering data covers only some departments, so a GE focus defaults to every offering status.
-  const geFocus = query.get('list') === 'required' && query.get('program') === 'seventh'
-  const avail = query.get('avail') ?? (geFocus ? 'all' : 'listed')
+  // Few departments publish schedules early, so requirement options are shown whether or not they are listed yet.
+  const availFor = (l: ListName) => query.get('avail') ?? (l === 'required' ? 'all' : 'listed')
+  const avail = availFor(list)
   const elig = (query.get('elig') ?? 'all') as 'all' | EligibilityState
   const mode = query.get('mode') === 'plan' ? 'plan' : 'completed'
   const grad = query.get('grad') === '1'
   const program = query.get('program') ?? ''
   const programOptions = derived.programViews().filter((v) => !v.missing && v.view.program.type !== 'university').map((v) => ({ id: v.programId, name: `${v.view.program.name}${v.hypothetical ? ' (hypothetical)' : ''}` }))
+  const college = derived.programViews().find((v) => !v.missing && v.view.program.type === 'college')
   const reveal = query.get('reveal') === '1'
   const terms = termRange(profile.currentTerm, nextTerm(nextTerm(nextTerm(nextTerm(nextTerm(profile.currentTerm))))), { includeSummer: false })
 
@@ -50,9 +51,10 @@ export function Discover() {
 
   const visible = (r: Recommendation, l: ListName) =>
     r.lists.has(l) && (reveal || !r.hiddenByAvoid) &&
-    (avail === 'all' || r.offering === avail || (l === 'want' && r.wishlisted && avail === 'listed')) &&
+    (availFor(l) === 'all' || r.offering === availFor(l) || (l === 'want' && r.wishlisted && availFor(l) === 'listed')) &&
     (l !== 'can' || elig === 'all' || r.eligibility.state === elig) &&
-    (l !== 'required' || !program || r.requirementHits.some((h) => h.programId === program && !h.aggregate))
+    // General education has hundreds of options, so it is listed only when chosen in the program filter.
+    (l !== 'required' || r.requirementHits.some((h) => !h.aggregate && (program ? h.programId === program : h.programId !== college?.programId)))
   const counts = Object.fromEntries(LISTS.map(({ id }) => [id, recs.filter((r) => visible(r, id)).length])) as Record<ListName, number>
   const shown = recs.filter((r) => visible(r, list))
   // Want to take: the student's own list is always complete, whatever the filters.
@@ -63,7 +65,7 @@ export function Discover() {
   const sections = list === 'required'
     ? [
         { title: 'Core courses', hint: 'Specific courses your programs require, and the sequences you chose.', recs: shown.filter(isCore) },
-        { title: 'Electives', hint: 'Courses you pick from a longer list, including general education.', recs: shown.filter((r) => !isCore(r)) },
+        { title: 'Electives', hint: 'Courses you pick from a longer list. Only MATH, DSC and CSE publish schedules early, so most others show “Unknown”.', recs: shown.filter((r) => !isCore(r)) },
       ].filter((s) => s.recs.length > 0)
     : list === 'want'
       ? [{ title: 'Suggestions', hint: 'Based on your interests. Use the bookmark to add one to your list.', recs: shown.filter((r) => !r.wishlisted) }].filter((s) => s.recs.length > 0)
@@ -111,15 +113,12 @@ export function Discover() {
 
       <p className="hint legend">* Based on prerequisite data that needs review. “Tentative” means listed in a department's planned schedule; “unknown” means no listing is published, not that the course won't be offered.</p>
 
-      {geFocus && (
-        <div className="callout">Offering data is published only for MATH, DSC and CSE, so most GE courses show “No published listing”. That means unknown, not unavailable. Check the Schedule of Classes for the quarter you plan.</div>
-      )}
-
       {list === 'required' && (
         <div className="callout">
           {noPrograms
             ? <>Choose your majors and minors in <a href={href('/settings')}>Profile & Settings</a> to see requirement options.</>
-            : <>Courses that could satisfy a requirement that is not yet {mode === 'plan' ? 'covered by your plan' : 'complete, counting this quarter’s courses'}, using the catalog year chosen for each program. See <a href={href('/requirements')}>Requirements</a> for how your courses are allocated.</>}
+            : <>Courses that could satisfy a requirement that is not yet {mode === 'plan' ? 'covered by your plan' : 'complete, counting this quarter’s courses'}, using the catalog year chosen for each program. See <a href={href('/requirements')}>Requirements</a> for how your courses are allocated.
+              {college && !program && <> General education courses are in <button type="button" className="link-button" onClick={() => setQuery({ program: college.programId })}>their own list</button>.</>}</>}
         </div>
       )}
 

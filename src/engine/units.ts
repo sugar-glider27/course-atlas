@@ -39,11 +39,11 @@ export function computeUnitTotals(profile: Profile, byId: Map<string, Course>): 
     if (a.courseId) {
       const repeatable = (course?.repeatableText.length ?? 0) > 0
       if (!repeatable && identity(a.courseId).some((id) => credited.has(id))) {
-        t.notes.push(`${a.courseId} earns units once even though it appears more than once (or alongside a cross-listed course).`)
+        t.notes.push(`${a.courseId} is recorded more than once, or together with its cross-listed course, so its units count only once.`)
         continue
       }
       if (repeatable && credited.has(a.courseId) && !t.notes.some((n) => n.startsWith(a.courseId!))) {
-        t.notes.push(`${a.courseId} is repeatable; repeat limits are not checked yet.`)
+        t.notes.push(`${a.courseId} can be repeated, so every time counts. The app doesn't check the catalog's limit on repeats.`)
       }
       credited.add(a.courseId)
     }
