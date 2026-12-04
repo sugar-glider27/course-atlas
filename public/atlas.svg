@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <!-- Generated from assets/icon/atlas.svg with rounded corners for favicons and in-app use. -->
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f7562"/>
-      <stop offset="1" stop-color="#14503f"/>
-    </linearGradient>
-  </defs>
-  <rect width="48" height="48" rx="11" fill="url(#bg)"/>
-  <g id="glyph" fill="none" stroke="#f3ffeb" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
-    <path d="m8 33 12-20 5 8 4-6 12 18H8Z"/>
-    <path d="m16.5 19 4 3 3-3M13 33l12-12 7 12"/>
+  <!-- Same as assets/icon/atlas.svg, with rounded corners for favicons and in-app use. -->
+  <rect width="48" height="48" rx="11" fill="#14315c"/>
+  <g id="glyph">
+    <path d="M13.5 23.5v8.5c0 3.2 4.7 5.5 10.5 5.5s10.5-2.3 10.5-5.5v-8.5L24 29z" fill="#e0a526"/>
+    <path d="M24 10.5 43 19.5 24 28.5 5 19.5z" fill="#ffcd4a"/>
+    <path d="M39.5 21.5v9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="39.5" cy="32.5" r="2.7" fill="#fff"/>
   </g>
 </svg>
