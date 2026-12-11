@@ -135,3 +135,10 @@ To add or correct a program, see "Adding or correcting academic rules" in [AGENT
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): the full product specification
 - [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md): architecture, decisions, milestone status, what's next
 - [AGENTS.md](AGENTS.md): rules and conventions for contributors and AI agents
+
+## Acknowledgements
+
+CourseAtlas was built with the help of an AI coding agent, [Claude Code](https://claude.com/claude-code), under my guidance. I
+wrote the specification, made the design and scope decisions, checked the requirement readings against UC San
+Diego's sources, and tested the app on my own plans. The agent wrote most of the code, data scripts and tests
+under the rules in [AGENTS.md](AGENTS.md).
