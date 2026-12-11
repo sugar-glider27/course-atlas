@@ -162,6 +162,15 @@ test('a student can set up, discover, plan, back up and restore', async ({ page,
   expect(problems).toEqual([])
 })
 
+test('choosing the demo student on a first visit keeps the demo after the dialog closes and after a reload', async ({ page }) => {
+  await page.goto('/app/')
+  await page.getByRole('button', { name: /Explore a demo student/ }).click()
+  await expect(page.getByRole('heading', { name: 'Welcome to the demo' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Welcome to the demo' })).toBeVisible()
+  await expect(page.getByRole('dialog')).toBeHidden()
+})
+
 test('a card can be moved to another quarter with only the keyboard', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('courseatlas:v1:active', 'demo'))
   await page.goto('/app/#/plan')

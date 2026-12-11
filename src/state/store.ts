@@ -146,6 +146,8 @@ export const useApp = create<AppState>((set, get) => {
       if (loaded.fresh && !loaded.issue?.blockSave) schedule()
     },
     finishWelcome: (kind) => {
+      // Closing the dialog also fires its close handler, so only the first choice counts.
+      if (!get().firstVisit) return
       if (kind !== get().kind) get().switchTo(kind)
       else storage.setActiveKind(kind)
       set({ firstVisit: false })
