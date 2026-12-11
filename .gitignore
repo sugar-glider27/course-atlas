@@ -11,3 +11,6 @@ __pycache__/
 .venv/
 data/raw/
 *.tsbuildinfo
+
+# Original screenshots with personal academic history; only the redacted copies in public/story are published.
+public/goal-screenshots/

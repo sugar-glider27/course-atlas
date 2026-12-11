@@ -7,6 +7,24 @@ plan the courses you could take, with an explanation for every result.
 > *Don't just tell students what they need to take to graduate. Help them discover everything they could
 > learn before they graduate.*
 
+## Why I built it
+
+I built CourseAtlas for myself. I'm studying Applied Mathematics and Data Science, and I used to plan both majors,
+a possible minor and general education in one spreadsheet that grew to fourteen tabs of checklists, overlap
+tables, star ratings and copied catalog text. Every change meant updating several tabs by hand and hoping I
+hadn't missed a rule. CourseAtlas does that bookkeeping, so I can focus on deciding what I actually want to learn. With not much time left in my undergrad, I want to be sure I take every course that's important and interesting to me.
+More tabs are on the
+[project page](https://sugar-glider27.github.io/course-atlas/#before).
+
+<p>
+  <img src="public/story/priority-list.png" alt="A final priority list of about twenty courses, shaded by priority." width="49%">
+  <img src="public/story/requirement-checklists.png" alt="Hand-made tables dividing courses between majors, next to requirement checklists." width="49%">
+</p>
+<p>
+  <img src="public/story/wishlist-ratings.png" alt="Two wishlist tables with star ratings, and a ranked list of thirty courses." width="49%">
+  <img src="public/story/minor-checklists.png" alt="Checklists for six minors I considered." width="49%">
+</p>
+
 CourseAtlas is an **unofficial** planning aid. Your official degree audit and your advisors are the
 authority. Verify important decisions with them.
 
