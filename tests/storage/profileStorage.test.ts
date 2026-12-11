@@ -16,6 +16,17 @@ describe('profile storage', () => {
     expect(loaded.profile).toEqual(p)
   })
 
+  it('treats a browser as a first visit until a profile is chosen or saved, and never for existing users', () => {
+    const mem = new MemoryStorage()
+    const s = new ProfileStorage(mem)
+    expect(s.isFirstVisit()).toBe(true)
+    s.setActiveKind('personal')
+    expect(s.isFirstVisit()).toBe(false)
+    const existing = new ProfileStorage(new MemoryStorage())
+    existing.save(emptyProfile('personal')) // saved before the welcome dialog existed
+    expect(existing.isFirstVisit()).toBe(false)
+  })
+
   it('migrates a saved version 1 profile and keeps version 1 backups', () => {
     const mem = new MemoryStorage()
     const s = new ProfileStorage(mem)

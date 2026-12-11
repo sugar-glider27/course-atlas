@@ -98,8 +98,12 @@ export function Settings() {
   )
 
   function parseFile(text: string): ParsedBackup {
-    return parseBackup(text, (id) => index.byId.has(id), (id) => metadata.coverage.programs.some((p) => p.id === id))
+    return parseBackupFor(text, index.byId, metadata.coverage.programs)
   }
+}
+
+export function parseBackupFor(text: string, byId: Map<string, unknown>, programs: { id: string }[]): ParsedBackup {
+  return parseBackup(text, (id) => byId.has(id), (id) => programs.some((p) => p.id === id))
 }
 
 function AcademicProfile() {
@@ -138,7 +142,7 @@ function TermSelect({ value, terms, onChange, required }: { value: string | null
   )
 }
 
-function ImportDialog({ parsed, onClose }: { parsed: ParsedBackup | null; onClose: () => void }) {
+export function ImportDialog({ parsed, onClose }: { parsed: ParsedBackup | null; onClose: () => void }) {
   const replace = useApp((s) => s.replace)
   const kind = useApp((s) => s.kind)
   return (

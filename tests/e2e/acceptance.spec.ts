@@ -23,7 +23,10 @@ test('a student can set up, discover, plan, back up and restore', async ({ page,
 
   await test.step('1–4: open without setup, set the graduation target, and add courses', async () => {
     await page.goto('/app/')
-    await expect(page.getByRole('button', { name: 'Explore the demo profile' })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Welcome to CourseAtlas' })).toBeVisible()
+    await page.getByRole('button', { name: /Start with my own courses/ }).click()
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await page.reload()
     await expect(page.getByRole('dialog')).toBeHidden()
     await nav(page, 'Profile & Settings')
     await page.getByLabel('Entered UC San Diego').selectOption('2024-FA')
@@ -150,8 +153,8 @@ test('a student can set up, discover, plan, back up and restore', async ({ page,
     await expect(quarter(page, 'Spring 2027')).toContainText('MATH 181A')
 
     const fresh = await (await browser.newContext()).newPage()
-    await fresh.goto('/app/#/settings')
-    await fresh.locator('input[type=file]').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer })
+    await fresh.goto('/app/')
+    await fresh.getByLabel('Upload my data').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer })
     await fresh.getByRole('button', { name: /^Replace the/ }).click()
     await nav(fresh, 'My Plan')
     await expect(quarter(fresh, 'Spring 2027')).toContainText('MATH 181A')

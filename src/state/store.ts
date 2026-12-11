@@ -22,6 +22,8 @@ interface AppState {
   kind: ProfileKind
   profile: Profile
   fresh: boolean
+  /** No choice made yet between the demo, an imported backup and an empty profile. */
+  firstVisit: boolean
   issue: LoadIssue | null
   save: SaveState
   /** Apply a change to a draft copy of the profile, then autosave. */
@@ -32,6 +34,8 @@ interface AppState {
   redo: () => void
   planHistory: { past: PlanSnapshot[]; future: PlanSnapshot[] }
   switchTo: (kind: ProfileKind) => void
+  /** Record the first-visit choice so the welcome dialog is not shown again. */
+  finishWelcome: (kind: ProfileKind) => void
   /** Replace the active profile (import, reset). Stores a backup of the current one first. */
   replace: (profile: Profile, reason: string) => void
   backups: () => Backup[]
@@ -62,11 +66,11 @@ function safeLocalStorage(): Storage {
   }
 }
 
-function initial(): Pick<AppState, 'kind' | 'profile' | 'fresh' | 'issue' | 'save'> {
+function initial(): Pick<AppState, 'kind' | 'profile' | 'fresh' | 'firstVisit' | 'issue' | 'save'> {
   const kind = storage.activeKind()
   const loaded = storage.load(kind, kind === 'demo' ? createDemoProfile : newProfile)
   return {
-    kind, profile: loaded.profile, fresh: loaded.fresh, issue: loaded.issue ?? null,
+    kind, profile: loaded.profile, fresh: loaded.fresh, firstVisit: storage.isFirstVisit(), issue: loaded.issue ?? null,
     save: loaded.issue?.blockSave ? { status: 'blocked', message: loaded.issue.message } : { status: 'saved', at: loaded.fresh ? null : loaded.profile.updatedAt },
   }
 }
@@ -140,6 +144,11 @@ export const useApp = create<AppState>((set, get) => {
       set({ kind, profile: loaded.profile, fresh: loaded.fresh, issue: loaded.issue ?? null, planHistory: { past: [], future: [] },
         save: loaded.issue?.blockSave ? { status: 'blocked', message: loaded.issue.message } : { status: 'saved', at: loaded.profile.updatedAt } })
       if (loaded.fresh && !loaded.issue?.blockSave) schedule()
+    },
+    finishWelcome: (kind) => {
+      if (kind !== get().kind) get().switchTo(kind)
+      else storage.setActiveKind(kind)
+      set({ firstVisit: false })
     },
     replace: (profile, reason) => {
       const { profile: current, fresh, save } = get()

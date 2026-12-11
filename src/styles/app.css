@@ -313,6 +313,13 @@ div.history-main { cursor: default; }
   width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0; border: 1px solid var(--border);
   border-radius: var(--radius-l); background: var(--surface); color: var(--text); box-shadow: var(--shadow);
 }
+.welcome-choices { display: flex; flex-direction: column; gap: 8px; }
+.welcome-choice { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.welcome-choice:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.welcome-choice:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.welcome-choice > svg { flex: none; margin-top: 2px; color: var(--accent); }
+.welcome-choice > span { display: flex; flex-direction: column; gap: 2px; }
+.welcome-choice > span > span { font-size: 13.5px; color: var(--text-2); }
 .modal-wide { width: min(820px, calc(100vw - 32px)); }
 .modal::backdrop { background: var(--overlay); }
 .modal[open] { display: flex; flex-direction: column; }

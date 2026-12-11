@@ -17,6 +17,7 @@ import { Discover } from '../pages/Discover'
 import { Planner } from '../pages/Planner'
 import { Requirements } from '../pages/Requirements'
 import { Minors } from '../pages/Minors'
+import { Welcome } from '../components/Welcome'
 
 const PAGES: Record<string, () => ReactNode> = {
   '/': () => <Home />,
@@ -57,6 +58,7 @@ function Shell() {
         <div className="workspace-inner">{page()}</div>
       </main>
       {courseId && <CourseDetailPanel courseId={courseId} />}
+      <Welcome />
     </div>
   )
 }

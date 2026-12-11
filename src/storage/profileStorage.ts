@@ -38,6 +38,11 @@ export class ProfileStorage {
     return this.store.getItem(KEY.active) === 'demo' ? 'demo' : 'personal'
   }
 
+  /** True before the student has chosen how to start (no active profile recorded and no saved personal profile). */
+  isFirstVisit(): boolean {
+    return this.store.getItem(KEY.active) === null && !this.has('personal')
+  }
+
   setActiveKind(kind: ProfileKind): void {
     this.store.setItem(KEY.active, kind)
   }
