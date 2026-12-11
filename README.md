@@ -38,7 +38,7 @@ See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestone status and ne
 
 | Area | What works |
 |---|---|
-| **Course Explorer** | Search all 1,693 published courses (every MATH, DSC and CSE course, plus courses that GE lists, programs, offerings and prerequisites refer to, including every upper-division course a program's department range allows). URL-based filters cover department, level, units, quarter listing, availability, your history, wishlist, interest, eligibility, prerequisite data quality and a specific requirement. Courses can be hidden as **Maybe later** or **Not interested**, and shown again at any time. |
+| **Course Explorer** | Search all 1,695 published courses (every MATH, DSC and CSE course, plus courses that GE lists, programs, offerings and prerequisites refer to, including every upper-division course a program's department range allows). URL-based filters cover department, level, units, quarter listing, availability, your history, wishlist, interest, eligibility, prerequisite data quality and a specific requirement. Courses can be hidden as **Maybe later** or **Not interested**, and shown again at any time. |
 | **Course details** | A side panel opens from anywhere. It shows eligibility for a chosen quarter (completed, in progress, planned, missing and uncertain parts, plus the full condition tree), the remaining prerequisite path, what completing the course would actually unlock, restrictions and credit rules, tentative offerings with instructors, related courses, notes, source links and plan controls. |
 | **Discover** | For any quarter, three tabs: **Core courses** your programs still need, **Electives** you can pick from (hide the ones you don't want), and **Ranking** (your saved courses in the order you want them, with suggestions from your interests). Each course lists the reasons it appears. A program filter focuses on Seventh College GE. |
 | **My Plan** | **What if** exploration of majors and minors per plan (labeled hypothetical). A drag-and-drop board of quarters, summer sessions, one academic year per row, and a **Might take** list for courses you're only considering, with a "Move to" menu as an alternative to dragging. **Placeholders** ("Seventh Alternatives: Arts", "upper-division MATH elective") and **either/or choices** ("MATH 189 or CSE 21") hold a spot before you pick a course: they count toward units, each option is checked on its own and shows the requirements it could satisfy, and none counts toward a requirement until you choose. Problems are split into definite errors, items to check and notes. It also shows unit totals against your preferred load, undo/redo, several plans (switch, rename, duplicate) with a side-by-side **comparison**, CSV export with formula-injection protection, and print styles. |
@@ -63,8 +63,8 @@ npm install
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173/app/>. The documentation page is at `/`. There is no setup: add your
-courses in **My Courses**, or choose **Explore the demo profile** on Home.
+Open <http://127.0.0.1:5173/app/>. The documentation page is at `/`. On a first visit, a welcome dialog
+offers the demo student, uploading a backup, or starting with your own courses in **My Courses**.
 
 ```bash
 npm test            # 219 Vitest tests: engines, storage, data contract
@@ -126,7 +126,7 @@ To add or correct a program, see "Adding or correcting academic rules" in [AGENT
 
 - Courses that could count for both majors are divided automatically, and the student can change each one. The
   degree audit may divide them differently.
-- About 530 courses have prerequisite logic that needs review. These results carry an asterisk and a note.
+- About 610 courses have prerequisite logic that needs review. These results carry an asterisk and a note.
 - An interactive prerequisite graph and automatic schedule generation are not built.
 - Offering data exists only for MATH, DSC and CSE.
 

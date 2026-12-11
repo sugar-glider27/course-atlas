@@ -63,6 +63,11 @@ milestone's details are under §6 "M… status".
    programs (`assignShared` in `overlap.ts`) when that leaves every program just as complete. Requirement rows are
    unchanged. "Conflict" is reported only when provable; otherwise the check says "Needs review".
 
+**Owner requests (2026-12-10), done:** Discover split into Core courses, Electives (with hiding) and Ranking; a
+first-visit welcome dialog (demo, upload a backup, or start empty; shown once, never for existing profiles); DSC 152 accepted
+for MATH 189 per the HDSI requirements page; first-year seminars repeatable; a "Why I built it" section with redacted
+spreadsheet screenshots.
+
 **Owner requests (2026-12-03), done:** no setup dialog (new profiles start with Applied Math + Data Science 2024-25 and
 Seventh College, `src/state/newProfile.ts`; no history is preset); the Quarters table; My Plan with one academic year per
 row and a Might take list; choosing sequences hides the others from suggestions (`chosenOptions`, profile schema 3, credit is
