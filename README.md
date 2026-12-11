@@ -17,18 +17,17 @@ More tabs are on the
 [project page](https://sugar-glider27.github.io/course-atlas/#before).
 
 <p>
-  <img src="public/story/priority-list.png" alt="A final priority list of about twenty courses, shaded by priority." width="49%">
-  <img src="public/story/requirement-checklists.png" alt="Hand-made tables dividing courses between majors, next to requirement checklists." width="49%">
-</p>
-<p>
   <img src="public/story/wishlist-ratings.png" alt="Two wishlist tables with star ratings, and a ranked list of thirty courses." width="49%">
   <img src="public/story/minor-checklists.png" alt="Checklists for six minors I considered." width="49%">
+</p>
+<p>
+  <img src="public/story/requirement-checklists.png" alt="Hand-made tables dividing courses between majors, next to requirement checklists." width="66%">
+  <img src="public/story/priority-list.png" alt="A final priority list of about twenty courses, shaded by priority." width="23%">
 </p>
 
 CourseAtlas is an **unofficial** planning aid. Your official degree audit and your advisors are the
 authority. Verify important decisions with them.
 
-Status: in active development for a DSC 190 final project (due December 9, 2026).
 **Live app:** <https://sugar-glider27.github.io/course-atlas/app/> · **Project page:** <https://sugar-glider27.github.io/course-atlas/>
 (both deployed from `main` by GitHub Actions).
 See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for milestone status and next steps.
@@ -68,7 +67,7 @@ Open <http://127.0.0.1:5173/app/>. The documentation page is at `/`. There is no
 courses in **My Courses**, or choose **Explore the demo profile** on Home.
 
 ```bash
-npm test            # 218 Vitest tests: engines, storage, data contract
+npm test            # 219 Vitest tests: engines, storage, data contract
 npm run test:py     # Python tests for the data pipeline
 npm run test:e2e    # browser tests of the main workflow (builds first; needs Playwright's Chromium)
 npm run build       # strict typecheck and production build in dist/
